@@ -23,9 +23,14 @@ def test_actual_local_voice_through_microphone_to_engine(page,browser,demo_recor
  page.locator('#yp-test-phrase').click()
  page.wait_for_function("['RESULT','ERROR','NO_RESULT','SESSION_TIMEOUT','STARTUP_TIMEOUT'].includes(document.querySelector('#yp-speech').dataset.state)",timeout=25000)
  status=page.locator('#yp-speech').inner_text();transcript=page.locator('#yp-transcript').inner_text()
+ diagnostic=page.evaluate('YanksonPractical.metadata().events.filter(e=>["RESULT","SESSION_TIMEOUT","ERROR"].includes(e.code)).at(-1)')
+ capture=diagnostic['captureConfiguration']
+ assert capture['autoGainControl'] is False and capture['echoCancellation'] is False and capture['noiseSuppression'] is False
+ assert capture['clippedSamples']==0,capture
+ if case!='silence':assert capture['inputPeak']>.01,capture
  assert not page.evaluate('YanksonLab.row[2] || YanksonLab.row[3]')
  if case=='start':
-  assert 'MATCH — recognized' in status,(status,transcript)
+  assert status.startswith('RESULT · MATCH — recognized'),(status,transcript)
   assert 'normalized: start' in transcript
   page.locator('#yp-practice').check();page.locator('#yp-hold').press('Space',delay=350)
   expect(page.locator('#ys-permission-countdown')).to_contain_text('voice permission remaining')

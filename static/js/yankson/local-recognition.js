@@ -33,12 +33,16 @@
       });
     }
     async open(){
-      const stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true},video:false});
+      // Keep short command consonants intact; browser AGC can amplify this
+      // input into clipping and differs across platforms. Use a quiet input.
+      const stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:false,noiseSuppression:false,autoGainControl:false},video:false});
       if(this.cancelled){stream.getTracks().forEach(t=>t.stop());return;}
       this.stream=stream;
       this.context=new (root.AudioContext||root.webkitAudioContext)({sampleRate:16000});
       await this.context.resume();
       if(this.cancelled)return;
+      const settings=stream.getAudioTracks()[0]?.getSettings?.()||{};
+      this.captureConfiguration={streamSampleRate:settings.sampleRate??null,recognitionSampleRate:this.context.sampleRate,autoGainControl:settings.autoGainControl??null,echoCancellation:settings.echoCancellation??null,noiseSuppression:settings.noiseSuppression??null,inputPeak:0,clippedSamples:0,capturedSamples:0};
       this.recognizer=new loaded.KaldiRecognizer(this.context.sampleRate);
       this.recognizer.on('partialresult',message=>{
         if(this.cancelled)return;
@@ -62,7 +66,11 @@
       this.processor.onaudioprocess=event=>{
         if(this.cancelled)return;
         const data=event.inputBuffer.getChannelData(0);
-        if(!this.heardSound&&data.some(value=>Math.abs(value)>.01)){this.heardSound=true;this.onsoundstart?.();}
+        let peak=0;
+        for(const value of data){const absolute=Math.abs(value);peak=Math.max(peak,absolute);if(absolute>=.9999)this.captureConfiguration.clippedSamples++;}
+        this.captureConfiguration.inputPeak=Math.max(this.captureConfiguration.inputPeak,peak);
+        this.captureConfiguration.capturedSamples+=data.length;
+        if(!this.heardSound&&peak>.01){this.heardSound=true;this.onsoundstart?.();}
         try{this.recognizer.acceptWaveform(event.inputBuffer);}catch(error){this.onerror?.({error:'recognition-failed',message:error.message});this.abort();}
       };
       this.source.connect(this.processor);this.processor.connect(this.silent);this.silent.connect(this.context.destination);

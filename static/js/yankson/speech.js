@@ -41,6 +41,7 @@
         timingMeaning: "Time from service request; acoustic onset not measured",
         code,
         errorCode: request.errorCode || null,
+        captureConfiguration: request.recognition.captureConfiguration ? {...request.recognition.captureConfiguration} : null,
         audioCaptured: !!request.audioCaptured,
         soundDetected: !!request.soundDetected,
         speechDetected: !!request.speechDetected,
