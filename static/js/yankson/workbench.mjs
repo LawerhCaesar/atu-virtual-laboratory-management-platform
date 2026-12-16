@@ -26,7 +26,7 @@ export function mountWorkbench() {
   micStep.append(get('#ya-mic-start').parentElement);
   const micHelp=document.createElement('p');micHelp.className='small';micHelp.textContent='Allow access and speak; check the waveform on the right.';micStep.append(micHelp);
   const voiceCheck=get('#yp-test-phrase');voiceCheck.textContent='Test spoken command';
-  voiceCheck.className='btn btn-outline-primary';micStep.append(voiceCheck);
+  voiceCheck.className='btn btn-outline-primary';micStep.append(voiceCheck,get('#yp-local-controls'));
   const voiceHelp=document.createElement('p');voiceHelp.className='small';voiceHelp.textContent='Check recognition first: say the target phrase and read the transcript. This test never starts the engine and needs no contact hold.';micStep.append(voiceHelp);
   const padHelp=get('#yp-hold').nextElementSibling?.classList.contains('ya-help')?get('#yp-hold').nextElementSibling:null;
   const listenTip=get('#yp-listen').nextElementSibling?.classList.contains('ya-help')?get('#yp-listen').nextElementSibling:null;
@@ -69,7 +69,7 @@ export function mountWorkbench() {
   new MutationObserver(syncIdentityGuidance).observe(deviceStatus,{subtree:true,childList:true,characterData:true});
   get('#yp-practice').addEventListener('change',syncIdentityGuidance);
   syncIdentityGuidance();
-  feedback.append(feedbackTitle,identityGuidance,permission,get('#yp-speech'),get('#yp-transcript'),get('#yp-reason'),get('#yp-start-source'));
+  feedback.append(feedbackTitle,identityGuidance,permission,get('#yp-speech'),get('#yp-capture-progress'),get('#yp-transcript'),get('#yp-reason'),get('#yp-start-source'));
   const phraseCheck=get('#yp-phrase-check');phraseCheck.hidden=true;feedback.append(phraseCheck);
   voiceCheck.addEventListener('click',()=>{
     phraseCheck.hidden=false;

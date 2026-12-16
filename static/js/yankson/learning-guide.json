@@ -1,12 +1,14 @@
 {
   "title": "Authenticated Engine Starting: practical learning guide",
-  "version": "Local UI review · 22 November 2026 · default command Start",
+  "version": "Voice recovery update · 16 December 2026 · default command Start",
   "sections": [
     [
       "Before engine permission: check two independent services",
       [
         "Simulation and device controls are on the left. Results and export buttons are on the right, or below on a narrow screen. The default screen has three steps: Check microphone, Authorise by contact, then say “Start”. Keep the pad, numeric duration and Listen together. Start with Test microphone. Allow the browser prompt, speak and check the waveform and level. Stop capture when finished. This diagnostic never authorizes or starts the engine. Test microphone opens and brings the waveform into view. Stop microphone test before moving to contact authorization. If a direct long hold has already started the engine, reset before attempting the voice route.",
         "Next choose Test spoken command (Step 1). Say the complete active phrase, initially Start. RESULT and MATCH mean a diagnostic transcript matched; they do not mean engine authorization. Check actual recognized text. This button is visible in Step 1 without opening Advanced settings. It needs no practice identity or contact hold and works while the engine remains locked. Its result cannot be reused to start.",
+        "If the browser listens but returns no words, select Set up on-device voice in Step 1. The first setup downloads about 40 MB of English speech-model data from this platform. Wait for On-device voice ready, then select Test spoken command and say Start. This mode transcribes locally in a browser worker: microphone audio is not uploaded or saved. Browser storage may cache the model. The chosen voice engine is remembered on this browser; authorization and transcripts are not restored. You can switch back with Use browser speech service. Prepare the model before making a short authorization contact so setup does not consume the permission window.",
+        "The capture progress line reports what the recognizer actually observed: audio capture started, sound detected, speech detected and returned text. Partial words may change; they are displayed for diagnosis but cannot issue an engine command. Only a final complete matching phrase reaches the existing authorization checks. Speech detected with no final transcript is a transcription failure, not a successful command.",
         "Capture and recognition are different services. A responsive waveform proves capture only. The recognition service may be unavailable or require internet access even when capture works. An unanswered device prompt is WAITING, not permission denied. Cancel stops a pending request; a stream that arrives late is closed.",
         "Recognition progresses through REQUESTING, STARTING SERVICE and LISTENING only after the service starts. A startup taking more than 8 seconds reports STARTUP_TIMEOUT; a session has a 20-second maximum. ERROR retains its cause after the end event. Retry or cancel without changing the 10-second production permission setting.",
         "From 22 November 2026 the current default phrase is Start, at the owner’s request. This is a new command configuration. The recorded Hey Start demonstration remains historical evidence; a new human Start trial has not yet been verified."
@@ -15,7 +17,7 @@
     [
       "Layout and measured contact timing",
       [
-        "Use Collapse inputs or Show inputs to change the workspace. On desktop, drag the divider or focus it and use Left/Right, Home/End or Shift+Arrow. The width slider also supports mouse and keyboard. Smaller screens use a stacked layout. Only panel width and collapse preference are remembered; authorization, identity, contact and speech state are not restored. Start is the default on each visit.",
+        "Use Collapse inputs or Show inputs to change the workspace. On desktop, drag the divider or focus it and use Left/Right, Home/End or Shift+Arrow. The width slider also supports mouse and keyboard. Smaller screens use a stacked layout. Panel width, collapse preference and the selected voice engine may be remembered; authorization, identity, contact and speech state are not restored. Start is the default on each visit.",
         "The live numeric timer starts at 0.00 s and uses the existing performance clock. Release freezes the measured duration. The controller uses separately scheduled 0.01 s calculations, including immediate input samples. Differences can include queued simulation time and input-edge sampling; they are not all rounding. Advanced diagnostics and each measured-contact export include wall duration, model contact duration, model advance, their difference and queued time at press/release. A long request requires a sample while contact is still held at the threshold; release exactly at that boundary can generate neither a short nor long event. Read the actual controller decision beside the measured classification.",
         "A short matched release grants time-limited permission for Listen. A long contact is a separate direct-start route and generates one request per continuous hold. Cancelling, losing focus, hiding the page or Reset must not generate a new request. Reset clears duration, progress and voice permission.",
         "Advanced settings contain optional phrase personalisation, device registration, circuit controls, CAN diagnostics, lecturer exercises and detailed trial records. Microphone capture and browser recognition have separate status indicators. An analyser waveform is shown only during the microphone check and is cleared when that capture stops."
@@ -45,7 +47,8 @@
       [
         "Model time is the virtual clock used by the equations. Step 10 ms advances one hundredth of a virtual second: 100 steps span one second. It does not mean microphone delay, fingerprint contact duration or how quickly the screen refreshes.",
         "Run / resume advances the virtual clock; Pause freezes it. Live contact and speech require normal 1x pacing. A suspended/background tab is unsuitable for measuring a live hold. The controller and torque integration keep the original 0.01-second step.",
-        "The crank deadline is 3 seconds from the original accepted request. Losing CAN during a crank never restarts that timer. Running requires fresh, valid RPM of at least 600 continuously for 0.20 seconds. One high-speed sample is insufficient."
+        "The crank deadline is 3 seconds from the original accepted request. Losing CAN during a crank never restarts that timer. Running requires fresh, valid RPM of at least 600 continuously for 0.20 seconds. One high-speed sample is insufficient.",
+        "Animation frames can arrive late during loading or rendering. Before sampling a live contact or accepting a spoken result, the platform catches up elapsed monotonic time through the same fixed 0.01-second calculation steps. It does not manufacture a contact or lengthen permission. Heavy delays still leave live input unavailable until the clock catches up."
       ]
     ],
     [
@@ -55,7 +58,8 @@
         "Speech recognition is separate: the browser converts sound to text using its own supported service. It may require the internet and send audio to its provider. This lab does not store raw audio. If recognition is unavailable, use a supported full browser; the microphone diagnostic alone cannot recognize words.",
         "The complete recognized phrase is normalized for case, punctuation and spacing and compared with the saved phrase. The technical view then shows UTF-8 text bytes in hex and binary. These are the encoded transcript, not raw microphone audio. A match requests command ID 1, shown as 00000001.",
         "A matching phrase still needs current permission, a new sequence, capture after the current authorization epoch and acceptable capture age. Voice recognizes the command, not the identity of the speaker. A wrong phrase, delayed response, changed command, cancelled request or expired permission must never start the engine.",
-        "If the microphone is denied, allow it in this site’s browser settings and retry. If the level is silent, check the selected input device. A network/service failure is reported separately. Automated speech tests use controlled recognition results; they do not prove human accent accuracy."
+        "If the microphone is denied, allow it in this site’s browser settings and retry. If the level is silent, check the selected input device. A network/service failure is reported separately. Automated speech tests use controlled recognition results; they do not prove human accent accuracy.",
+        "On-device mode uses Vosk Browser 0.0.8 and the unmodified small US English model 0.15. It has an unrestricted vocabulary: it is not forced to hear Start. It can mishear words, accents or noise, so always inspect the final transcript and retain failed tests. Generated Start, Do not start and silent recordings are used for automated real-inference tests. Those tests do not establish human accent accuracy or identify the speaker."
       ]
     ],
     [
@@ -391,6 +395,14 @@
     [
       "py_webauthn authentication",
       "https://duo-labs.github.io/py_webauthn/authentication.html"
+    ],
+    [
+      "Vosk Browser recognition library",
+      "https://github.com/ccoreilly/vosk-browser"
+    ],
+    [
+      "Official Vosk model specifications and licenses",
+      "https://alphacephei.com/vosk/models"
     ]
   ]
 }

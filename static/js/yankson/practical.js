@@ -139,6 +139,7 @@
     source = { voice: "none", contact: "none", identity: "none" },
     listening = false,
     reasonPinned = false;
+  let localVoice = false, preparingVoice = false;
   let liveVoiceRequest = false, previousStarter = false, startSource = "none";
   const normalize = (s) =>
     s
@@ -170,6 +171,7 @@
     listening = false;
   }
   function liveReady() {
+    lab.syncClock();
     if (Number($("#ys-speed").value) !== 1) {
       note(
         "Live contact and microphone require 1× normal time. Select 1× before using live inputs.",
@@ -414,10 +416,20 @@
     }
   };
   hold.onblur = () => cancelContact("target lost focus");
+  const captureProgress = document.createElement("p");
+  captureProgress.id = "yp-capture-progress";
+  captureProgress.setAttribute("role", "status");
+  captureProgress.textContent = "Audio capture → sound → speech → transcript: not tested yet.";
+  $("#yp-speech").after(captureProgress);
   const speech = YanksonSpeech.create({
+    progress(state) {
+      captureProgress.textContent =
+        `Audio capture: ${state.audioCaptured ? "started" : "not reported"} · Sound: ${state.soundDetected ? "detected" : "not reported"} · Speech: ${state.speechDetected ? "detected" : "not reported"}.` +
+        (state.code === "RESULT" ? " Final transcript returned." : state.interim ? ` Partial words: “${state.interim}” (partial text is not an accepted command).` : "");
+    },
     recognitionFactory() {
       const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
-      return Speech ? new Speech() : null;
+      return localVoice ? new YanksonLocalSpeech.Recognition() : Speech ? new Speech() : null;
     },
     beforeStart() {
       window.dispatchEvent(new Event("yankson:recognition-request"));
@@ -438,8 +450,8 @@
       if (code === "LISTENING") {
         source.voice =
           speech.active?.mode === "diagnostic"
-            ? "browser recognition diagnostic only"
-            : "browser recognition production";
+            ? (localVoice ? "on-device recognition diagnostic only" : "browser recognition diagnostic only")
+            : (localVoice ? "on-device recognition production" : "browser recognition production");
         $("#yp-voice-source").textContent = "Voice: " + source.voice;
       }
     },
@@ -459,8 +471,8 @@
             ...detail,
             source:
               detail.mode === "diagnostic"
-                ? "browser phrase-only diagnostic"
-                : "browser recognition production",
+                ? (localVoice ? "on-device phrase-only diagnostic" : "browser phrase-only diagnostic")
+                : (localVoice ? "on-device recognition production" : "browser recognition production"),
             captureModelTime: lab.time,
           },
         }),
@@ -477,7 +489,7 @@
         latencyMeaning:
           "Service request to final callback, not measured acoustic onset",
         inputSource:
-          "browser speech service; human involvement requires operator attestation",
+          request.recognitionEngine + "; human involvement requires operator attestation",
       });
       if (detail.mode === "diagnostic") {
         testedDraft = {
@@ -501,6 +513,7 @@
         );
         return;
       }
+      lab.syncClock();
       const current = lab.row;
       const wallElapsed = (performance.now() - request.wallStart) / 1000;
       const valid =
@@ -525,9 +538,9 @@
         return;
       }
       liveVoiceRequest = true;
-      try { lab.voice(lab.time); } finally { liveVoiceRequest = false; }
+      try { lab.voice(lab.time, localVoice ? "on-device recognition production" : "browser recognition production"); } finally { liveVoiceRequest = false; }
       const decision = {
-        source: "browser recognition production",
+        source: localVoice ? "on-device recognition production" : "browser recognition production",
         accepted: !!lab.row[14],
         reason: lab.row[15],
         sequence: lab.row[25],
@@ -551,7 +564,7 @@
   diagnostic.textContent = "No phrase-only diagnostic result yet.";
   $("#yp-speech").after(diagnostic);
   function listen(mode = "production") {
-    if (speech.active) return;
+    if (speech.active || preparingVoice) return;
     if (mode === "production") {
       if (!liveReady()) {
         $("#yp-listen-help").textContent = "Unavailable: " + $("#yp-reason").textContent;
@@ -581,6 +594,7 @@
       language: $("#yp-language").value,
       permissionAtRequest: !!lab.row[2],
       identity: source.identity,
+      recognitionEngine: localVoice ? "on-device Vosk 0.0.8 / English small 0.15" : "browser speech service",
       wallStart: performance.now(),
       modelStart: lab.time,
     };
@@ -597,6 +611,41 @@
     }
     if (!speech.start(mode, context.command, context)) active = null;
   }
+  const voiceSetup=document.createElement("div");
+  voiceSetup.id="yp-local-controls";
+  voiceSetup.innerHTML='<div class="ys-buttons"><button type="button" id="yp-local-prepare" class="btn btn-outline-primary">Set up on-device voice</button><button type="button" id="yp-browser-voice" class="btn btn-outline-secondary" hidden>Use browser speech service</button></div><p id="yp-local-status" class="small" role="status">If the browser listens but returns no words, set up on-device voice. It downloads about 40 MB once, then processes microphone audio on your device. Audio is not uploaded or saved. The model uses US English.</p>';
+  $("#yp-test-phrase").parentElement.before(voiceSetup);
+  const voiceKey="atu:yankson:voice-engine:v1:"+$("#yp-workbench").dataset.user;
+  function rememberVoice(value){try{localStorage.setItem(voiceKey,value);}catch{}}
+  async function prepareVoice(){
+    if(preparingVoice)return;
+    invalidate("Voice engine changed.");
+    preparingVoice=true;
+    $("#yp-local-prepare").disabled=true;$("#yp-test-phrase").disabled=true;$("#yp-listen").disabled=true;
+    $("#yp-local-status").textContent="Preparing on-device voice. The first download is about 40 MB. Keep this page open; microphone capture has not started.";
+    try{
+      const host=$("#yp-workbench");
+      await YanksonLocalSpeech.prepare(host.dataset.voiceLibrary,host.dataset.voiceModel);
+      localVoice=true;rememberVoice("local");
+      $("#yp-language").value="en-US";$("#yp-language").disabled=true;
+      $("#yp-local-status").textContent="On-device voice ready. Select Test spoken command and say Start. For an engine start, first make a valid short contact, then select Listen. Audio stays on this device.";
+      $("#yp-local-prepare").textContent="On-device voice ready";$("#yp-browser-voice").hidden=false;
+    }catch(error){
+      localVoice=false;rememberVoice("browser");
+      $("#yp-local-status").textContent="On-device voice could not prepare: "+error.message+" You can retry setup or test the browser speech service.";
+      $("#yp-local-prepare").disabled=false;
+    }finally{
+      preparingVoice=false;$("#yp-test-phrase").disabled=false;$("#yp-listen").disabled=false;
+    }
+  }
+  $("#yp-local-prepare").onclick=prepareVoice;
+  $("#yp-browser-voice").onclick=()=>{
+    invalidate("Voice engine changed.");localVoice=false;rememberVoice("browser");
+    $("#yp-language").disabled=false;$("#yp-browser-voice").hidden=true;
+    $("#yp-local-prepare").disabled=false;$("#yp-local-prepare").textContent="Use on-device voice";
+    $("#yp-local-status").textContent="Browser speech service selected. This mode may send audio to the browser provider and needs a working recognition service.";
+  };
+  try{if(localStorage.getItem(voiceKey)==="local")prepareVoice();}catch{}
   $("#yp-listen").onclick = () => listen("production");
   $("#yp-test-phrase").onclick = () => listen("diagnostic");
   $("#yp-stop-listening").onclick = () =>
@@ -791,11 +840,12 @@
     },
     metadata() {
       return {
-        adapterVersion: "3.1-local-ui-review",
+        adapterVersion: "3.2-on-device-voice",
         ...readiness(),
         caseId: "interactive-practical-session",
         activeCommand: command,
         recognitionLanguage: $("#yp-language").value,
+        recognitionEngine: localVoice ? "on-device Vosk" : "browser speech service",
         sources: { ...source },
         events: events.slice(),
         circuit: Object.fromEntries(
@@ -815,7 +865,7 @@
     const r = e.detail;
     if (contact && r[10]) contact.modelLongFired = true;
     if (r[3] && !previousStarter) {
-      startSource = r[14] ? (liveVoiceRequest ? "accepted voice (browser recognition)" : "simulated voice test event") :
+      startSource = r[14] ? (liveVoiceRequest ? (localVoice ? "accepted voice (on-device recognition)" : "accepted voice (browser recognition)") : "simulated voice test event") :
         r[10] ? (contact ? "long contact (measured screen pad)" : "simulated long-contact test event") : "supervisor request (inspect advanced trace)";
       $("#yp-start-source").textContent = "Start source: " + startSource + ".";
     }
@@ -825,7 +875,7 @@
     const r = e.detail;
     $("#yp-listen").setAttribute("aria-describedby", "yp-listen-help");
     $("#yp-listen-help").textContent = speech.active ? "Recognition is busy. Stop listening to cancel the current request." :
-      !(window.SpeechRecognition || window.webkitSpeechRecognition) ? "Unavailable: this browser does not provide speech recognition. Try a supported Chrome or Edge browser." :
+      !localVoice && !(window.SpeechRecognition || window.webkitSpeechRecognition) ? "Unavailable: this browser does not provide speech recognition. Select Set up on-device voice, or try a supported Chrome or Edge browser." :
       Number($("#ys-speed").value) !== 1 ? "Unavailable: switch to 1× normal time for live speech." :
       r[1] >= 2 ? "Unavailable: a start is already in progress or completed. Reset experiment for a new voice trial, then use a short contact and release." :
       !r[2] || livePermissionInvalid ? "Unavailable: make a matched short contact (about 0.3–0.5 s), release, then select Listen." :
@@ -909,6 +959,7 @@
       "NOT RUN — no recognition request in this run.";
     $("#yp-speech").dataset.state = "NOT RUN";
     $("#yp-transcript").textContent = "";
+    captureProgress.textContent = "Audio capture → sound → speech → transcript: not tested yet.";
     $("#yp-diagnostic-count").textContent =
       "No phrase-only diagnostic result in this run.";
   });

@@ -17,6 +17,7 @@
     status,
     event,
     result,
+    progress = () => {},
     beforeStart = () => {},
     startupMs = 8000,
     sessionMs = 20000,
@@ -35,16 +36,21 @@
         language: request.context.language || "en-US",
         permissionAtRequest: request.context.permissionAtRequest ?? null,
         identity: request.context.identity || "unknown",
+        recognitionEngine: request.context.recognitionEngine || "browser speech service",
         requestToEventMs: now() - request.requestedAt,
         timingMeaning: "Time from service request; acoustic onset not measured",
         code,
         errorCode: request.errorCode || null,
+        audioCaptured: !!request.audioCaptured,
+        soundDetected: !!request.soundDetected,
+        speechDetected: !!request.speechDetected,
         monotonicMs: now(),
         ...detail,
       });
     }
     function finish(request, code, message, abort = false) {
       if (active !== request) return;
+      progress({ code, audioCaptured: !!request.audioCaptured, soundDetected: !!request.soundDetected, speechDetected: !!request.speechDetected, interim: request.interim || "" });
       active = null;
       timers.clearTimeout(request.startupTimer);
       timers.clearTimeout(request.endTimer);
@@ -82,10 +88,11 @@
           true,
         );
         report(request, "REQUESTING");
+        progress({ code: "REQUESTING", audioCaptured: false, soundDetected: false, speechDetected: false, interim: "" });
         const recognition = request.recognition;
         recognition.lang = context.language || "en-US";
         recognition.continuous = false;
-        recognition.interimResults = false;
+        recognition.interimResults = true;
         recognition.maxAlternatives = 1;
         recognition.onstart = () => {
           if (active !== request) return;
@@ -103,15 +110,24 @@
           "audioend",
         ]) {
           recognition["on" + name] = () => {
-            if (active === request) report(request, name);
+            if (active !== request) return;
+            if (name === "audiostart") request.audioCaptured = true;
+            if (name === "soundstart") request.soundDetected = true;
+            if (name === "speechstart") request.speechDetected = true;
+            report(request, name);
+            progress({ code: name, audioCaptured: !!request.audioCaptured, soundDetected: !!request.soundDetected, speechDetected: !!request.speechDetected, interim: request.interim || "" });
           };
         }
         recognition.onresult = (response) => {
           if (active !== request || request.consumed) return;
-          const final = Array.from(response.results).find(
-            (item) => item.isFinal,
-          );
-          if (!final) return;
+          const updated = Array.from(response.results).slice(response.resultIndex || 0);
+          const final = updated.find((item) => item.isFinal);
+          if (!final) {
+            request.interim = updated.filter((item) => !item.isFinal).map((item) => item[0]?.transcript || "").join(" ").trim();
+            report(request, "interim", { transcript: request.interim });
+            progress({ code: "interim", audioCaptured: !!request.audioCaptured, soundDetected: !!request.soundDetected, speechDetected: !!request.speechDetected, interim: request.interim });
+            return;
+          }
           request.consumed = true;
           const transcript = final[0].transcript;
           const detail = {
@@ -142,8 +158,8 @@
           const explanations = {
             "not-allowed": "Microphone permission denied.",
             "audio-capture": "No usable microphone. Check the selected input.",
-            "no-speech": "No speech detected.",
-            network: "Speech service network failure.",
+            "no-speech": "No speech detected by the recognition service. Run Test microphone and check the input level, then retry in Chrome or Edge.",
+            network: "Speech service network failure. Check the connection or try on-device recognition if available in your browser.",
             aborted: "Listening cancelled.",
             "service-not-allowed": "Speech service unavailable.",
           };
@@ -163,7 +179,11 @@
             finish(
               request,
               "NO_RESULT",
-              "Recognition ended without a final transcript.",
+              request.speechDetected || request.interim
+                ? "Speech was detected, but the browser returned no final transcript. No command was accepted. Retry or use on-device recognition if available."
+                : request.audioCaptured
+                  ? "Audio capture started, but the browser returned no final transcript. Check the microphone level and selected input, then retry."
+                  : "Recognition ended without a final transcript or a reported audio-capture event. Check browser microphone access.",
             );
         };
         request.startupTimer = timers.setTimeout(

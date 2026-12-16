@@ -1,0 +1,19 @@
+{
+  "library": {
+    "version": "0.0.8",
+    "source": "https://registry.npmjs.org/vosk-browser/-/vosk-browser-0.0.8.tgz",
+    "archiveSHA256": "fd16fc7e64c935d7a79cf07c8f67d84232b6485376a59144af8a234979a9a4b4"
+  },
+  "model": {
+    "name": "vosk-model-small-en-us-0.15",
+    "source": "https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip",
+    "sourceSHA256": "30f26242c4eb449f948e42cb302dd7a686cb29a3423a8367f99ff41780942498",
+    "packaging": "Unmodified model files repacked under model/, including directory entries. Apache-2.0. Copyright 2020 Alpha Cephei Inc."
+  },
+  "files": {
+    "LICENSE": "bb618af833c817ab01c1564bd3ec75ba4b4f9cf30910a4a2168e30a674ee8cc6",
+    "vosk-0.0.8.js": "29504515526e974f4cb053cf08811c4de5fb2a74007c0a5a957db50eaa8d5d0c",
+    "NOTICE": "31dac6be41950e1c649686f51a1fe1b47c9cdcd993def80bd104f85df2badd5c",
+    "english-small-0.15.tar.gz": "f31da1d5f355d683bb636d7e485ccd6beec5d435e2235c36be612286b76b1b23"
+  }
+}

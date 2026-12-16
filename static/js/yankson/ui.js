@@ -171,15 +171,24 @@
     $("#ys-run").textContent = "Run / resume";
     $("#ys-status").textContent = "PAUSED · model time frozen";
   }
-  function tick(now) {
+  function syncClock() {
     if (!playing) return;
-    if (last) debt += ((now - last) / 1000) * Number($("#ys-speed").value);
+    // Input events can arrive before a delayed animation frame. Account for the
+    // actual monotonic interval before sampling their edge, using the same 10 ms
+    // integration and bounded catch-up as playback. A frame timestamp can predate
+    // a handler in that frame, so use performance.now() consistently throughout.
+    const now = performance.now();
+    if (last) debt += Math.max(0, (now - last) / 1000) * Number($("#ys-speed").value);
     last = now;
     let n = 0;
     while (debt >= 0.01 && n++ < 200 && playing) {
       step();
       debt -= 0.01;
     }
+  }
+  function tick() {
+    if (!playing) return;
+    syncClock();
     render();
     if (playing) raf = requestAnimationFrame(tick);
   }
@@ -416,6 +425,7 @@
       if (!playing) start();
     },
     pause,
+    syncClock,
     step() {
       step();
       render();
@@ -445,8 +455,8 @@
       step();
       render();
     },
-    voice(capture) {
-      commandSource = "browser recognition production";
+    voice(capture, sourceName = "browser recognition production") {
+      commandSource = sourceName;
       seq++;
       u[2] = seq;
       u[3] = capture;

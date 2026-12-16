@@ -106,3 +106,31 @@ def test_clock_pause_survives_slow_runner(page,demo_records,live_server,monkeypa
  page.clock.run_for(2000)
  assert page.evaluate('Date.now()')==before+2000
  expect(page.locator('#ys-state')).to_contain_text('LOCKED')
+
+
+def test_partial_transcript_and_no_result_explain_capture_without_starting(page,demo_records,live_server):
+ open_lab(page,demo_records,live_server)
+ page.locator('#yp-test-phrase').click()
+ page.evaluate("""()=>{const r=recognizers.at(-1);r.onaudiostart();r.onsoundstart();r.onspeechstart();r.onresult({resultIndex:0,results:[Object.assign([{transcript:'start'}],{isFinal:false})]});}""")
+ expect(page.locator('#ys-live-feedback #yp-capture-progress')).to_contain_text('Partial words: “start”')
+ expect(page.locator('#yp-capture-progress')).to_contain_text('Speech: detected')
+ assert not page.evaluate('YanksonLab.row[2] || YanksonLab.row[3]')
+ page.evaluate('recognizers.at(-1).onend()')
+ expect(page.locator('#yp-speech')).to_contain_text('Speech was detected, but the browser returned no final transcript')
+ expect(page.locator('#yp-test-phrase')).to_be_enabled()
+ assert not page.evaluate('YanksonLab.row[2] || YanksonLab.row[3]')
+ page.locator('#ys-reset').click()
+ expect(page.locator('#yp-capture-progress')).to_contain_text('not tested yet')
+
+
+def test_delayed_frames_do_not_turn_a_valid_hold_into_a_short_sample(page,demo_records,live_server):
+ open_lab(page,demo_records,live_server)
+ page.clock.run_for(100)
+ page.locator('#yp-practice').check()
+ page.evaluate('window.savedRAF=requestAnimationFrame;window.requestAnimationFrame=()=>0')
+ contact(page,350)
+ expect(page.locator('#yp-contact-classification')).to_contain_text('SHORT: voice permission granted')
+ timing=page.evaluate('YanksonPractical.metadata().events.findLast(e=>e.type==="measured contact").timing')
+ assert .34 <= timing['modelContactSeconds'] <= .37
+ assert abs(timing['measuredMinusModelContactSeconds']) <= .02
+ page.evaluate('window.requestAnimationFrame=window.savedRAF;YanksonLab.pause()')

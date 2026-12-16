@@ -10,3 +10,13 @@ def test_yankson_reference():
 
 def test_yankson_login(client):
  assert client.get(reverse('core:yankson')).status_code==302
+
+
+def test_speech_lifecycle_and_local_asset_integrity():
+ import json
+ result=subprocess.run(['node','--test','tests/yankson/speech.test.cjs'],capture_output=True,text=True)
+ assert result.returncode==0,result.stdout+result.stderr
+ folder=Path('static/vendor/vosk')
+ manifest=json.loads((folder/'provenance.json').read_text())
+ for name,digest in manifest['files'].items():
+  assert hashlib.sha256((folder/name).read_bytes()).hexdigest()==digest,name

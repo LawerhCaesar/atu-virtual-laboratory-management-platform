@@ -1,1 +1,3 @@
 *.pdf binary
+# Preserve pinned upstream speech assets byte-for-byte, including their notices.
+static/vendor/vosk/** -text -whitespace linguist-vendored

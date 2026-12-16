@@ -132,6 +132,7 @@
           recognitionApi: !!(
             window.SpeechRecognition || window.webkitSpeechRecognition
           ),
+          localRecognitionReady: !!window.YanksonLocalSpeech?.ready,
           platformAuthenticatorApi: !!window.PublicKeyCredential,
         },
         initialConfiguration,
