@@ -1,52 +1,32 @@
-{% extends "base.html" %}
-{% load static %}
+{% extends "base.html" %}{% load static %}
 {% block title %}ATU Virtual Laboratory Management Platform{% endblock %}
-{% block body_class %}welcome-page{% endblock %}
-{% block main_class %}welcome-main{% endblock %}
+{% block body_class %}welcome-page{% endblock %}{% block main_class %}welcome-main{% endblock %}
+{% block navigation %}{% include "includes/public_navigation.html" %}{% endblock %}
 {% block content %}
+<link href="{% static 'css/welcome.css' %}" rel="stylesheet">
 <div class="welcome-layout">
-  <section class="welcome-story" aria-labelledby="welcome-title">
-    <div class="welcome-brand"><img src="{% static 'atu-crest.png' %}" alt="Accra Technical University crest" width="56" height="56"><div><strong>Accra Technical University</strong><span>Virtual Laboratory Management Platform</span></div></div>
-    <div class="cohort-placeholder"><img src="{% static 'atu-crest.png' %}" alt="" width="62" height="62"><div><strong>Cohort group photograph</strong><span>The real class picture will be placed here.</span></div></div>
-    <p class="story-eyebrow">The people behind the platform</p>
-    <h1 id="welcome-title">Developed by the first cohort of <em>MTech Automotive Engineering.</em></h1>
-    <p class="story-description">A student-led practical-learning initiative created to support applied automotive education, simulation and collaborative research at ATU.</p>
-    <div class="story-rule" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-    <dl class="engineering-fields">{% for system in systems %}<div><dt>{{ system.code }}</dt><dd>{{ system.name }}</dd></div>{% endfor %}</dl>
-    {% include "includes/access_credit.html" %}
-  </section>
-  <section class="welcome-access" aria-labelledby="access-title">
-    <section class="welcome-learning" aria-labelledby="learning-title" data-fact-url="{% url 'core:learning_fact' %}" data-fact-id="{{ learning_fact.id }}">
-      <p class="eyebrow">A minute of discovery</p>
-      <h2 id="learning-title">Did you know?</h2>
-      <div id="learning-content" aria-live="off">
-        <h3 class="h5" id="learning-topic">{{ learning_fact.title }}</h3>
-        <p id="learning-text">{{ learning_fact.text }}</p>
-        <a id="learning-source" href="{{ learning_fact.source_url }}" target="_blank" rel="noopener noreferrer">Read more · {{ learning_fact.source_name }}</a>
-        <p class="learning-credit" id="learning-credit">{{ learning_fact.credit }}</p>
-        <a id="learning-license" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" hidden>CC BY-SA 4.0</a>
-      </div>
-      <p class="learning-note" id="learning-note">Random automotive learning · Changes every 60 seconds. Facts may repeat over time.</p>
-      <div class="learning-actions"><button class="btn btn-sm btn-outline-secondary" id="learning-next" type="button" hidden>Another fact</button><button class="btn btn-sm btn-outline-secondary" id="learning-pause" type="button" aria-pressed="false" hidden>Pause rotation</button></div>
-      <p id="learning-announcement" class="visually-hidden" role="status"></p>
-      <noscript><p class="small mb-0">Enable JavaScript for random facts every minute. Sign-in works without it.</p></noscript>
-    </section>
-    <p class="eyebrow">Secure platform access</p>
-    <h2 id="access-title">Welcome to the platform</h2>
-    <p class="text-secondary mb-4">Sign in to your approved workspace, or create a Student/Lecturer registration request.</p>
-    {% if user.is_authenticated %}<a class="btn btn-primary welcome-action" href="{% url 'core:dashboard' %}">Return to your dashboard <span aria-hidden="true">→</span></a>{% if user.is_platform_active %}<a class="btn btn-outline-secondary welcome-action" href="{% url 'core:laboratory' %}">Choose a laboratory system</a>{% endif %}{% endif %}
-    <div class="role-cards" aria-label="Platform workspaces">
-      <a href="{% url 'accounts:login' %}" class="role-card"><span class="role-monogram">AD</span><span><strong>Administrator</strong><small>System administration</small></span><span class="role-arrow" aria-hidden="true">→</span></a>
-      <a href="{% url 'accounts:login' %}" class="role-card"><span class="role-monogram">LE</span><span><strong>Lecturer</strong><small>Teaching and assessment</small></span><span class="role-arrow" aria-hidden="true">→</span></a>
-      <a href="{% url 'accounts:login' %}" class="role-card"><span class="role-monogram">ST</span><span><strong>Student</strong><small>Practical learning workspace</small></span><span class="role-arrow" aria-hidden="true">→</span></a>
+<section class="welcome-story" aria-labelledby="welcome-title">
+  <header class="welcome-introduction"><p class="welcome-kicker"><span aria-hidden="true"></span> Virtual Laboratory Management Platform</p><h1 id="welcome-title">ATU Virtual Laboratory<span>Engineering, in motion.</span></h1><p>Explore the systems that move us. Change an input, follow the response and turn engineering theory into understanding.</p></header>
+  <section class="engineering-carousel" aria-label="Engineering systems slideshow" aria-roledescription="carousel" data-carousel>
+    <div class="engineering-stage">
+    {% for slide in slides %}<figure class="engineering-slide" data-slide="{{ slide.key }}" role="group" aria-roledescription="slide" aria-label="{{ forloop.counter }} of 5 · {{ slide.name }}" {% if not forloop.first %}hidden{% endif %}>
+      <div class="engineering-visual"><img src="{% static 'images/welcome/'|add:slide.key|add:'.svg' %}" width="800" height="360" alt="Engineering illustration of {{ slide.name }}" {% if not forloop.first %}loading="lazy"{% endif %}><span class="image-fallback" hidden>Illustration unavailable. Explore {{ slide.name }} through its laboratory models.</span><span class="slide-category">{{ slide.code }} <span>{{ slide.name }}</span></span></div>
+      <figcaption><h2>{{ slide.title }}</h2><p>{{ slide.description }}</p></figcaption>
+    </figure>{% endfor %}
     </div>
-    <a class="btn btn-primary welcome-action" href="{% url 'accounts:login' %}">Sign in <span aria-hidden="true">→</span></a>
-    <a class="btn btn-outline-secondary welcome-action" href="{% url 'accounts:register' %}">Request an account</a>
-    <p class="access-note">New accounts remain Pending Approval until verified by Admin. Administrator accounts are not publicly registered. Your approved account determines your role.</p>
-    <a class="role-card help-card" href="{% url 'core:help' %}"><span class="role-monogram">?</span><span><strong>General Help</strong><small>Access guide, account support and common questions</small></span><span class="role-arrow" aria-hidden="true">→</span></a>
-    <p class="access-footer">Accra Technical University · Faculty of Engineering</p>
+    <div class="carousel-controls" hidden data-carousel-controls><div><button type="button" id="slides-prev" aria-label="Previous engineering slide">←</button><button type="button" id="slides-next" aria-label="Next engineering slide">→</button><output id="slides-position" aria-label="Slide position">01 / 05</output></div><button type="button" id="slides-pause" aria-pressed="false">Pause slides</button></div>
+    <div class="engineering-fields" role="group" aria-label="Choose an engineering system slide" hidden data-carousel-indicators>{% for slide in slides %}<button type="button" data-slide-index="{{ forloop.counter0 }}" aria-label="Show {{ slide.name }} slide" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ slide.code }}<span class="indicator-bar" aria-hidden="true"></span></button>{% endfor %}</div>
+    <p id="slides-announcement" class="visually-hidden" role="status"></p>
+    <noscript><p class="carousel-note">ICE, BEV, FCEV, HEV and Vehicle Dynamics. Enable JavaScript to browse all five illustrations.</p></noscript>
   </section>
-</div>
-<script type="module" src="{% static 'js/learning-facts.mjs' %}"></script>
-{% endblock %}
-
+  <div class="cohort-credit"><span class="cohort-mark" aria-hidden="true">01</span><div><strong>Developed by the first cohort of MTech Automotive Engineering.</strong><p>A student-led practical-learning initiative supporting applied automotive education, simulation and collaborative research at ATU.</p></div></div>
+</section>
+<section class="welcome-learning welcome-discovery" aria-labelledby="learning-title" data-fact-url="{% url 'core:learning_fact' %}" data-fact-id="{{ learning_fact.id }}">
+  <header><p class="eyebrow">A minute of discovery</p><h2 id="learning-title">Did you know?</h2><p class="discovery-intro">A small insight. A new way to see engineering.</p></header>
+  <div class="discovery-art"><img id="learning-image" src="{% static 'images/welcome/'|add:learning_artwork|add:'.svg' %}" data-art-ice="{% static 'images/welcome/ice.svg' %}" data-art-bev="{% static 'images/welcome/bev.svg' %}" data-art-fcev="{% static 'images/welcome/fcev.svg' %}" data-art-hybrid="{% static 'images/welcome/hybrid.svg' %}" data-art-vd="{% static 'images/welcome/vd.svg' %}" data-art-general="{% static 'images/welcome/general.svg' %}" alt="Illustrative automotive engineering diagram" width="800" height="360"><span class="discovery-art-label">ENGINEERING INSIGHT</span></div>
+  <div id="learning-content" aria-live="off"><h3 id="learning-topic">{{ learning_fact.title }}</h3><div class="learning-copy" tabindex="0" role="region" aria-label="Educational fact explanation"><p id="learning-text">{{ learning_fact.text }}</p></div><div class="learning-attribution"><a id="learning-source" href="{{ learning_fact.source_url }}" target="_blank" rel="noopener noreferrer">Read more · {{ learning_fact.source_name }} <span aria-hidden="true">↗</span></a><p class="learning-credit" id="learning-credit">{{ learning_fact.credit }}</p><a id="learning-license" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" hidden>CC BY-SA 4.0</a></div></div>
+  <div class="discovery-bottom"><p class="learning-note" id="learning-note"><span aria-hidden="true">◷</span> Changes every 60 seconds. Facts may repeat over time.</p><div class="learning-actions"><button class="btn btn-primary" id="learning-next" type="button" hidden>Another fact <span aria-hidden="true">↗</span></button><button class="btn btn-outline-secondary" id="learning-pause" type="button" aria-pressed="false" hidden>Pause rotation</button></div></div>
+  <p id="learning-announcement" class="visually-hidden" role="status"></p><noscript><p class="small">Enable JavaScript for a new fact every minute. Platform access and General Help still work.</p></noscript>
+</section>
+</div><script type="module" src="{% static 'js/welcome-slides.mjs' %}"></script><script type="module" src="{% static 'js/learning-facts.mjs' %}"></script>
+{% endblock %}{% block footer %}{% include "includes/public_footer.html" %}{% endblock %}

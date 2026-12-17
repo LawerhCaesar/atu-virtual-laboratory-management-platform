@@ -6,6 +6,7 @@ from . import views
 app_name = "accounts"
 
 urlpatterns = [
+    path("access/", views.access, name="access"),
     path("register/", views.register, name="register"),
     path("login/", views.PlatformLoginView.as_view(), name="login"),
     path("logout/", views.platform_logout, name="logout"),

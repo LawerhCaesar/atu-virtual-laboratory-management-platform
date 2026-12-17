@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-16",
+  "deployment": "72da534c4599a63eb5d8883259c1146a7e68456a",
+  "originalAssetSHA256": {
+    "practical.js": "979215be7922205ea587a1bf84e6402e95f6b9612b18fac08326098a808ab707",
+    "speech.js": "2bb85bb5377d8fb5ee6f93dcefd3e76ed6627e133e9203e0bc1c0927a1f75f1f",
+    "workbench.mjs": "caeee144bd506e4977036f05140c3111c4e2b0e238c2aae9e1a1df19988fb56f"
+  },
+  "engineHash": "7e34037a0d2c797f9594d8a9cca8dcb43ca1e8f60336bac74da27dfdb1360279",
+  "liveSpeechCheck": {
+    "capture": 25,
+    "modelTimeUnit": "seconds",
+    "circuitPathsConnected": 11,
+    "validCANThroughout": true,
+    "note": "Speech activity was reported. No usable final text reached the command comparison. The original adapter does not log interim results. There are three requests in one run.",
+    "blockedClicks": [
+      44.83
+    ],
+    "trials": [
+      {
+        "request": 1,
+        "mode": "production",
+        "target": "Start",
+        "language": "en-US",
+        "identity": "practice identity (simulated)",
+        "pressWallSeconds": 1.3571,
+        "pressModelSeconds": 1.35,
+        "authorized": 1.36,
+        "permissionAtRequest": true,
+        "timeline": {
+          "REQUESTING": 3.68,
+          "start": 3.71,
+          "audiostart": 3.94,
+          "soundstart": 5.44,
+          "speechstart": 5.44,
+          "speechend": 6.24,
+          "soundend": 6.24,
+          "audioend": 6.24,
+          "end": 6.87,
+          "NO_RESULT": 6.87
+        },
+        "locked": 11.36,
+        "permissionLeftAtNoResult": 4.49,
+        "finalText": null,
+        "match": null,
+        "voiceAccepted": false,
+        "starter": false
+      },
+      {
+        "request": 2,
+        "mode": "production",
+        "target": "Start",
+        "language": "en-US",
+        "identity": "practice identity (simulated)",
+        "pressWallSeconds": 0.6513,
+        "pressModelSeconds": 0.66,
+        "authorized": 26.41,
+        "permissionAtRequest": true,
+        "timeline": {
+          "REQUESTING": 28.78,
+          "start": 28.79,
+          "audiostart": 29.04,
+          "soundstart": 29.64,
+          "speechstart": 29.64,
+          "speechend": 32.25,
+          "soundend": 32.25,
+          "audioend": 32.25,
+          "end": 33.95,
+          "NO_RESULT": 33.95
+        },
+        "locked": 36.41,
+        "permissionLeftAtNoResult": 2.46,
+        "finalText": null,
+        "match": null,
+        "voiceAccepted": false,
+        "starter": false
+      },
+      {
+        "request": 3,
+        "mode": "production",
+        "target": "Start",
+        "language": "en-US",
+        "identity": "practice identity (simulated)",
+        "pressWallSeconds": 0.7814,
+        "pressModelSeconds": 0.79,
+        "authorized": 55.02,
+        "permissionAtRequest": true,
+        "timeline": {
+          "REQUESTING": 56.67,
+          "start": 56.69,
+          "audiostart": 56.87,
+          "soundstart": 58.57,
+          "speechstart": 58.57,
+          "speechend": 59.76,
+          "soundend": 59.76,
+          "audioend": 59.76,
+          "end": 60.76,
+          "NO_RESULT": 60.76
+        },
+        "locked": 65.02,
+        "permissionLeftAtNoResult": 4.26,
+        "finalText": null,
+        "match": null,
+        "voiceAccepted": false,
+        "starter": false
+      }
+    ]
+  }
+}

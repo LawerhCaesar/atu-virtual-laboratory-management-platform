@@ -9,9 +9,9 @@ def test_reference_welcome_keeps_real_account_routes(client):
     assert response.status_code == 200
     assert b"MTech Automotive Engineering" in response.content
     assert b"atu-crest.png" in response.content
-    assert b'href="/accounts/register/"' in response.content
-    assert b'href="/accounts/login/"' in response.content
-    assert b"Your approved account determines your role" in response.content
+    assert b'href="/accounts/access/"' in response.content
+    assert b'href="/accounts/register/"' not in response.content
+    assert b"Sign in / Sign up" in response.content
 
 
 @pytest.mark.django_db
@@ -28,4 +28,4 @@ def test_every_dashboard_exposes_installed_engine(client, role):
     assert b"Choose a system" in response.content
     assert reverse("core:laboratory").encode() in response.content
     assert b"No physical hardware is connected" in response.content
-    assert b"Return to your dashboard" in client.get(reverse("core:home")).content
+    assert b"Your workspace" in client.get(reverse("core:home")).content

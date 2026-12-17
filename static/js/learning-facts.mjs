@@ -2,6 +2,9 @@ const panel = document.querySelector(".welcome-learning");
 if (panel) {
   const byId = id => document.getElementById(id);
   const recent = [panel.dataset.factId];
+  const image = document.getElementById("learning-image");
+  const artwork = image ? new Map(["ice", "bev", "fcev", "hybrid", "vd", "general"].map(key => [key, image.dataset["art" + key[0].toUpperCase() + key.slice(1)]])) : null;
+  image?.addEventListener("error", () => { image.hidden = true; });
   let timer, paused = false, busy = false, stopped = false;
   const next = byId("learning-next"), pause = byId("learning-pause");
   next.hidden = false; pause.hidden = false;
@@ -25,10 +28,11 @@ if (panel) {
       if (!response.ok) throw new Error("Facts unavailable");
       const fact = await response.json();
       if (stopped || (paused && !manual)) return;
-      if (!fact || typeof fact.id !== "string" || typeof fact.title !== "string" || typeof fact.text !== "string" || typeof fact.source_name !== "string") throw new Error("Invalid fact");
+      if (!fact || typeof fact.id !== "string" || typeof fact.title !== "string" || typeof fact.text !== "string" || typeof fact.source_name !== "string" || typeof fact.credit !== "string" || fact.title.length > 180 || fact.text.length > 1200 || fact.credit.length > 300) throw new Error("Invalid fact");
       const source = sourceUrl(fact.source_url, ["en.wikipedia.org", "afdc.energy.gov"]);
       const license = fact.license_url ? sourceUrl(fact.license_url, ["creativecommons.org"]) : "";
       if (fact.id === recent.at(-1)) throw new Error("Repeated current fact");
+      if (image) { image.src = artwork.get(fact.illustration) || artwork.get("general"); image.hidden = false; }
       byId("learning-topic").textContent = fact.title;
       byId("learning-text").textContent = fact.text;
       byId("learning-source").href = source;

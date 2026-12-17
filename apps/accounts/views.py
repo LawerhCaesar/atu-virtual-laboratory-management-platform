@@ -14,12 +14,22 @@ from .forms import AccountAvailabilityForm, ApprovedAuthenticationForm, Registra
 from .models import User
 from .services import approve_for_academic_setup, reject_registration, reset_account_password
 from .services import change_account_availability
+from .access import WORKSPACES, access_options, workspace_hint
+
+
+def access(request):
+    return render(request, "accounts/access.html", {"workspaces": access_options(request)})
 
 
 def register(request):
     if request.user.is_authenticated:
         return redirect("core:dashboard")
-    form = RegistrationForm(request.POST or None)
+    hint = workspace_hint(request)
+    if hint == "administrator" and request.method == "GET":
+        messages.info(request, "Administrator accounts are created by authorised staff. Public registration is for Students and Lecturers.")
+        return redirect("accounts:access")
+    initial = {"role": WORKSPACES[hint]["role"]} if hint in {"student", "lecturer"} else {}
+    form = RegistrationForm(request.POST or None, initial=initial)
     if request.method == "POST" and form.is_valid():
         try:
             with transaction.atomic():
@@ -30,7 +40,7 @@ def register(request):
         else:
             return render(request, "accounts/registration_complete.html", {"registered_user": user})
     from apps.academics.catalogue import registration_catalogue
-    return render(request, "accounts/register.html", {"form": form, "academic_catalogue": registration_catalogue()})
+    return render(request, "accounts/register.html", {"form": form, "academic_catalogue": registration_catalogue(), "workspace": hint, "selected_workspace": WORKSPACES.get(hint)})
 
 
 class PlatformLoginView(LoginView):
@@ -38,7 +48,29 @@ class PlatformLoginView(LoginView):
     template_name = "accounts/login.html"
     redirect_authenticated_user = True
 
+    def dispatch(self, request, *args, **kwargs):
+        hint = workspace_hint(request)
+        if request.user.is_authenticated and hint and request.user.role != WORKSPACES[hint]["role"]:
+            messages.info(request, f"Your approved account uses the {request.user.get_role_display()} workspace. Opening your authorised dashboard.")
+            return redirect("core:dashboard")
+        return super().dispatch(request, *args, **kwargs)
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        hint = workspace_hint(self.request)
+        context.update(workspace=hint, selected_workspace=WORKSPACES.get(hint))
+        return context
+
+    def get_success_url(self):
+        if getattr(self, "workspace_mismatch", False):
+            return reverse("core:dashboard")
+        return super().get_success_url()
+
     def form_valid(self, form):
+        hint = workspace_hint(self.request)
+        self.workspace_mismatch = bool(hint and form.get_user().role != WORKSPACES[hint]["role"])
+        if self.workspace_mismatch:
+            messages.info(self.request, f"Your approved account uses the {form.get_user().get_role_display()} workspace. Opening your authorised dashboard.")
         response = super().form_valid(form)
         record_event(actor=self.request.user, action="LOGIN", request=self.request)
         return response

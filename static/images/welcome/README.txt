@@ -1,0 +1,1 @@
+Original SVG engineering illustrations created for the ATU Virtual Laboratory welcome interface. Illustrative teaching graphics, not calibrated component geometry or OEM artwork. No externally hosted photographs or external SVG dependencies.

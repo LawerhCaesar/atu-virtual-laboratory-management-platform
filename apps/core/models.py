@@ -61,7 +61,8 @@ class SupportRequest(models.Model):
         OPEN = "OPEN", "Open"
         RESOLVED = "RESOLVED", "Resolved"
 
-    submitted_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="support_requests")
+    submitted_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="support_requests", null=True, blank=True)
+    contact_email = models.EmailField(blank=True)
     subject = models.CharField(max_length=180)
     message = models.TextField(max_length=4000)
     status = models.CharField(max_length=16, choices=Status.choices, default=Status.OPEN)

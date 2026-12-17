@@ -140,6 +140,7 @@
     listening = false,
     reasonPinned = false;
   let localVoice = false, preparingVoice = false;
+  let lastSpeechFailure = null, manualRetryAvailable = false;
   let liveVoiceRequest = false, previousStarter = false, startSource = "none";
   const normalize = (s) =>
     s
@@ -421,11 +422,21 @@
   captureProgress.setAttribute("role", "status");
   captureProgress.textContent = "Audio capture → sound → speech → transcript: not tested yet.";
   $("#yp-speech").after(captureProgress);
+  const manualOption = document.createElement("label");
+  manualOption.id = "yp-manual-option"; manualOption.hidden = true;
+  const manual = document.createElement("input"); manual.id = "yp-manual"; manual.type = "checkbox";
+  manualOption.append(manual, document.createTextNode(" Finish manually on next browser-service try (one retry)"));
+  const finishButton = document.createElement("button"); finishButton.id = "yp-finish"; finishButton.type = "button";
+  finishButton.className = "btn btn-outline-primary"; finishButton.textContent = "Finish phrase"; finishButton.hidden = true;
+  $("#yp-stop-listening").after(finishButton, manualOption);
   const speech = YanksonSpeech.create({
     progress(state) {
       captureProgress.textContent =
         `Audio capture: ${state.audioCaptured ? "started" : "not reported"} · Sound: ${state.soundDetected ? "detected" : "not reported"} · Speech: ${state.speechDetected ? "detected" : "not reported"}.` +
-        (state.code === "RESULT" ? " Final transcript returned." : state.interim ? ` Partial words: “${state.interim}” (partial text is not an accepted command).` : "");
+        (state.code === "RESULT" ? " Final transcript returned." : "");
+    },
+    preview(text) {
+      window.dispatchEvent(new CustomEvent("yankson:speech-preview", { detail: { text } }));
     },
     recognitionFactory() {
       const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -441,7 +452,22 @@
         $("#yp-phrase-check").textContent =
           `Target: “${diagnosticRequest.command}” · Language: ${diagnosticRequest.language} · ${code}: ${message} · No final matching transcript in this attempt.`;
       }
-      listening = code === "LISTENING";
+      listening = busy && ["LISTENING", "SPEECH", "PROCESSING"].includes(code);
+      if (code === "NO_RESULT") {
+        manualRetryAvailable = !localVoice;
+        manualOption.hidden = !manualRetryAvailable;
+      }
+      if (!busy && !["RESULT", "CANCELLED"].includes(code)) {
+        lastSpeechFailure = { epoch: lab.row[24], message: code + " · " + message };
+        reasonPinned = true;
+        $("#yp-reason").textContent = lastSpeechFailure.message;
+      }
+      finishButton.hidden = !(busy && speech.active?.context.manualFinish);
+      finishButton.disabled = !speech.active?.started || !!speech.active?.finishRequested;
+      $("#yp-speech").dataset.state = code;
+      $("#yp-speech").dataset.mode = active?.mode || "none";
+      $("#yp-speech").dataset.message = message;
+      window.dispatchEvent(new CustomEvent("yankson:speech-status", { detail: { code, message, busy } }));
       if (!busy) active = null;
       $("#yp-speech").dataset.state = code;
       $("#yp-speech").textContent = code + " · " + message;
@@ -553,8 +579,8 @@
       );
       note(
         decision.accepted
-          ? "Voice command accepted by authorization layer. Inspect CAN and supervisor for crank acceptance."
-          : "Voice command refused by model.",
+          ? (lab.row[1] >= 2 ? "Voice command accepted. Inspect the actual engine state." : "Voice command matched, but cranking is blocked. Check CAN feedback and supervisor conditions.")
+          : "Voice command matched, but the controller refused it. Check the voice circuit connection and supervisor.",
       );
     },
   });
@@ -585,7 +611,15 @@
       }
       lab.start();
     }
+    lastSpeechFailure = null;
+    reasonPinned = false;
+    lastDecision = null;
+    $("#yp-reason").textContent = "New recognition request. Waiting for complete final words; no engine command has been issued.";
+    $("#yp-transcript").textContent = "";
+    const manualFinish = !localVoice && manualRetryAvailable && manual.checked;
+    manual.checked = false; manualRetryAvailable = false; manualOption.hidden = true;
     const context = {
+      manualFinish,
       runId: lab.runId,
       generation: lab.generation,
       epoch: lab.row[24],
@@ -646,6 +680,7 @@
     $("#yp-local-status").textContent="Browser speech service selected. This mode may send audio to the browser provider and needs a working recognition service.";
   };
   try{if(localStorage.getItem(voiceKey)==="local")prepareVoice();}catch{}
+  finishButton.onclick = () => speech.finishPhrase();
   $("#yp-listen").onclick = () => listen("production");
   $("#yp-test-phrase").onclick = () => listen("diagnostic");
   $("#yp-stop-listening").onclick = () =>
@@ -911,7 +946,10 @@
       invalidate("Permission expired or consumed.");
     if (previousAuthorization && !r[2] && r[1] < 2) {
       reasonPinned = false;
-      note("Voice permission expired. Make a new valid contact.");
+      if (lastSpeechFailure?.epoch === r[24]) {
+        reasonPinned = true;
+        $("#yp-reason").textContent = lastSpeechFailure.message + " Voice permission has now expired; make a new valid contact before retrying.";
+      } else note("Voice permission expired. Make a new valid contact.");
     }
     previousAuthorization = !!r[2];
     if (r[1] === 3)
@@ -934,6 +972,8 @@
         " s.";
   });
   window.addEventListener("yankson:run-start", () => {
+    lastSpeechFailure = null; manualRetryAvailable = false; manual.checked = false; manualOption.hidden = true; finishButton.hidden = true;
+    window.dispatchEvent(new CustomEvent("yankson:speech-preview", { detail: { text: "" } }));
     contact = null;
     cancelAnimationFrame(contactRAF);
     resetContactDisplay();
@@ -958,6 +998,8 @@
     $("#yp-speech").textContent =
       "NOT RUN — no recognition request in this run.";
     $("#yp-speech").dataset.state = "NOT RUN";
+    $("#yp-speech").dataset.mode = "none";
+    $("#yp-speech").dataset.message = "";
     $("#yp-transcript").textContent = "";
     captureProgress.textContent = "Audio capture → sound → speech → transcript: not tested yet.";
     $("#yp-diagnostic-count").textContent =

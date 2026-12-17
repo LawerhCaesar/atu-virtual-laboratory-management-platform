@@ -31,7 +31,8 @@ def test_home_never_waits_for_external_facts(client, monkeypatch):
     response = client.get(reverse("core:home"))
     assert response.status_code == 200
     assert b"Did you know?" in response.content
-    assert response.content.index(b"learning-title") < response.content.index(b"Secure platform access")
+    assert b"Secure platform access" not in response.content
+    assert b'href="/accounts/access/"' in response.content
     assert b"Source-checked backup fact" in response.content
     fetch.assert_not_called()
 

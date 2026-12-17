@@ -1,5 +1,6 @@
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
+from django.core.cache import cache
 from django.core.exceptions import PermissionDenied
 from django.core.paginator import Paginator
 from django.db import DatabaseError, connection, transaction
@@ -8,6 +9,7 @@ from django.http import Http404, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.crypto import salted_hmac
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_POST, require_safe
 
@@ -18,16 +20,18 @@ from apps.auditlog.services import record_event
 from apps.academics.models import CourseOffering
 from apps.practicals.models import ApprovedResource, Assessment, PracticalSubmission, PracticalTask
 
-from .forms import AdministratorNoticeForm, PlatformSettingsForm, SupportRequestForm, SupportResponseForm
+from .forms import GuestSupportRequestForm, AdministratorNoticeForm, PlatformSettingsForm, SupportRequestForm, SupportResponseForm
 from .models import AdministratorNotice, Notification, PlatformSettings, SupportRequest, is_internal_link
 from .services import cancel_notice, notice_recipients, notify, send_notice
 from .laboratory import ENGINE_MODEL_NAME, ENGINE_VIEW_KEYS, SYSTEM_MODELS, SYSTEMS
 from .learning_facts import backup_fact, random_fact
+from .welcome import SLIDES, artwork_key
 
 
 def home(request):
     # Never make sign-in/page rendering wait for an external content provider.
-    return render(request, "core/home.html", {"systems": SYSTEMS, "learning_fact": backup_fact()})
+    fact = backup_fact()
+    return render(request, "core/home.html", {"systems": SYSTEMS, "slides": SLIDES, "learning_fact": fact, "learning_artwork": artwork_key(fact["title"])})
 
 
 @never_cache
@@ -35,7 +39,8 @@ def home(request):
 def learning_fact(request):
     excluded = request.GET.getlist("exclude")[-10:]
     excluded = [value[:100] for value in excluded]
-    return JsonResponse(random_fact(excluded))
+    fact = random_fact(excluded)
+    return JsonResponse({**fact, "illustration": artwork_key(fact["title"])})
 
 
 @roles_required(User.Role.ADMINISTRATOR, User.Role.LECTURER, User.Role.STUDENT)
@@ -236,22 +241,39 @@ def notice_cancel(request, notice_id):
     return redirect("core:notice_detail", notice_id=notice.pk)
 
 
+@never_cache
 def help_page(request):
-    context = {"support_settings": PlatformSettings.objects.filter(pk=1).first()}
-    if request.user.is_authenticated and request.user.is_platform_active:
+    member = request.user.is_authenticated and request.user.is_platform_active
+    form_class = SupportRequestForm if member else GuestSupportRequestForm
+    form = form_class(request.POST if request.method == "POST" else None)
+    context = {"support_settings": PlatformSettings.objects.filter(pk=1).first(), "form": form, "member_support": member}
+    if member:
         context["support_requests"] = request.user.support_requests.all()[:25]
-        form = SupportRequestForm(request.POST if request.method == "POST" else None)
-        context["form"] = form
-        if request.method == "POST" and form.is_valid():
-            with transaction.atomic():
-                ticket = form.save(commit=False)
-                ticket.submitted_by = request.user
-                ticket.save()
-                record_event(actor=request.user, action="SUPPORT_REQUEST_CREATED", target=ticket)
-            messages.success(request, "Your support request has been recorded.")
+    if request.method == "POST" and form.is_valid():
+        # Hash the direct peer address; never trust a user-supplied forwarding header.
+        peer = salted_hmac("guest-support", request.META.get("REMOTE_ADDR", "unknown")).hexdigest()
+        key = "support-rate:" + peer
+        cache.add(key, 0, 3600)
+        try:
+            attempts = cache.incr(key)
+        except ValueError:
+            cache.set(key, 1, 3600)
+            attempts = 1
+        email = form.cleaned_data.get("contact_email", "").casefold()
+        recent = timezone.now() - timezone.timedelta(hours=1)
+        limited = attempts > 20 or (not member and SupportRequest.objects.filter(contact_email__iexact=email, created_at__gte=recent).count() >= 3)
+        if limited:
+            form.add_error(None, "Too many requests. Please try again later or use the support email above.")
+        else:
+            if not form.cleaned_data.get("website"):
+                with transaction.atomic():
+                    ticket = form.save(commit=False)
+                    ticket.submitted_by = request.user if member else None
+                    ticket.contact_email = email
+                    ticket.save()
+                    record_event(actor=request.user if member else None, action="SUPPORT_REQUEST_CREATED", target=ticket)
+            messages.success(request, "Your support request has been recorded. Never send passwords or private evidence.")
             return redirect("core:help")
-    elif request.method == "POST":
-        raise PermissionDenied
     return render(request, "core/help.html", context)
 
 
@@ -274,9 +296,10 @@ def support_review(request, ticket_id):
             ticket.reviewed_by = request.user
             ticket.reviewed_at = timezone.now()
             ticket.save()
-            notify(recipient=ticket.submitted_by, category=Notification.Category.SYSTEM, title=f"Support update: {ticket.subject}"[:180], message="An Administrator has responded to your platform support request. Open Help to read the response.", link=reverse("core:help"))
+            if ticket.submitted_by_id:
+                notify(recipient=ticket.submitted_by, category=Notification.Category.SYSTEM, title=f"Support update: {ticket.subject}"[:180], message="An Administrator has responded to your platform support request. Open Help to read the response.", link=reverse("core:help"))
             record_event(actor=request.user, action="SUPPORT_REQUEST_REVIEWED", target=ticket, metadata={"status": ticket.status})
-            messages.success(request, "Response saved and the account holder notified.")
+            messages.success(request, "Response saved and the account holder notified." if ticket.submitted_by_id else "Response saved internally. Contact this guest using their reply email; no email has been sent automatically.")
             return redirect("core:support_management")
     return render(request, "core/support_review.html", {"ticket": ticket, "form": form})
 

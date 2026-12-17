@@ -30,7 +30,6 @@ def test_public_learning_rotates_every_minute_and_can_pause(page, live_server, w
     page.route("**/learning/fact/*", respond)
     page.goto(live_server.url)
     expect(page.locator("#learning-topic")).to_have_text("Automotive lesson 1")
-    assert page.locator(".welcome-learning").evaluate("e => Boolean(e.compareDocumentPosition(document.querySelector('#access-title')) & Node.DOCUMENT_POSITION_FOLLOWING)")
     expect(page.locator("#learning-source")).to_have_attribute("href", "https://en.wikipedia.org/wiki/Electric_motor")
     expect(page.locator("#learning-license")).to_be_visible()
     page.clock.run_for(59000)
@@ -59,7 +58,8 @@ def test_public_learning_rotates_every_minute_and_can_pause(page, live_server, w
     destination.mkdir(parents=True, exist_ok=True)
     page.locator(".welcome-learning").scroll_into_view_if_needed()
     page.screenshot(path=str(destination / f"learning-{width}.png"))
-    page.get_by_role("link", name="Sign in", exact=True).click()
+    page.get_by_role("link", name="Sign in / Sign up", exact=False).click()
+    page.locator('[data-workspace="student"]').click()
     expect(page.get_by_role("heading", name="Sign in", exact=True)).to_be_visible()
 
 
@@ -84,7 +84,8 @@ def test_no_javascript_keeps_sourced_fact_and_sign_in(browser, live_server):
         page.goto(live_server.url)
         expect(page.get_by_role("heading", name="Did you know?", exact=True)).to_be_visible()
         expect(page.get_by_role("button", name="Another fact", exact=True)).not_to_be_visible()
-        page.get_by_role("link", name="Sign in", exact=True).click()
+        page.get_by_role("link", name="Sign in / Sign up", exact=False).click()
+        page.locator('[data-workspace="student"]').click()
         expect(page.get_by_role("heading", name="Sign in", exact=True)).to_be_visible()
     finally:
         context.close()

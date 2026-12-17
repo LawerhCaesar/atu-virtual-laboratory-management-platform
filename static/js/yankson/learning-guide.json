@@ -1,6 +1,6 @@
 {
   "title": "Authenticated Engine Starting: practical learning guide",
-  "version": "Voice recovery update · 16 December 2026 · default command Start",
+  "version": "Inline voice reader and deliberate retry · 17 December 2026 · local review · default command Start",
   "sections": [
     [
       "Before engine permission: check two independent services",
@@ -12,6 +12,16 @@
         "Capture and recognition are different services. A responsive waveform proves capture only. The recognition service may be unavailable or require internet access even when capture works. An unanswered device prompt is WAITING, not permission denied. Cancel stops a pending request; a stream that arrives late is closed.",
         "Recognition progresses through REQUESTING, STARTING SERVICE and LISTENING only after the service starts. A startup taking more than 8 seconds reports STARTUP_TIMEOUT; a session has a 20-second maximum. ERROR retains its cause after the end event. Retry or cancel without changing the 10-second production permission setting.",
         "From 22 November 2026 the current default phrase is Start, at the owner’s request. This is a new command configuration. The recorded Hey Start demonstration remains historical evidence; a new human Start trial has not yet been verified."
+      ]
+    ],
+    [
+      "Read the voice result beside the controls",
+      [
+        "Listen and Test spoken command keep the page stationary. The inline reader stays beside the button you chose. Connecting means the request has been sent; wait for Ready before speaking. Speech detected is an event from the recognizer, not proof that words were transcribed. Provisional words are displayed only while the request is active, cleared on completion and never retained in trial exports.",
+        "If the browser returns no final words, the first failure stays visible even after permission expires. Finish manually on next browser-service try offers one optional retry. Select that option, make a fresh short contact if production permission has expired, then deliberately select Listen. Say the whole active phrase, select Finish phrase and wait for recognition to end. Finish asks the service for final words; it cannot invent a transcript. Stop listening cancels instead. A diagnostic retry never starts the engine.",
+        "Manual finish is a browser-service option. On-device Vosk retains its automatic final-result path: use it when the browser service repeatedly returns no words. Both routes keep exact whole-phrase matching, one request at a time and the original permission, circuit and clock checks. Final text from several browser segments is combined; an unfinished extra segment blocks acceptance.",
+        "The compact virtual-engine monitor opens only when the controller actually enters CRANKING or RUNNING. It reports the start source, valid feedback RPM, starter and run supply; a later FAULT is shown if the panel remains open. Close hides it without changing engine state or moving the page. A matching phrase with a disconnected voice wire or invalid CAN is not a successful start.",
+        "At the exact 1.50-second release boundary, sampled contact and wall duration can differ. Test release at the boundary separately from holding contact high at the threshold. Live inputs now synchronize queued model steps before sampling, but a result is still rejected if the wall and model clocks diverge beyond the allowed tolerance. These are controller timing checks, not recognition accuracy measurements."
       ]
     ],
     [

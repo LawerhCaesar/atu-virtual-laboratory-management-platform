@@ -41,6 +41,14 @@ class SupportRequestForm(forms.ModelForm):
         help_texts = {"message": "Describe the problem without passwords or sensitive evidence. This is platform support, not research-study feedback."}
 
 
+class GuestSupportRequestForm(SupportRequestForm):
+    contact_email = forms.EmailField(label="Reply email", max_length=254, help_text="Only platform administrators can see this address. Do not send passwords.")
+    website = forms.CharField(required=False, widget=forms.HiddenInput)
+
+    class Meta(SupportRequestForm.Meta):
+        fields = ["contact_email", "subject", "message"]
+
+
 class SupportResponseForm(forms.ModelForm):
     response = forms.CharField(max_length=4000, widget=forms.Textarea)
 

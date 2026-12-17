@@ -20,3 +20,8 @@ def test_speech_lifecycle_and_local_asset_integrity():
  manifest=json.loads((folder/'provenance.json').read_text())
  for name,digest in manifest['files'].items():
   assert hashlib.sha256((folder/name).read_bytes()).hexdigest()==digest,name
+
+
+def test_voice_reader_controller_regressions():
+ result=subprocess.run(['node','tests/yankson/voice-reader.cjs','static/js/yankson'],capture_output=True,text=True)
+ assert result.returncode==0,result.stdout+result.stderr

@@ -200,9 +200,9 @@ def test_support_request_privacy_response_and_notification(client, workflow):
     assert "Open the assigned task" in client.get(reverse("core:help")).content.decode()
 
 
-def test_anonymous_support_post_is_denied(client):
+def test_anonymous_support_requires_reply_address(client):
     assert client.get(reverse("core:help")).status_code == 200
-    assert client.post(reverse("core:help"), {"subject": "Spam", "message": "Example"}).status_code == 403
+    assert client.post(reverse("core:help"), {"subject": "Spam", "message": "Example"}).status_code == 200
     assert not SupportRequest.objects.exists()
 
 

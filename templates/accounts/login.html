@@ -5,7 +5,7 @@
 <section class="access-introduction">
   <p class="eyebrow">Secure access</p>
   <h1 class="h2">Sign in</h1>
-  <p class="text-secondary">Approved administrators, lecturers and students use the same sign-in page.</p>
+  {% if selected_workspace %}<p class="text-secondary">{{ selected_workspace.label }} workspace · Sign in with your approved account.</p>{% else %}<p class="text-secondary">Approved administrators, lecturers and students use the same sign-in page.</p>{% endif %}
   <p class="access-description">Your approved identity connects you to the correct academic record and role-controlled workspace.</p>
   <ol class="access-steps"><li>Register</li><li>Admin approval</li><li>Academic setup</li><li>Workspace</li></ol>
   {% include "includes/access_credit.html" %}
@@ -13,12 +13,13 @@
 <div class="form-shell">
   <form method="post" novalidate class="card card-body shadow-sm">
     <p class="eyebrow">Account credentials</p>
-    {% csrf_token %}
+    {% csrf_token %}{% if workspace %}<input type="hidden" name="workspace" value="{{ workspace }}">{% endif %}
     {% include "includes/form_fields.html" %}
     {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
     <button class="btn btn-primary" type="submit">Sign in</button>
   </form>
-  <p class="small text-secondary mt-3">Need access? <a href="{% url 'accounts:register' %}">Request a Student / Lecturer account</a>.</p>
+  {% if workspace == "administrator" %}<p class="small text-secondary mt-3">Administrator accounts are managed by authorised institutional staff.</p>{% elif workspace %}<p class="small text-secondary mt-3">Need access? <a href="{% url 'accounts:register' %}?role={{ workspace }}">Request a {{ selected_workspace.label }} account</a>.</p>{% else %}<p class="small text-secondary mt-3">Need access? <a href="{% url 'accounts:access' %}">Choose a Student or Lecturer workspace to register</a>.</p>{% endif %}
+  <a class="small" href="{% url 'accounts:access' %}">← Choose another workspace</a>
 </div>
 </div>
 {% endblock %}
