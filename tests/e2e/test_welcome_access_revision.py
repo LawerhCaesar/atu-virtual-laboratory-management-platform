@@ -26,6 +26,9 @@ def test_welcome_and_access_layout_keyboard_and_assets(page, live_server, width,
     out=Path('test-results/welcome-access');out.mkdir(parents=True,exist_ok=True)
     for route,name in [('/','home'),('/accounts/access/','access')]:
         page.goto(live_server.url+route)
+        if route == '/':
+            expect(page.locator('#learning-topic')).to_have_text('Lesson 1')
+        page.wait_for_function("[...document.images].filter(i=>!i.closest('[hidden]')).every(i=>i.complete&&i.naturalWidth>0)")
         expect(page.locator('footer small')).to_contain_text('© 2026 Atrax-R Technologies. All rights reserved.')
         expect(page.locator('footer')).to_have_count(1)
         metrics=page.evaluate('''()=>({width:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight,footer:document.querySelector('footer').getBoundingClientRect().bottom+scrollY})''')
