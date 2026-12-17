@@ -13,7 +13,7 @@ pytestmark = [pytest.mark.e2e, pytest.mark.django_db(transaction=True)]
 def test_system_selection_branding_catalogues_and_launch(page, demo_records, live_server, width):
     page.set_viewport_size({"width": width, "height": 900})
     page.goto(live_server.url)
-    expect(page.locator(".engineering-fields dt")).to_have_count(5)
+    expect(page.locator(".engineering-fields [data-slide-index]")).to_have_count(5)
     expect(page.locator(".engineering-fields")).to_contain_text("FCEV")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.goto(live_server.url + "/accounts/login/")

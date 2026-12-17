@@ -289,7 +289,8 @@ def support_management(request):
 @administrator_required
 def support_review(request, ticket_id):
     with transaction.atomic():
-        ticket = get_object_or_404(SupportRequest.objects.select_for_update().select_related("submitted_by"), pk=ticket_id)
+        # Guest owners are nullable: lock the ticket, not the optional joined account.
+        ticket = get_object_or_404(SupportRequest.objects.select_for_update(of=("self",)).select_related("submitted_by"), pk=ticket_id)
         form = SupportResponseForm(request.POST if request.method == "POST" else None, instance=ticket)
         if request.method == "POST" and form.is_valid():
             ticket = form.save(commit=False)

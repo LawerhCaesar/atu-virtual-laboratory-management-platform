@@ -194,7 +194,7 @@ def test_REG_01_interlocks_and_original_crank_deadline(page, demo_records, live_
 
 def test_UI_02_layout_and_visible_decision_record(page, demo_records, live_server):
     basic_lab(page, demo_records, live_server)
-    with acceptance(page, 'UI-02', 'Automated Chrome layout, keyboard and mouse; isolated demo account', 'Narrow pane and mobile layout remain unclipped; collapse/show retains outputs; Listen reveals latest decision; only layout preference persists') as observed:
+    with acceptance(page, 'UI-02', 'Automated Chrome layout, keyboard and mouse; isolated demo account', 'Narrow pane and mobile layout remain unclipped; collapse/show retains outputs; Listen keeps the page stationary and explains missing permission; only layout preference persists') as observed:
         divider = page.locator('#ys-input-divider')
         divider.focus()
         divider.press('Home')
@@ -212,9 +212,11 @@ def test_UI_02_layout_and_visible_decision_record(page, demo_records, live_serve
         for width in [1366,390]:
             page.set_viewport_size({'width':width,'height':768})
             page.evaluate('scrollTo(0,document.body.scrollHeight)')
+            page.locator('#yp-listen').scroll_into_view_if_needed()
+            before = page.evaluate('scrollY')
             page.locator('#yp-listen').click()
-            box = page.locator('#ys-live-feedback').bounding_box()
-            assert box['y'] >= -1 and box['y']+box['height'] <= 768
+            assert abs(page.evaluate('scrollY') - before) <= 2
+            expect(page.locator('#yp-listen-help')).to_contain_text('No current voice permission')
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
             page.locator('#ys-input-toggle').click()
             expect(page.locator('#ys-inputs')).to_be_hidden()
@@ -222,4 +224,4 @@ def test_UI_02_layout_and_visible_decision_record(page, demo_records, live_serve
             expect(page.locator('#yp-hold')).to_be_visible()
         preference=page.evaluate("JSON.parse(localStorage.getItem('atu:yankson:layout:v1:'+document.querySelector('#yp-workbench').dataset.user))")
         assert set(preference)=={'width','collapsed'}
-        observed.update(desktopMinimumWidth=width_at_home,keyboardWidthAfterArrow=290,viewportWidthsChecked=[1366,390],noHorizontalOverflow=True,decisionBroughtIntoView=True,savedPreference=preference)
+        observed.update(desktopMinimumWidth=width_at_home,keyboardWidthAfterArrow=290,viewportWidthsChecked=[1366,390],noHorizontalOverflow=True,listenKeptPageStationary=True,missingPermissionExplained=True,savedPreference=preference)

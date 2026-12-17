@@ -80,3 +80,9 @@ Test logs live under `review-evidence/2026-12-17-follow-up/`: `unit-final.log`, 
 - New route: `/accounts/access/`. Existing `/`, `/help/`, `/accounts/login/`, `/accounts/register/`, protected module routes and discovery API remain in place.
 
 Local preview: [welcome](http://127.0.0.1:8898/) · [access](http://127.0.0.1:8898/accounts/access/) · [voice module](http://127.0.0.1:8898/virtual-lab/ice/authenticated-engine-starting/). These addresses are local previews, not the production website.
+
+## Production-promotion follow-up
+
+The owner subsequently requested production deployment. The first full PostgreSQL/Linux CI run exposed a support-review query that attempted to lock the nullable side of the guest-account outer join. Review now explicitly locks only the support ticket (`select_for_update(of=("self",))`), preserving transactional updates for both guest and account-owned requests. Existing member and guest review tests execute the actual query in PostgreSQL CI. Local SQLite tests alone could not expose that database-specific error.
+
+Additional existing browser assertions were updated for the requested interface: role access replaces the old direct Sign in link, category buttons replace definition-list labels, provisional words live only in the inline reader, the introduction container carries the inherited motion, and Listen is required to stay stationary rather than force the output panel into view. This preserves the underlying accessibility, navigation, privacy and authorization checks. Focused support tests (59), motion/speech checks (3) and desktop/mobile catalogue/decision-layout checks (3) passed locally before republishing. Full production CI and Render results are recorded separately in the release evidence; this section does not pre-claim their success.
