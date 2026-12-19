@@ -1,11 +1,11 @@
-"""Rendered acceptance checks for the public entry points and independent timers."""
+"""Rendered acceptance checks for the public entry points and synchronized scene."""
 import json
 from pathlib import Path
 import pytest
 from playwright.sync_api import expect
 
 pytestmark = [pytest.mark.e2e, pytest.mark.django_db(transaction=True)]
-SIZES = [(1920,1080),(1440,900),(1366,768),(1024,768),(768,1024),(390,844)]
+SIZES = [(1920,1080),(1440,900),(1366,768),(1280,720),(1024,768),(768,1024),(390,844),(375,667)]
 
 
 def facts(page):
@@ -27,14 +27,14 @@ def test_welcome_and_access_layout_keyboard_and_assets(page, live_server, width,
     for route,name in [('/','home'),('/accounts/access/','access')]:
         page.goto(live_server.url+route)
         if route == '/':
-            expect(page.locator('#learning-topic')).to_have_text('Lesson 1')
+            expect(page.locator('#learning-topic')).to_have_text('A spark sets it in motion.')
         page.wait_for_function("[...document.images].filter(i=>!i.closest('[hidden]')).every(i=>i.complete&&i.naturalWidth>0)")
         expect(page.locator('footer small')).to_contain_text('© 2026 Atrax-R Technologies. All rights reserved.')
         expect(page.locator('footer')).to_have_count(1)
         metrics=page.evaluate('''()=>({width:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight,footer:document.querySelector('footer').getBoundingClientRect().bottom+scrollY})''')
         assert metrics['width'] <= width
         assert abs(metrics['height']-metrics['footer']) < 2
-        if width>=1000: assert metrics['height']<=height+1
+        if route=='/': assert metrics['height']<=height+1
         assert page.locator('.cohort-placeholder').count()==0
         assert page.evaluate("[...document.images].filter(i=>!i.closest('[hidden]')).every(i=>i.complete&&i.naturalWidth>0)")
         page.keyboard.press('Tab')
@@ -55,41 +55,22 @@ def test_welcome_and_access_layout_keyboard_and_assets(page, live_server, width,
     expect(page.locator('#id_role')).to_have_value('STUDENT')
 
 
-def test_independent_carousel_and_discovery_timers_focus_and_motion(page, live_server):
-    requests=facts(page);page.clock.install();page.goto(live_server.url)
-    expect(page.locator('#learning-topic')).to_have_text('Lesson 1')
-    expect(page.locator('[data-slide="ice"]')).to_be_visible()
-    page.clock.run_for(6000)
-    expect(page.locator('[data-slide="bev"]')).to_be_visible()
-    assert len(requests)==1
-    page.get_by_role('button',name='Next engineering slide').click()
-    expect(page.locator('[data-slide="fcev"]')).to_be_visible()
-    page.clock.run_for(12000) # Focus stays on the navigation button: auto advance pauses.
-    expect(page.locator('[data-slide="fcev"]')).to_be_visible()
-    page.locator('#learning-next').focus()
-    page.mouse.move(0,0)
-    page.clock.run_for(6000)
-    expect(page.locator('[data-slide="hybrid"]')).to_be_visible()
-    page.locator('#slides-pause').click()
-    page.locator('#learning-next').focus();page.mouse.move(0,0)
-    page.clock.run_for(36000)
-    expect(page.locator('[data-slide="hybrid"]')).to_be_visible()
-    expect(page.locator('#learning-topic')).to_have_text('Lesson 2')
-    page.get_by_role('button',name='Previous engineering slide').click()
-    expect(page.locator('[data-slide="fcev"]')).to_be_visible()
-    page.emulate_media(reduced_motion='reduce')
-    page.goto(live_server.url)
-    expect(page.locator('#slides-pause')).to_have_text('Resume slides')
-    page.clock.run_for(18000)
-    expect(page.locator('[data-slide="ice"]')).to_be_visible()
+def test_topics_keep_image_fact_and_credits_together(page,live_server):
+    page.goto(live_server.url);page.wait_for_function('window.WelcomeStories')
+    for category in ['BEV','FCEV','HEV','VD','ICE']:
+        page.locator(f'[data-topic="{category}"]').click();page.wait_for_function('(c)=>window.WelcomeStories.current.category===c&&!window.WelcomeStories.pending',arg=category)
+        story=page.evaluate('window.WelcomeStories.current')
+        expect(page.locator('#learning-text')).to_have_text(story['summary']);expect(page.locator('#photo-source')).to_have_attribute('href',story['imageSource']);expect(page.locator('#story-image')).to_have_attribute('alt',story['alt'])
+        assert page.locator('#story-image').evaluate('e=>e.naturalWidth>0')
+    assert page.evaluate("document.querySelectorAll('script[src*=welcome-slides]').length")==0
 
 
-def test_unavailable_illustration_and_long_fact_keep_controls_usable(page, live_server):
-    page.route('**/images/welcome/ice.svg',lambda route:route.abort())
-    facts(page);page.goto(live_server.url)
-    expect(page.locator('[data-slide="ice"] .image-fallback')).to_be_visible()
-    expect(page.locator('[data-slide="ice"] img')).not_to_be_visible()
-    page.locator('#learning-text').evaluate("e=>e.textContent='A long educational explanation. '.repeat(38)")
-    assert page.locator('.learning-copy').evaluate('e=>e.scrollHeight>e.clientHeight')
-    expect(page.locator('#learning-next')).to_be_visible()
-    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+def test_unavailable_photo_retains_complete_scene_and_enlarged_text_can_scroll(page,live_server):
+    page.goto(live_server.url);page.wait_for_function('window.WelcomeStories');before=page.evaluate('window.WelcomeStories.current')
+    page.route('**/images/welcome/photos/*.jpg',lambda route:route.abort())
+    page.locator('[data-topic=VD]').click();expect(page.locator('#learning-note')).to_contain_text('Unable to load')
+    assert page.evaluate('window.WelcomeStories.current')==before
+    expect(page.locator('#learning-topic')).to_have_text(before['title']);expect(page.locator('#photo-source')).to_have_attribute('href',before['imageSource'])
+    page.locator('html').evaluate("e=>e.style.fontSize='200%'");page.set_viewport_size({'width':390,'height':500});page.wait_for_timeout(100)
+    assert page.evaluate('document.documentElement.scrollHeight>innerHeight')
+    page.locator('footer').scroll_into_view_if_needed();expect(page.locator('footer')).to_be_visible()

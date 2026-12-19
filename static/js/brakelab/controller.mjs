@@ -1,4 +1,4 @@
-import {DEFAULT_BRAKE_INPUTS, DEFAULT_BRAKE_CALIBRATION, MODULE_ID, MODULE_VERSION, calculateBrakeAllocation, clamp} from "./model.mjs";
+import {DEFAULT_BRAKE_INPUTS, DEFAULT_BRAKE_CALIBRATION,BRAKE_PROFILES,resolveBrakeCalibration, MODULE_ID, MODULE_VERSION, calculateBrakeAllocation, clamp} from "./model.mjs";
 
 /** Screen playback only. Operating-point results are never integrated or overwritten. */
 export function playbackFrame(result, elapsedS, calibration=DEFAULT_BRAKE_CALIBRATION) {
@@ -19,14 +19,14 @@ export function playbackFrame(result, elapsedS, calibration=DEFAULT_BRAKE_CALIBR
 export class BrakeSimulation {
   constructor() { this.reset(); }
   reset() { this.calculate(DEFAULT_BRAKE_INPUTS,DEFAULT_BRAKE_CALIBRATION); }
-  calculate(inputs, calibration=this.calibration||DEFAULT_BRAKE_CALIBRATION) {
-    const result=calculateBrakeAllocation(inputs,calibration);
-    this.calibration={...calibration};this.inputs={...inputs}; this.result=result; this.error=null;
+  calculate(inputs, calibration=this.calibration||DEFAULT_BRAKE_CALIBRATION,profile=this.profile||BRAKE_PROFILES.GUIDE) {
+    const result=calculateBrakeAllocation(inputs,calibration,profile);
+    this.profile=profile;this.calibration=resolveBrakeCalibration(calibration,profile);this.inputs={...inputs}; this.result=result; this.error=null;
     this.elapsedS=0; this.running=false; this.hasRun=false; this.mode="Preview";
   }
   fail(error) { this.error=error.message; this.running=false; this.mode="Calculation error"; }
-  run(inputs, motion=true, calibration=this.calibration) {
-    this.calculate(inputs,calibration); this.hasRun=true;
+  run(inputs, motion=true, calibration=this.calibration,profile=this.profile) {
+    this.calculate(inputs,calibration,profile); this.hasRun=true;
     this.running=motion && this.result.visual.animationDurationS>0;
     this.mode=this.running ? "Playing" : !motion ? "Static result · motion off" : this.result.vehicleSpeedMps===0 ? "Stationary" : "No braking · no stopping estimate";
   }
@@ -41,7 +41,9 @@ export class BrakeSimulation {
   frame() { return playbackFrame(this.result,this.elapsedS,this.calibration); }
   payload() {
     if (this.error) throw new Error(`Cannot export last-valid results: ${this.error}`);
-    return {moduleId:MODULE_ID,moduleVersion:MODULE_VERSION,sourceBasis:"Programmer guide and supplied prompt; no SLX or MATLAB runtime verification",
+    return {moduleId:MODULE_ID,moduleVersion:MODULE_VERSION,sourceBasis:this.profile===BRAKE_PROFILES.WILSON?'Written Wilson correction brief; revised thesis and native model unavailable; no SLX or MATLAB runtime verification':'Programmer guide and supplied prompt; no SLX or MATLAB runtime verification',
+      profile:this.profile,powerConvention:this.result.powerConvention,modelRevision:this.result.modelRevision,calibrationRevision:this.profile,sampleIntervalS:.05,caseId:this.caseId||'custom',
+      interface:{version:'wilson-symbolic-v1',nativeNumericCodesVerified:false,integration:'Reusable browser calculation; neighbouring-module exchange unverified',inputs:{brake_demand:this.inputs.brakeDemand,vehicle_mass:this.inputs.vehicleMassKg,vehicle_speed:this.inputs.vehicleSpeedKph,battery_soc:this.inputs.batterySocPct,battery_temp:this.inputs.batteryTempC,battery_voltage:this.inputs.batteryVoltageV,motor_regen_torque_max:this.inputs.motorRegenTorqueLimitNm,motor_regen_power_max:this.inputs.motorRegenPowerLimitKw,battery_charge_current_max:this.inputs.chargeCurrentLimitA,battery_charge_power_max:this.inputs.chargePowerLimitKw,regen_enable:!!this.inputs.regenEnabled},outputs:{F_regen:this.result.regenerativeForceN,F_friction:this.result.frictionForceN,P_battery:this.result.batteryChargePowerKw*1000,I_battery:this.result.regenerativeCurrentA,active_limit:this.result.activeLimitCode,input_status:'VALID'},units:{brake_demand:'ratio',vehicle_mass:'kg',battery_voltage:'V',motor_regen_torque_max:'N m',battery_charge_current_max:'A',regen_enable:'Boolean',active_limit:'symbolic code',input_status:'symbolic code',vehicle_speed:'km/h',battery_soc:'%',battery_temp:'degC',motor_regen_power_max:'kW',battery_charge_power_max:'kW',F_regen:'N',F_friction:'N',P_battery:'W',I_battery:'A'}},
       inputs:{...this.inputs},calibration:{...this.calibration},
       result:{...this.result,warnings:[...this.result.warnings],visual:{...this.result.visual}},
       status:{valid:true,forceBalanceValid:Math.abs(this.result.forceBalanceResidualN)<.001},

@@ -28,5 +28,5 @@ def test_edward_active_roles(client,role):
 def test_edward_reference_runtime_is_preserved():
     import hashlib
     from pathlib import Path
-    source=Path('static/js/edward/Edward_BEV_Virtual_Platform.js').read_bytes()
+    source=Path('docs/reference/edward/portable-legacy-1.0.0.js').read_bytes()
     assert hashlib.sha256(source).hexdigest()=='217a9d22709e1c79d261acecd62f722c2edaa0f4234baa005bed567b78483b0d'

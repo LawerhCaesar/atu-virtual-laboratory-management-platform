@@ -32,7 +32,7 @@ def test_reference_charts_exports_and_playback(page,demo_records,live_server):
     open_steering(page,demo_records,live_server);run(page)
     expect(output(page,'yawRateDegPerS')).to_have_text('4.703')
     expect(output(page,'sideslipDeg')).to_have_text('-0.17837')
-    expect(output(page,'xM')).to_have_text('153.963')
+    expect(output(page,'xM')).to_have_text('153.970')
     expect(page.locator('.steering-plot-group')).to_have_count(4)
     expect(page.locator('.steering-chart-grid svg')).to_have_count(10)
     expect(page.locator('.steering-chart-grid svg polyline')).to_have_count(11)

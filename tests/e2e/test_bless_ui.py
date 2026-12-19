@@ -75,10 +75,10 @@ def test_native_example_full_resolution_exports_and_extended_roundtrip(page,demo
 
 def test_constraints_limits_and_cancellation(page,demo_records,live_server):
     open_lab(page,demo_records,live_server);example(page,'uphill_shortfall')
-    expect(page.locator('#bless-eligibility')).to_contain_text('Native comparison eligible: No')
+    expect(page.locator('#bless-eligibility')).to_contain_text('Study cost saving eligible: No')
     expect(page.locator('#bless-demand')).to_contain_text('not fully supported')
     example(page,'hydrogen_depletion');expect(page.locator('[data-bless-output=hydrogen_remaining_kg]')).to_have_text('0.000 kg')
-    example(page,'priced_cycle');expect(page.locator('#bless-eligibility')).to_contain_text('Cost saving eligible: Yes')
+    example(page,'priced_cycle');expect(page.locator('#bless-eligibility')).to_contain_text('Study cost saving eligible: Yes')
     page.locator('#bless-mode').select_option('distance');page.locator('#bless-distance').fill('1000');advanced(page);page.locator('#bless-duration').fill('2');run(page)
     expect(page.locator('#bless-route-summary')).to_contain_text('time limit reached before target')
     page.locator('#bless-duration').fill('14400');page.locator('#bless-run').click();page.locator('#bless-cancel').click();expect(page.locator('#bless-status')).to_contain_text('cancelled')

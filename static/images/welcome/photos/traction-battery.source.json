@@ -1,0 +1,85 @@
+{
+  "key": "traction-battery",
+  "file": "Battery-Pack-Leaf.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Battery-Pack-Leaf.jpg",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/65/Battery-Pack-Leaf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "metadata": {
+    "DateTime": {
+      "value": "2010-12-08 09:27:31",
+      "source": "mediawiki-metadata",
+      "hidden": ""
+    },
+    "ObjectName": {
+      "value": "Battery-Pack-Leaf",
+      "source": "mediawiki-metadata"
+    },
+    "CommonsMetadataExtension": {
+      "value": 1.2,
+      "source": "extension",
+      "hidden": ""
+    },
+    "Categories": {
+      "value": "GFDL|Traction batteries|License migration redundant|CC-BY-SA-4.0,3.0,2.5,2.0,1.0|Self-published work|Orange and white objects|Nissan Leaf (ZE0)",
+      "source": "commons-categories",
+      "hidden": ""
+    },
+    "Assessments": {
+      "value": "",
+      "source": "commons-categories",
+      "hidden": ""
+    },
+    "ImageDescription": {
+      "value": "Battery-pack of the Nissan Leaf.",
+      "source": "commons-desc-page"
+    },
+    "DateTimeOriginal": {
+      "value": "2010-12-08",
+      "source": "commons-desc-page"
+    },
+    "Credit": {
+      "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+      "source": "commons-desc-page"
+    },
+    "Artist": {
+      "value": "Gereon Meyer",
+      "source": "commons-desc-page"
+    },
+    "LicenseShortName": {
+      "value": "CC BY-SA 4.0",
+      "source": "commons-desc-page",
+      "hidden": ""
+    },
+    "UsageTerms": {
+      "value": "Creative Commons Attribution-Share Alike 4.0",
+      "source": "commons-desc-page"
+    },
+    "AttributionRequired": {
+      "value": "true",
+      "source": "commons-desc-page",
+      "hidden": ""
+    },
+    "LicenseUrl": {
+      "value": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "commons-desc-page"
+    },
+    "Copyrighted": {
+      "value": "True",
+      "source": "commons-desc-page",
+      "hidden": ""
+    },
+    "Restrictions": {
+      "value": "",
+      "source": "commons-desc-page",
+      "hidden": ""
+    },
+    "License": {
+      "value": "cc-by-sa-4.0",
+      "source": "commons-templates",
+      "hidden": ""
+    }
+  },
+  "originalSha256": "098e77bc03de7a185603d8000c9cc58ec7434f444576454c0b367594d06de7f5",
+  "assetSha256": "8894f72e896dda028bd1cfda95e65648145c8df1059191a375fc0fc5f4bd1603",
+  "adaptation": "Resized JPEG; browser crops for layout. No components altered.",
+  "checkedAt": "2026-12-17"
+}

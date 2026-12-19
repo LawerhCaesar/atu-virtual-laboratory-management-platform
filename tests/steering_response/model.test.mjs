@@ -4,7 +4,7 @@ import {DEFAULT_VEHICLE as V,DEFAULT_SCENARIO as S,simulateSteeringResponse as s
 const near=(actual,expected,tolerance)=>assert.ok(Math.abs(actual-expected)<=tolerance,`${actual} differs from ${expected}`);
 test('reference RK4 case matches all eleven outputs and maintains contract order',()=>{
  const r=simulate();assert.equal(r.samples.length,1001);assert.equal(r.solver.internalSubsteps,1);assert.deepEqual(r.parameters,V);assert.deepEqual(r.scenario,S);
- const expected=[4.7027,-.17837,1.36797,.13945,200.615,41.876,153.963,51.465,1172.54,879.41,16];
+ const expected=[4.7027,-.17837,1.36797,.13945,200.615,41.868283,153.969730,51.446621,1172.54,879.41,16];
  r.platformVector.forEach((v,i)=>near(v,expected[i],Math.max(.00001,Math.abs(expected[i])*.001)));
  assert.deepEqual(r.outputVectorOrder,['yawRateDegPerS','sideslipDeg','lateralAccelerationMps2','lateralAccelerationG','turningRadiusM','headingDeg','xM','yM','frontLateralForceN','rearLateralForceN','steeringWheelAngleDeg']);
  assert.deepEqual(r.platformVector,platformVector(r.final));assert.equal(r.final.timeS,10);assert.equal(r.samples[0].xM,0);

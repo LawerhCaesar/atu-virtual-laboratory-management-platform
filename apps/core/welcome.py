@@ -14,3 +14,11 @@ def artwork_key(title):
         if any(word in title for word in words):
             return key
     return "general"
+
+
+def welcome_stories():
+    """Local, reviewed fact/photo pairs. No network calls during page rendering."""
+    import json
+    from pathlib import Path
+    from django.conf import settings
+    return json.loads((Path(settings.BASE_DIR) / "static/data/welcome-stories.json").read_text())

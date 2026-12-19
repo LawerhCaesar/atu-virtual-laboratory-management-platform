@@ -20,7 +20,7 @@
  * animationDurationS:number,regenIntensity01:number,frictionHeatIntensity01:number,batteryChargeIntensity01:number}} BrakeAllocationResult
  */
 export const MODULE_ID = "brakelab";
-export const MODULE_VERSION = "1.0.0";
+export const MODULE_VERSION = "2.0.0-profiles";
 export const DEFAULT_BRAKE_CALIBRATION = Object.freeze({maxServiceDecelMps2:3.5,
   wheelRadiusM:.31, gearRatio:9, drivetrainEfficiency:.92, regenEfficiency:.88,
   speedCutoffMps:2, fullRegenSpeedMps:5, socDeratePct:80, socStopPct:95,
@@ -39,6 +39,18 @@ export const FIELDS = [
   ["regenEnabled","Regeneration Enabled","",true,0,1,1,"Motor and regenerative system","Off sends all requested braking force to friction. The reusable function also accepts a finite numeric enable factor, clamped to 0–1, as in the reference."],
 ].map(([key,label,unit,value,min,max,step,group,purpose])=>({key,label,unit,value,min,max,step,group,purpose}));
 export const DEFAULT_BRAKE_INPUTS = Object.freeze(Object.fromEntries(FIELDS.map(f=>[f.key,f.value])));
+export const BRAKE_PROFILES=Object.freeze({GUIDE:'guide-1.0.0',WILSON:'wilson-thesis-1.0.0'});
+export const WILSON_BRAKE_INPUTS=Object.freeze({...DEFAULT_BRAKE_INPUTS,brakeDemand:.35,vehicleMassKg:1800,vehicleSpeedKph:60,batterySocPct:60,batteryTempC:25,batteryVoltageV:400,chargeCurrentLimitA:150,chargePowerLimitKw:60,motorRegenTorqueLimitNm:180,motorRegenPowerLimitKw:60,regenEnabled:true});
+export const WILSON_BRAKE_CALIBRATION=Object.freeze({...DEFAULT_BRAKE_CALIBRATION,maxServiceDecelMps2:4,regenEfficiency:.828,motorInverterEfficiency:.90,speedCutoffMps:3/3.6,fullRegenSpeedMps:15/3.6,coldCutoffC:0,hotCutoffC:50});
+export function resolveBrakeCalibration(calibration,profile=BRAKE_PROFILES.GUIDE){
+ if(!Object.values(BRAKE_PROFILES).includes(profile))throw new Error('Choose a supported brake power convention.');
+ const c={...calibration};
+ if(profile===BRAKE_PROFILES.WILSON){
+  if(!Number.isFinite(c.motorInverterEfficiency)||c.motorInverterEfficiency<=0||c.motorInverterEfficiency>1)throw new Error('Motor-inverter efficiency must be in (0,1].');
+  c.regenEfficiency=c.drivetrainEfficiency*c.motorInverterEfficiency;
+ }
+ return c;
+}
 // Display metadata only; all values are calculated by the pure function below.
 export const OUTPUTS = [
   ["requestedDecelerationMps2","Requested deceleration","m/s²",2],
@@ -85,7 +97,9 @@ function validateCalibration(c) {
 /** @param {BrakeAllocationInputs} rawInputs
  * @param {BrakeAllocationCalibration} calibration
  * @returns {BrakeAllocationResult} */
-export function calculateBrakeAllocation(rawInputs, calibration=DEFAULT_BRAKE_CALIBRATION) {
+export function calculateBrakeAllocation(rawInputs, calibration=DEFAULT_BRAKE_CALIBRATION, profile=BRAKE_PROFILES.GUIDE) {
+  calibration=resolveBrakeCalibration(calibration,profile);
+  const study=profile===BRAKE_PROFILES.WILSON;
   const validation=validateInputs(rawInputs);
   if (!validation.valid) throw new Error(Object.entries(validation.errors).map(([k,v])=>`${k}: ${v}`).join(" "));
   validateCalibration(calibration);
@@ -104,7 +118,7 @@ export function calculateBrakeAllocation(rawInputs, calibration=DEFAULT_BRAKE_CA
   const motorSpeedRpm=wheelAngularSpeedRadS*c.gearRatio*60/(2*Math.PI);
   const speedFactor=clamp((vehicleSpeedMps-c.speedCutoffMps)/(c.fullRegenSpeedMps-c.speedCutoffMps),0,1);
   const torqueForceLimitN=speedFactor*i.motorRegenTorqueLimitNm*c.gearRatio*c.drivetrainEfficiency/c.wheelRadiusM;
-  const powerForceLimitN=speedFactor*i.motorRegenPowerLimitKw*1000/safeSpeedMps;
+  const powerForceLimitN=speedFactor*i.motorRegenPowerLimitKw*1000/(safeSpeedMps*(study?c.regenEfficiency:1));
   const socFactor=clamp((c.socStopPct-batterySocPct)/(c.socStopPct-c.socDeratePct),0,1);
   const coldFactor=clamp((i.batteryTempC-c.coldCutoffC)/(c.coldFullC-c.coldCutoffC),0,1);
   const hotFactor=clamp((c.hotCutoffC-i.batteryTempC)/(c.hotCutoffC-c.hotFullC),0,1);
@@ -112,7 +126,7 @@ export function calculateBrakeAllocation(rawInputs, calibration=DEFAULT_BRAKE_CA
   const currentDerivedChargePowerKw=i.batteryVoltageV*i.chargeCurrentLimitA/1000;
   const baseChargePowerKw=Math.min(i.chargePowerLimitKw,currentDerivedChargePowerKw);
   const allowedBatteryPowerKw=baseChargePowerKw*socFactor*temperatureFactor;
-  const batteryForceLimitN=allowedBatteryPowerKw*1000/(c.regenEfficiency*safeSpeedMps);
+  const batteryForceLimitN=(study?speedFactor:1)*allowedBatteryPowerKw*1000/(c.regenEfficiency*safeSpeedMps);
   const regenerativeForceN=enableFactor*Math.max(0,Math.min(requestedForceN,torqueForceLimitN,powerForceLimitN,batteryForceLimitN));
   const frictionForceN=Math.max(0,requestedForceN-regenerativeForceN);
   const regenerativeWheelTorqueNm=regenerativeForceN*c.wheelRadiusM, frictionWheelTorqueNm=frictionForceN*c.wheelRadiusM;
@@ -145,7 +159,12 @@ export function calculateBrakeAllocation(rawInputs, calibration=DEFAULT_BRAKE_CA
   const stopTimeEstimateS=requestedDecelerationMps2>0 ? vehicleSpeedMps/requestedDecelerationMps2 : 0;
   const stopDistanceEstimateM=requestedDecelerationMps2>0 ? vehicleSpeedMps**2/(2*requestedDecelerationMps2) : 0;
   const animationDurationS=stopTimeEstimateS>0 ? clamp(stopTimeEstimateS,1,8) : 0;
-  const result={requestedDecelerationMps2,requestedForceN,requestedWheelTorqueNm,vehicleSpeedMps,wheelSpeedRpm,motorSpeedRpm,
+  const minimumCandidate=Math.min(requestedForceN,torqueForceLimitN,powerForceLimitN,batteryForceLimitN);
+  let bindingCandidates=[['DRIVER_DEMAND',requestedForceN],['MOTOR_TORQUE',torqueForceLimitN],['MOTOR_POWER',powerForceLimitN],['BATTERY_ACCEPTANCE',batteryForceLimitN]].filter(([,value])=>Math.abs(value-minimumCandidate)<=1e-7*Math.max(1,Math.abs(minimumCandidate))).map(([code])=>code);
+  if(enableFactor<=tolerance)bindingCandidates=["REGEN_DISABLED"];
+  if(requestedForceN===0)bindingCandidates=["NO_BRAKING"];
+  const result={profile,calibration:{...c},modelRevision:study?'wilson-equations-3.1-3.29-v1':'guide-equations-v1',calibrationRevision:profile,powerConvention:study?'electrical motor input; wheel recovery divided by effective path efficiency':'mechanical motor power; guide battery convention',bindingCandidates,
+    requestedDecelerationMps2,requestedForceN,requestedWheelTorqueNm,vehicleSpeedMps,wheelSpeedRpm,motorSpeedRpm,
     speedFactor,socFactor,temperatureFactor,currentDerivedChargePowerKw,baseChargePowerKw,allowedBatteryPowerKw,
     torqueForceLimitN,powerForceLimitN,batteryForceLimitN,regenerativeForceN,frictionForceN,regenerativeWheelTorqueNm,
     frictionWheelTorqueNm,mechanicalRegenPowerKw,batteryChargePowerKw,regenerativeCurrentA,regenerativePercent,frictionPercent,

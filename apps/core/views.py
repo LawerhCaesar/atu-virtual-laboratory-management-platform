@@ -25,13 +25,13 @@ from .models import AdministratorNotice, Notification, PlatformSettings, Support
 from .services import cancel_notice, notice_recipients, notify, send_notice
 from .laboratory import ENGINE_MODEL_NAME, ENGINE_VIEW_KEYS, SYSTEM_MODELS, SYSTEMS
 from .learning_facts import backup_fact, random_fact
-from .welcome import SLIDES, artwork_key
+from .welcome import SLIDES, artwork_key, welcome_stories
 
 
 def home(request):
     # Never make sign-in/page rendering wait for an external content provider.
-    fact = backup_fact()
-    return render(request, "core/home.html", {"systems": SYSTEMS, "slides": SLIDES, "learning_fact": fact, "learning_artwork": artwork_key(fact["title"])})
+    stories = welcome_stories()
+    return render(request, "core/home.html", {"stories": stories, "first_story": stories[0]})
 
 
 @never_cache

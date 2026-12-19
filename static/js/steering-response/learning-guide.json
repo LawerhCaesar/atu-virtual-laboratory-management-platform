@@ -2,6 +2,14 @@
   "title": "Vehicle Steering Response",
   "sections": [
     [
+      "Calculation timing at a steering change",
+      [
+        "Application time means when the steering input changes, not how often the computer calculates. An input applied at 1 s leaves the vehicle state unchanged up to that instant. The steering reading changes immediately at 1 s; yaw and sideslip build afterwards.",
+        "RK4 now splits an interval at every step or doublet change, including changes between saved samples. Within a smooth segment all four RK stages use that segment’s input. Sine input is evaluated at the actual stage times. Output timestamps and the eleven-channel contract are unchanged.",
+        "The corrected default final heading is about 41.868283 degrees. Independent affine-matrix and step-refinement checks support the numerical correction. They are not a new native SLX or vehicle validation."
+      ]
+    ],
+    [
       "First run: follow one input through the system",
       [
         "Leave Reference step steer selected and press Run simulation. The road wheels remain straight for 1 simulated second, then turn to 1 degree. The front tyres produce sideways force, the body begins to turn, and its heading and sideways travel change. The car marker, path, cards and chart cursors all use the same recorded sample.",
@@ -62,7 +70,7 @@
     [
       "Reference result and saving evidence",
       [
-        "The reference final sample is approximately yaw rate 4.7027 deg/s, sideslip -0.17837 deg, lateral acceleration 1.36797 m/s squared (0.13945 g), radius 200.615 m, heading 41.876 degrees, X 153.963 m, Y 51.465 m, front force 1172.54 N, rear force 879.41 N and steering-wheel angle 16 degrees.",
+        "The corrected event-aligned reference final sample is approximately yaw rate 4.7027 deg/s, sideslip -0.17837 deg, lateral acceleration 1.36797 m/s squared (0.13945 g), radius 200.615 m, heading 41.868283 degrees, X 153.969730 m, Y 51.446621 m, front force 1172.54 N, rear force 879.41 N and steering-wheel angle 16 degrees.",
         "Export JSON preserves parameters, scenario, solver information, all samples and the ordered platform vector. CSV preserves every recorded sample. The displayed charts may reduce points while retaining peaks, and the path reduces points for drawing. The car and cursor still use an actual recorded sample, including the exact final point.",
         "For a lecturer exercise, specify the input values and ask students to predict the direction of change, run the test, quote selected-sample coordinates and yaw, explain the relevant force or inertia relationship and state the model limits. Exported files are local learning evidence; they are not automatically submitted as assessment work.",
         "Reference evidence is the supplied Vehicle Steering Response programmer handover and the project written-equation verification tests. The shared Genesis baseline supplies appearance and the explicitly labelled mass/wheelbase preset; it does not supply unprovided tyre or yaw calibration."

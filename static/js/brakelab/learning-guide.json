@@ -29,7 +29,17 @@
   "title": "Regenerative and Friction Brake-Force Allocation: learning guide",
   "sections": [
     [
-      "Your first experiment",
+      "Versioned Wilson study profile",
+      [
+        "Choose the model profile before an experiment. The original guide calibration and its baseline remain available. Wilson study uses the written correction brief: demand 0.35, mass 1800 kg, speed 60 km/h, SOC 60%, 25 degrees C, 400 V, 150 A, 60 kW battery and electrical motor limits, and 180 N m torque. Native SLX and revised thesis validation remain unverified.",
+        "In study mode both power limits are electrical boundaries. Path efficiency is drivetrain efficiency times motor/inverter efficiency: 0.92 times 0.90 = 0.828. It is derived once and cannot be independently multiplied again. The legacy guide power convention is deliberately retained as a different profile.",
+        "The speed factor multiplies each torque, motor-power and battery-power force candidate once. Motor-power force = speed factor times electrical motor power / (path efficiency times protected speed). Battery-power force uses allowed battery electrical power in the same denominator. The smallest of demand and the three candidates determines regeneration. Friction supplies the remainder.",
+        "At demand 0.8, study defaults give 5760 N demand, 4347.826 N regeneration, 1412.174 N friction and 60 kW / 150 A battery recovery. Motor and battery power candidates tie; both are shown, with a deterministic primary code for compatibility. At 5 km/h with demand 0.35, battery power governs at about 386.473 N.",
+        "The complete symbolic interface maps eleven inputs with units to F_regen and F_friction in N, P_battery in W and I_battery in A. Native numeric codes are not verified. The in-process mock exchange test is a contract check, not a live neighbouring-module integration. Exports retain profile, equation revision, calibration, case ID, power convention, warnings and a 0.05 s model interface interval. The screen animation is separate illustrative playback."
+      ]
+    ],
+    [
+      "Your first experiment (guide profile)",
       [
         "Keep the baseline values and select Run Model. Read requested force, regenerative force and friction force. Their relationship is simple: regeneration plus friction must equal requested force. At baseline, demand 0.4, mass 1500 kg and maximum service deceleration 3.5 m/s² request 2100 N. All 2100 N are regenerative at the default operating point; friction is 0 N. Battery charging power is 30.80 kW and charging current is 88.00 A.",
         "Now set Battery SOC to 95%. At the default calibration the battery no longer accepts regeneration, so regenerative force becomes 0 N and friction force becomes 2100 N. This is an easy first verification: the allocation changes but the total demand remains satisfied. Restore defaults before the next test."
@@ -80,7 +90,7 @@
       ]
     ],
     [
-      "Worked tests, from basic to advanced",
+      "Worked tests, from basic to advanced (guide profile)",
       [
         "Test 1: baseline. Expect 2100 N demand, 2100 N regeneration, 0 N friction, 30.80 kW battery charging and 88.00 A. Check the sum and export the JSON.",
         "Test 2: SOC stop. Set SOC to 95% with default calibration. Expect 0 N regeneration and 2100 N friction. Then lower SOC to 50% and verify recovery returns.",
@@ -472,6 +482,12 @@
       "value": 1,
       "title": "Small-force protection",
       "help": "Protects percentage denominators and the no-braking diagnostic. Default 1 N. Below this threshold the displayed shares need not add to 100%."
+    },
+    {
+      "key": "motorInverterEfficiency",
+      "value": 0.9,
+      "title": "Study motor/inverter efficiency",
+      "help": "Electrical recovery factor multiplied once by drivetrain efficiency to derive the study path efficiency. Editable in Wilson study mode; the legacy guide retains its independent recovery efficiency."
     }
   ]
 }

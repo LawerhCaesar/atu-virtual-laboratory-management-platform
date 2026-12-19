@@ -10,7 +10,7 @@ def test_home_lists_all_five_systems(client):
     assert "Engine Live Data Demonstration" not in content
     assert "/virtual-lab/engine-live-data/" not in content
     for system in SYSTEMS:
-        assert f'>{system["code"]} <span>' in content
+        assert f'data-topic="{system["code"]}"' in content
         assert system["name"] in content
 
 

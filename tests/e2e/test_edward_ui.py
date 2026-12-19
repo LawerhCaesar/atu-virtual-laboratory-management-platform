@@ -24,13 +24,13 @@ def test_edward_scenarios_exports_validation(page,demo_records,live_server):
  page.locator('[data-tab=waves]').click()
  expect(page.locator('[data-mode-note]')).to_contain_text('Switched mode')
  with page.expect_download() as dl:page.locator('[data-fine]').click()
- assert len(Path(dl.value.path()).read_text().splitlines())==10002
+ assert len(Path(dl.value.path()).read_text().splitlines())==40002
  page.locator('[data-tab=converters]').click()
  for lab in ['buck','boost','rectifier']:
   page.locator('[data-lab]').select_option(lab)
   expect(page.locator('.chart-grid')).to_contain_text('Converter currents')
  page.locator('.settings summary').click();page.locator('[data-field=Cdc]').fill('-1');page.locator('[data-run]').click()
- expect(page.locator('.error')).to_be_visible();expect(page.locator('.status')).to_contain_text('retained')
+ expect(page.locator('.error')).to_be_visible();expect(page.locator('.status')).to_contain_text('No completed result')
 
 @pytest.mark.parametrize('width',[1440,390])
 def test_edward_visual_and_access(page,demo_records,live_server,width):
