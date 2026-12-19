@@ -2,6 +2,15 @@
   "title": "FCEV Range Extended System",
   "sections": [
     [
+      "Completed journeys and recorded segments",
+      [
+        "A distance experiment is complete only when its commanded distance reaches your target before the time cap. The cap is at most 14,400 simulated seconds. A timeout records only the segment actually calculated; no result is extrapolated to the requested distance. Commanded distance describes the model request, not a measured road test.",
+        "Journey costs and savings also require aligned one-second histories, supported power demand throughout the run, permissible gross mass, sufficient fuel and usable prices. The original native flags remain visible as raw evidence; they do not override a failed journey check. A battery-only failure excludes that control result, without excluding a supported FCEV-versus-diesel pair.",
+        "Grid refill restores the initial battery inventory. Charging to a different selected SOC is a separate estimate; do not add both costs. The compact comparison uses recorded kilometres for cost per kilometre. Hydrogen break-even price equals (diesel refill cost minus grid refill energy times tariff) divided by hydrogen consumed. It is unavailable when no hydrogen was used or the comparison is invalid. A negative threshold means even free hydrogen would not offset grid-refill cost.",
+        "Applied prices, currency rate, source dates and retrieval status are retained with the study. A hydrogen benchmark is not a verified Ghana retail quotation. Missing effective dates are marked unavailable. JSON and the downloadable study decision report retain these distinctions."
+      ]
+    ],
+    [
       "What this experiment compares",
       [
         "The FCEV range extended system is a plug-in battery electric drivetrain with a hydrogen fuel cell supplying the DC bus when its controller requests support. It is compared with the supplied 2019 Toyota HiAce H300 2.8 D-4D automatic diesel passenger-van reference. A paired battery-only run disables fuel-cell generation on the same converted vehicle, so mass, speed request, payload and route remain equal. It is an isolation experiment, not a separate production BEV calibration.",

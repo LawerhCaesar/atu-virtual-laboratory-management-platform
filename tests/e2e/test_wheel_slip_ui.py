@@ -15,7 +15,7 @@ def open_module(page, demo_records, live_server):
     page.get_by_role("link", name="Virtual laboratory", exact=True).click()
     page.get_by_role("link", name="Enter VD environment", exact=True).click()
     page.get_by_role("link", name="Open Wheel-Slip Control Using ABS and TCS", exact=True).click()
-    expect(page.locator("#ws-fields input[type=number]")).to_have_count(14)
+    expect(page.locator("#ws-fields input[type=number]:visible")).to_have_count(14)
 
 
 def run(page):

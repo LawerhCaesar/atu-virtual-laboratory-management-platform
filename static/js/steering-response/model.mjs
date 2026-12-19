@@ -3,7 +3,7 @@
 /** @typedef {{profile:'step'|'sine'|'doublet',steeringAmplitudeDeg:number,stepTimeS:number,durationS:number,timeStepS:number,sineFrequencyHz:number,doubletHalfDurationS:number}} ScenarioParameters */
 /** @typedef {{timeS:number,roadWheelAngleDeg:number,steeringWheelAngleDeg:number,yawRateDegPerS:number,sideslipDeg:number,lateralAccelerationMps2:number,lateralAccelerationG:number,turningRadiusM:number,headingDeg:number,xM:number,yM:number,frontLateralForceN:number,rearLateralForceN:number}} SimulationSample */
 /** @typedef {{moduleId:string,moduleVersion:string,parameters:VehicleParameters,scenario:ScenarioParameters,outputVectorOrder:string[],samples:SimulationSample[],final:SimulationSample,platformVector:number[],warnings:string[],effective:{speedMps:number,totalMassKg:number,wheelbaseM:number},solver:{method:string,outputTimeStepS:number,internalSubsteps:number}} SimulationResult */
-export const MODULE_ID='vehicle-steering-response', MODULE_VERSION='1.0.0';
+export const MODULE_ID='vehicle-steering-response', MODULE_VERSION='1.1.0-event-aligned';
 export const LIMITS=Object.freeze({gravityMps2:9.81,radiusEpsilon:0.001,minimumSpeedMps:.5,minimumMassKg:100,maximumMassKg:50000,maximumSamples:120001,maximumIntegrationSteps:2000000});
 export const VEHICLE_FIELDS=[
  ['speedKmh','Vehicle speed','km/h',60,0,160,5,'Operating condition','Constant longitudinal speed; values below 1.8 km/h use the reference minimum 0.5 m/s.'],
@@ -50,14 +50,14 @@ export function steeringAtTime(t,s) {
  if(s.profile==='doublet')return t<s.stepTimeS+s.doubletHalfDurationS?s.steeringAmplitudeDeg:t<s.stepTimeS+2*s.doubletHalfDurationS?-s.steeringAmplitudeDeg:0;
  return s.steeringAmplitudeDeg;
 }
-function response(t,state,p,s) {
- const [beta,r,psi]=state, deltaDeg=steeringAtTime(t,s), alphaF=deltaDeg*DEG-beta-p.a*r/p.U, alphaR=-beta+p.b*r/p.U;
+function response(t,state,p,s,forcing) {
+ const [beta,r,psi]=state, deltaDeg=forcing ?? steeringAtTime(t,s), alphaF=deltaDeg*DEG-beta-p.a*r/p.U, alphaR=-beta+p.b*r/p.U;
  const front=p.Cf*alphaF,rear=p.Cr*alphaR;
  return {front,rear,deltaDeg,derivative:[(front+rear)/(p.m*p.U)-r,(p.a*front-p.b*rear)/p.Iz,r,p.U*Math.cos(psi+beta),p.U*Math.sin(psi+beta)]};
 }
 const plus=(state,d,scale)=>state.map((v,i)=>v+d[i]*scale);
-function rk4(t,state,dt,p,s) {
- const k1=response(t,state,p,s).derivative,k2=response(t+dt/2,plus(state,k1,dt/2),p,s).derivative,k3=response(t+dt/2,plus(state,k2,dt/2),p,s).derivative,k4=response(t+dt,plus(state,k3,dt),p,s).derivative;
+function rk4(t,state,dt,p,s,forcing) {
+ const k1=response(t,state,p,s,forcing).derivative,k2=response(t+dt/2,plus(state,k1,dt/2),p,s,forcing).derivative,k3=response(t+dt/2,plus(state,k2,dt/2),p,s,forcing).derivative,k4=response(t+dt,plus(state,k3,dt),p,s,forcing).derivative;
  return state.map((v,i)=>v+dt*(k1[i]+2*k2[i]+2*k3[i]+k4[i])/6);
 }
 function sampleFromState(timeS,state,p,s) {
@@ -78,17 +78,33 @@ export function simulateSteeringResponse(vehicle=DEFAULT_VEHICLE,scenario=DEFAUL
  const substeps=Math.max(1,Math.ceil(s.timeStepS*norm/1.5));
  if(!Number.isFinite(norm)||Math.ceil(s.durationS/s.timeStepS)*substeps>LIMITS.maximumIntegrationSteps)throw new Error('This parameter combination requires too much numerical work. Increase inertia/mass or speed, reduce stiffness or duration, and try again.');
  if(substeps>1)warnings.push(`RK4 uses ${substeps} fixed internal subdivisions per output interval for numerical stability; output interval remains ${s.timeStepS} s.`);
+ const events=[s.stepTimeS,...(s.profile==='doublet'?[s.stepTimeS+s.doubletHalfDurationS,s.stepTimeS+2*s.doubletHalfDurationS]:[])].filter(t=>t>=0&&t<=s.durationS);
+ let integrationSteps=0;
+ function integrate(a,b,state){
+  // Split before RK stages so a discontinuity cannot leak into the preceding
+  // interval. Outputs remain right-continuous, while each segment uses its
+  // own one-sided input at both endpoint stages.
+  const cuts=[a,...events.filter(t=>t>a+1e-13&&t<b-1e-13),b];
+  for(let k=1;k<cuts.length;k++){
+   const left=cuts[k-1],right=cuts[k],h=right-left;
+   if(h<=0)continue;
+   if(++integrationSteps>LIMITS.maximumIntegrationSteps)throw new Error('Event-aligned integration exceeded the numerical-work limit. Reduce duration or review parameters.');
+   const forcing=s.profile==='sine'?undefined:steeringAtTime(left+h/2,s);
+   state=rk4(left,state,h,p,s,forcing);
+  }
+  return state;
+ }
  let state=[0,0,0,0,0]; const samples=[sampleFromState(0,state,p,s)],count=Math.ceil(s.durationS/s.timeStepS);
  for(let i=0;i<count;i++) {
   const t=i*s.timeStepS,dt=Math.min(s.timeStepS,s.durationS-t);if(dt<=0)break;
-  for(let j=0;j<substeps;j++)state=rk4(t+j*dt/substeps,state,dt/substeps,p,s);
+  for(let j=0;j<substeps;j++)state=integrate(t+j*dt/substeps,t+(j+1)*dt/substeps,state);
   const row=sampleFromState(Math.min(s.durationS,(i+1)*s.timeStepS),state,p,s);
   if(Object.values(row).some(value=>!Number.isFinite(value)))throw new Error('Numerical calculation exceeded its finite range. Reduce the time step or review the vehicle parameters.');
   samples.push(row);
  }
  const final=samples.at(-1);
  if(Math.abs(final.sideslipDeg)>5||Math.abs(final.lateralAccelerationG)>.5)warnings.push('Response is outside the suggested gentle-handling range. This linear model does not calculate grip saturation.');
- return {moduleId:MODULE_ID,moduleVersion:MODULE_VERSION,parameters:v,scenario:s,outputVectorOrder:[...OUTPUT_VECTOR_ORDER],samples,final,platformVector:platformVector(final),warnings,effective:{speedMps:p.U,totalMassKg:p.m,wheelbaseM:p.a+p.b},solver:{method:'RK4',outputTimeStepS:s.timeStepS,internalSubsteps:substeps}};
+ return {moduleId:MODULE_ID,moduleVersion:MODULE_VERSION,parameters:v,scenario:s,outputVectorOrder:[...OUTPUT_VECTOR_ORDER],samples,final,platformVector:platformVector(final),warnings,effective:{speedMps:p.U,totalMassKg:p.m,wheelbaseM:p.a+p.b},solver:{method:'RK4, event-aligned piecewise forcing',revision:'event-aligned-1',outputTimeStepS:s.timeStepS,internalSubsteps:substeps,integrationSteps,eventTimesS:events,inputConvention:'right-continuous outputs; one-sided forcing within each integration segment'}};
 }
 export function resultCsv(result) {const keys=['timeS','roadWheelAngleDeg',...OUTPUT_VECTOR_ORDER];return [keys.join(','),...result.samples.map(row=>keys.map(key=>row[key]).join(','))].join('\r\n');}
 export function sampleAtTime(result,timeS) {

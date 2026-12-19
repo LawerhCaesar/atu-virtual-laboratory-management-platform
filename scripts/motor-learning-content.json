@@ -7,7 +7,7 @@
     "step_s": "The moment when the shaft load changes. A value of 2 means the load changes two virtual seconds after the run starts. This is NOT the calculation interval.",
     "duration": "How many virtual seconds to calculate. The opening run lasts 5 seconds. This is experiment time, not the time your computer needs to finish.",
     "record_s": "How often the run saves a row of results. A value of 0.001 saves one row every millisecond. The solver calculates between these saved rows.",
-    "Vb": "The battery source voltage feeding the drive. This model does not calculate how full the battery is.",
+    "Vb": "Standalone source voltage. In shared-battery mode this is replaced by the actual pack open-circuit voltage, which also initialises the DC link; the completed run shows that applied value. Shared mode calculates battery charge and temperature.",
     "Rfeed": "Resistance between the battery source and DC link. Current through it causes a voltage drop.",
     "Idis": "The maximum current the battery source may supply to the DC link.",
     "Ichg": "The maximum current the source may accept back from the link. This setting does not add a vehicle regenerative-braking experiment.",
@@ -47,7 +47,8 @@
     "boostC": "The output capacitor stores energy and helps smooth the output voltage.",
     "boostR": "The output load resistance. A smaller resistance draws more current at the same voltage.",
     "boostrL": "Resistance in the inductor. It represents a loss and changes the steady output.",
-    "boostStart": "Empty startup begins with no stored inductor/capacitor energy. Steady state begins at the calculated equilibrium."
+    "boostStart": "Empty startup begins with no stored inductor/capacitor energy. Steady state begins at the calculated equilibrium.",
+    "switching_step_s": "Maximum time between switched-mode calculations, in seconds. 0.0000005 is 0.5 microseconds; 0.00000025 is a convergence experiment; 0.000002 retains the labelled legacy cap. Frequency may require a smaller step."
   },
   "legends": {
     "Reference": "The target value the controller is trying to follow.",
@@ -84,6 +85,22 @@
     "Lower C": "Ideal lower gate command for phase C: 1 on, 0 off. Paired upper/lower commands are complementary, without dead time."
   },
   "lessons": [
+    [
+      "Refined switching and evidence",
+      "The switched experiment uses min(0.5 microseconds, 1/(200 times switching frequency)). Averaged operation retains 20 microseconds. Legacy 2 microseconds remains a separate labelled preset. A 1.2 s refined run takes 2,400,000 steps and saves 40,001 solver samples in its final 20 milliseconds. Recording interval only changes saved overview rows. The browser rejects excessive work rather than silently making the step larger. A failed or cancelled run cannot export the previous result as a new run."
+    ],
+    [
+      "Shared battery experiment",
+      "Select shared BEV battery mode to exchange the actual browser battery module’s voltage and limits with the drive. Positive current discharges the pack. Battery SOC and temperature advance every whole second using interval-average measured drive current; source limits are held for that second. The drive uses its own faster RK4 clock. Partial final intervals are observed without inventing a fractional battery step."
+    ],
+    [
+      "Resistance and unsupported directions",
+      "The shared source combines battery internal resistance with the separate drive cable resistance once. Terminal voltage is OCV minus current times battery resistance. Buck, boost and rectifier sources remain independent. This positive-speed motoring model does not validate regeneration or a battery charging system; charge allowance alone does not create reverse power flow."
+    ],
+    [
+      "Native execution status",
+      "Available modes run JavaScript equations in this browser. Fresh Simulink execution, SLX InitFcn correction and full native trace comparison require the matching SLX, original reference records and licensed MATLAB/Simulink runner, which are unavailable locally. Historical embedded checkpoints and solver convergence are separate evidence, not proof that this browser launched MATLAB."
+    ],
     [
       "Find your way around",
       "Left: choose an experiment and set the inputs. Right: inspect calculated results, playback, the drivetrain and graphs. The opening baseline calculates automatically. Change a setting and select Calculate experiment to replace the results. Invalid settings retain the previous completed run."
@@ -212,6 +229,7 @@
     ],
     "Controller and PWM": [
       "switching",
+      "switching_step_s",
       "fpwm",
       "mmax",
       "Imax",
@@ -247,6 +265,7 @@
     ]
   },
   "labels": {
+    "switching_step_s": "Switching step cap (s; 0.0000005 recommended; 0.000002 legacy)",
     "speed_rpm": "Target speed (rpm)",
     "ramp_s": "Speed ramp (s)",
     "load_before": "Initial load (N m)",
@@ -315,6 +334,7 @@
     "J": 0.05,
     "B": 0.001,
     "switching": 0,
+    "switching_step_s": 5e-7,
     "fpwm": 10000,
     "mmax": 0.95,
     "Imax": 80,

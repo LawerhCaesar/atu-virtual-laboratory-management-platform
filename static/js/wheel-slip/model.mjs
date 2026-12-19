@@ -1,3 +1,4 @@
+import {simulateResearch,validateResearch,RESEARCH_DEFAULTS} from './research.mjs';
 // Wheel-Slip ABS/TCS, specification-derived educational model. SI units internally.
 export const MODEL_VERSION = "1.0.0-spec";
 export const FIELDS = [
@@ -26,14 +27,14 @@ export const PRESETS = Object.freeze({
 });
 const clamp=(x,lo,hi)=>Math.min(hi,Math.max(lo,x));
 export function validateConfig(config) {
-  const errors={};
+  const errors=config.profile==='research-v1'?validateResearch({...RESEARCH_DEFAULTS,...config}):{};
   for (const [key,label,unit,,min,max] of FIELDS) {
     const value=config[key];
     if (typeof value!=="number" || !Number.isFinite(value) || value<min || value>max)
       errors[key]=`${label} must be between ${min} and ${max} ${unit}.`;
   }
   for (const key of ["brakeStepTimeS","throttleStepTimeS"]) if (Number.isFinite(config[key]) && config[key]>config.durationS) errors[key]="Step time cannot exceed the simulation duration.";
-  if (config.timeStepS!==.001) errors.timeStepS="The reference integration step is fixed at 0.001 s.";
+  if (config.profile!=='research-v1' && config.timeStepS!==.001) errors.timeStepS="The reference integration step is fixed at 0.001 s.";
   if (Number.isFinite(config.durationS) && Math.abs(config.durationS*1000-Math.round(config.durationS*1000))>1e-7) errors.durationS="Duration must be a whole number of 0.001 s steps.";
   for (const key of ["absEnabled","tcsEnabled"]) if(typeof config[key]!=="boolean") errors[key]="Choose on or off.";
   return errors;
@@ -42,6 +43,7 @@ export function validateConfig(config) {
 export function simulate(config) {
   const errors=validateConfig(config);
   if (Object.keys(errors).length) throw new Error(Object.values(errors).join(" "));
+  if(config.profile==='research-v1')return simulateResearch(config);
   const c={...config}, dt=.001, m=Math.max(c.vehicleMassKg,100), R=Math.max(c.wheelRadiusM,.05), J=Math.max(c.wheelInertiaKgm2,.05), mu=clamp(c.roadMu,.05,1.2), load=m*9.81/4;
   let V=Math.max(c.initialSpeedKph/3.6,0), omega=V/R, brakeTorque=0, driveTorque=0, distance=0, wheelAngleRad=0, absMode=0, tcsMode=0;
   const samples=[], warnings=[], metrics={finalDistanceM:0,stoppingTimeS:null,stoppingDistanceM:null,peakBrakeSlip:0,peakDriveSlip:0,peakAbsTyreForceN:0,absActiveTimeS:0,tcsActiveTimeS:0,finalVehicleSpeedKph:0,finalWheelSpeedKph:0};

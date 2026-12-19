@@ -2,6 +2,17 @@
   "title": "Wheel-Slip Control Using ABS and TCS",
   "sections": [
     [
+      "Research profile: clocks, signs and records",
+      [
+        "The educational guide remains the legacy profile. Research uses the written correction brief: 1500 kg full mass, 375 kg quarter mass, 0.30 m wheel, 1500 N m brake and 900 N m drive limits. It is not claimed to match the missing revised thesis or SLX.",
+        "Plant interval is the time between physical updates: 0.001 s means 1000 updates per simulated second. Controller interval is how often ABS/TCS decides to apply, hold or reduce torque: normally 0.005 s, or 200 decisions per second. Physical actuator delays continue between decisions. Road and pedal events precede the relevant controller sample. RK4 integrates the continuous actuator and quarter-wheel states with commands held constant. Initial wheel surface speed equals vehicle speed, with zero torque and distance.",
+        "Dry, wet and low-grip roads each have their own Burckhardt friction curve, target and band. A timed road change updates all three without resetting the moving wheel. Slip is (wheel surface speed minus vehicle speed) divided by protected vehicle speed: positive is spin, negative is braking slip. Tyre force has the same sign as this slip; wheel torque loses force times radius. Rolling and aerodynamic resistance are divided between four wheels.",
+        "Requested torque comes from the pedal, commanded torque from the controller and applied torque from the delayed actuator. A brake request takes priority over the accelerator. ABS and TCS cannot operate together. Mode time includes apply and hold; intervention time counts only a reduced command. The original five plot groups and replay remain, with additional torque-path plots in research mode.",
+        "Control RMSE and band percentages use full-rate samples with vehicle speed at least 1 m/s and the relevant pedal active. Lock or spin duration requires slip at least 0.95 in that moving window. Raw low-speed peaks remain visible. Stopping time and distance are reported from run start and separately from brake onset; unavailable means no stop was observed. Constant torque has no motor speed/power envelope: extreme wheel spin is retained with a domain warning, not clipped to make the graph look plausible. Outside that range the Burckhardt formula can become negative; the applied friction coefficient is protected at zero. Both raw and applied coefficients are recorded, so this protection remains visible. Research mode hides the legacy-only manual friction slider.",
+        "JSON retains the paired control-off record, input/event manifest, signal units and explicitly labelled FNV integrity checksums. CSV preserves every plant sample. Solver convergence is separate from native agreement. The missing revised thesis, R2024b model and native records keep native agreement unverified."
+      ]
+    ],
+    [
       "First experiment",
       [
         "Load ABS emergency braking and press Run simulation. The computer calculates the entire run, then you can press Play or drag Playback position. Read the vehicle and tyre surface speeds together. Compare applied brake torque, slip and the highlighted controller stage at the same instant.",
@@ -76,6 +87,62 @@
     ]
   ],
   "parameters": [
+    {
+      "key": "controllerStepS",
+      "title": "Controller interval",
+      "unit": "s",
+      "default": 0.005,
+      "help": "Time between slip-control decisions. Plant calculations run more often."
+    },
+    {
+      "key": "timeStepS",
+      "title": "Plant interval",
+      "unit": "s",
+      "default": 0.001,
+      "help": "Time between physical state updates. It must divide the controller interval."
+    },
+    {
+      "key": "brakeTimeConstantS",
+      "title": "Brake actuator response time",
+      "unit": "s",
+      "default": 0.04,
+      "help": "Smaller values make applied brake torque follow the controller more quickly."
+    },
+    {
+      "key": "driveTimeConstantS",
+      "title": "Drive actuator response time",
+      "unit": "s",
+      "default": 0.03,
+      "help": "Smaller values make drive torque follow the controller more quickly."
+    },
+    {
+      "key": "brakeApplyNmS",
+      "title": "Brake apply rate",
+      "unit": "N·m/s",
+      "default": 6000,
+      "help": "Maximum increase in commanded brake torque per second."
+    },
+    {
+      "key": "brakeReleaseNmS",
+      "title": "Brake release rate",
+      "unit": "N·m/s",
+      "default": 12000,
+      "help": "Maximum decrease in commanded brake torque per second."
+    },
+    {
+      "key": "driveRestoreNmS",
+      "title": "Drive restore rate",
+      "unit": "N·m/s",
+      "default": 4000,
+      "help": "Maximum increase in commanded drive torque per second."
+    },
+    {
+      "key": "driveReduceNmS",
+      "title": "Drive reduction rate",
+      "unit": "N·m/s",
+      "default": 8000,
+      "help": "Maximum decrease in commanded drive torque per second."
+    },
     {
       "key": "durationS",
       "title": "Simulation duration",
@@ -209,7 +276,35 @@
     "absActiveTimeS": "ABS active time. Added time in all ABS apply, hold and release modes.",
     "tcsActiveTimeS": "TCS active time. Added time in all TCS restore, hold and reduce modes.",
     "finalVehicleSpeedKph": "Final vehicle speed. Road speed at the last sample.",
-    "finalWheelSpeedKph": "Final tyre surface speed. Wheel rotation converted to km/h at the last sample."
+    "finalWheelSpeedKph": "Final tyre surface speed. Wheel rotation converted to km/h at the last sample.",
+    "timeS": "timeS (s). Research output recorded at the plant interval.",
+    "vehicleSpeedMps": "vehicleSpeedMps (m/s). Vehicle road speed before conversion to km/h.",
+    "wheelAngularSpeedRadS": "wheelAngularSpeedRadS (rad/s). Wheel rotation rate; multiply by tyre radius for surface speed.",
+    "signedSlip": "signedSlip (ratio). Positive means wheel spin; negative means braking slip.",
+    "referenceSlip": "referenceSlip (ratio). Current road target for the active control window.",
+    "lowerSlip": "lowerSlip (ratio). Lower edge of the current road target band.",
+    "upperSlip": "upperSlip (ratio). Upper edge of the current road target band.",
+    "requestedBrakeNm": "requestedBrakeNm (N·m). Brake pedal request before feedback or actuator delay.",
+    "commandedBrakeNm": "commandedBrakeNm (N·m). Brake controller output, held between control decisions.",
+    "requestedDriveNm": "requestedDriveNm (N·m). Drive request after brake-priority logic.",
+    "commandedDriveNm": "commandedDriveNm (N·m). Traction controller output, held between decisions.",
+    "rollingResistanceN": "rollingResistanceN (N per wheel). Rolling resistance attributed to one quarter of the vehicle.",
+    "aeroResistanceN": "aeroResistanceN (N per wheel). Aerodynamic drag attributed to one quarter of the vehicle.",
+    "accelerationMps2": "accelerationMps2 (m/s²). Instantaneous longitudinal acceleration from quarter-wheel forces.",
+    "roadClass": "roadClass (dry/wet/low). Road selection; curve and target band change together.",
+    "controllerUpdated": "controllerUpdated (boolean). True at a controller sampling instant.",
+    "rawTyreCoefficient": "rawTyreCoefficient (ratio; Burckhardt value before positivity protection). Research output recorded at the plant interval.",
+    "appliedTyreCoefficient": "appliedTyreCoefficient (nonnegative ratio used for force). Research output recorded at the plant interval.",
+    "absIntervening": "absIntervening (command below request). ABS is in its moving window and its command is below the brake request.",
+    "tcsIntervening": "tcsIntervening (command below request). TCS is in its moving window and its command is below the drive request.",
+    "reset": "reset (initial sample only). True for the initial state of this run only.",
+    "enabled": "enabled (boolean). The calculation is enabled for this sample.",
+    "absEnabled": "absEnabled (boolean). User ABS enable setting.",
+    "tcsEnabled": "tcsEnabled (boolean). User TCS enable setting.",
+    "brakeDemand": "brakeDemand (ratio). Entered fraction of maximum wheel brake torque.",
+    "throttleDemand": "throttleDemand (ratio). Entered accelerator request, before brake priority.",
+    "effectiveThrottle": "effectiveThrottle (ratio). Accelerator request after applying brake priority.",
+    "status": "status (domain status). Declared illustrative speed/slip domain flag; raw values are retained."
   },
   "credits": []
 }

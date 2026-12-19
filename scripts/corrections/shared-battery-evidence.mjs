@@ -1,0 +1,3 @@
+import fs from 'node:fs';import {createRequire} from 'node:module';import {simulateWithBattery} from '../../static/js/edward/shared-battery.mjs';
+const E=createRequire(import.meta.url)('../../static/js/edward/Edward_BEV_Virtual_Platform.js'),out=new URL('../../review-evidence/2026-12-17-corrections/edward/',import.meta.url);
+for(const [id,parameters]of [['shared-50pct',{initial_soc_pct:50}],['shared-75pct',{initial_soc_pct:75}],['shared-current-limit',{current_ratings_C:[.05,.05]}]]){const r=await simulateWithBattery(E,{duration:2,step_s:1},()=>{},null,{parameters});fs.writeFileSync(new URL(id+'.json',out),JSON.stringify(r));}

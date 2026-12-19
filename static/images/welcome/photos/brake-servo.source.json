@@ -1,0 +1,81 @@
+{
+  "key": "brake-servo",
+  "file": "Servofreno seccionado.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Servofreno_seccionado.jpg",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Servofreno_seccionado.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "metadata": {
+    "DateTime": {
+      "value": "2009-07-26 18:43:51",
+      "source": "mediawiki-metadata",
+      "hidden": ""
+    },
+    "ObjectName": {
+      "value": "Servofreno seccionado",
+      "source": "mediawiki-metadata"
+    },
+    "CommonsMetadataExtension": {
+      "value": 1.2,
+      "source": "extension",
+      "hidden": ""
+    },
+    "Categories": {
+      "value": "Vacuum servos|CC-Zero|Automotive technologies|Power brakes|Cutaways of automobile parts",
+      "source": "commons-categories",
+      "hidden": ""
+    },
+    "Assessments": {
+      "value": "",
+      "source": "commons-categories",
+      "hidden": ""
+    },
+    "ImageDescription": {
+      "value": "Vacuum servo brake cutaway",
+      "source": "commons-desc-page"
+    },
+    "Credit": {
+      "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+      "source": "commons-desc-page"
+    },
+    "Artist": {
+      "value": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Paul_Day&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:Paul Day (page does not exist)\">Paul Day</a>",
+      "source": "commons-desc-page"
+    },
+    "LicenseShortName": {
+      "value": "CC0",
+      "source": "commons-desc-page",
+      "hidden": ""
+    },
+    "UsageTerms": {
+      "value": "Creative Commons Zero, Public Domain Dedication",
+      "source": "commons-desc-page"
+    },
+    "AttributionRequired": {
+      "value": "false",
+      "source": "commons-desc-page",
+      "hidden": ""
+    },
+    "LicenseUrl": {
+      "value": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "commons-desc-page"
+    },
+    "Copyrighted": {
+      "value": "True",
+      "source": "commons-desc-page",
+      "hidden": ""
+    },
+    "Restrictions": {
+      "value": "",
+      "source": "commons-desc-page",
+      "hidden": ""
+    },
+    "License": {
+      "value": "cc0",
+      "source": "commons-templates",
+      "hidden": ""
+    }
+  },
+  "originalSha256": "2194da751d3154b69fe9a04a01dd2f4d425c0b40ee729245bbf40fa86e728349",
+  "assetSha256": "0a148f2b8b99aa39ece84ca134df33962e61a28877a3d8fbf8c2802443fffeff",
+  "adaptation": "Resized JPEG; browser crops for layout. No components altered.",
+  "checkedAt": "2026-12-17"
+}

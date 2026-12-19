@@ -8,7 +8,7 @@ for key in ['Title','Heading1','Heading2']:styles[key].textColor=colors.HexColor
 def p(text,style='BodyText'):
  for a,b in [('→','->'),('–','-'),('—','-'),('×','x'),('’',"'"),('²','^2')]:text=str(text).replace(a,b)
  return Paragraph(html.escape(str(text)),styles[style])
-story=[p('Electric Motor Drive and Power Conversion','Title'),p('Student learning guide | Edward Selorm | BEV laboratory'),p('31 October 2026 | Local interface review'),p('Understand the inputs, follow the power path and verify the results. The guide matches the on-page learning section.')]
+story=[p('Electric Motor Drive and Power Conversion','Title'),p('Student learning guide | Edward Selorm | BEV laboratory'),p('17 December 2026 | Local interface review'),p('Understand the inputs, follow the power path and verify the results. The guide matches the on-page learning section.')]
 for title,text in data['lessons']:story.append(KeepTogether([p(title,'Heading2'),p(text)]))
 for group,keys in data['fields'].items():
  story.append(p(group+' - all inputs','Heading1'))

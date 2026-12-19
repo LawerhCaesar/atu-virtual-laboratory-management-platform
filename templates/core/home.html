@@ -1,32 +1,21 @@
 {% extends "base.html" %}{% load static %}
 {% block title %}ATU Virtual Laboratory Management Platform{% endblock %}
-{% block body_class %}welcome-page{% endblock %}{% block main_class %}welcome-main{% endblock %}
+{% block body_class %}welcome-page unified-welcome{% endblock %}{% block main_class %}welcome-main unified-main{% endblock %}
 {% block navigation %}{% include "includes/public_navigation.html" %}{% endblock %}
 {% block content %}
-<link href="{% static 'css/welcome.css' %}" rel="stylesheet">
-<div class="welcome-layout">
-<section class="welcome-story" aria-labelledby="welcome-title">
-  <header class="welcome-introduction"><p class="welcome-kicker"><span aria-hidden="true"></span> Virtual Laboratory Management Platform</p><h1 id="welcome-title">ATU Virtual Laboratory<span>Engineering, in motion.</span></h1><p>Explore the systems that move us. Change an input, follow the response and turn engineering theory into understanding.</p></header>
-  <section class="engineering-carousel" aria-label="Engineering systems slideshow" aria-roledescription="carousel" data-carousel>
-    <div class="engineering-stage">
-    {% for slide in slides %}<figure class="engineering-slide" data-slide="{{ slide.key }}" role="group" aria-roledescription="slide" aria-label="{{ forloop.counter }} of 5 · {{ slide.name }}" {% if not forloop.first %}hidden{% endif %}>
-      <div class="engineering-visual"><img src="{% static 'images/welcome/'|add:slide.key|add:'.svg' %}" width="800" height="360" alt="Engineering illustration of {{ slide.name }}" {% if not forloop.first %}loading="lazy"{% endif %}><span class="image-fallback" hidden>Illustration unavailable. Explore {{ slide.name }} through its laboratory models.</span><span class="slide-category">{{ slide.code }} <span>{{ slide.name }}</span></span></div>
-      <figcaption><h2>{{ slide.title }}</h2><p>{{ slide.description }}</p></figcaption>
-    </figure>{% endfor %}
-    </div>
-    <div class="carousel-controls" hidden data-carousel-controls><div><button type="button" id="slides-prev" aria-label="Previous engineering slide">←</button><button type="button" id="slides-next" aria-label="Next engineering slide">→</button><output id="slides-position" aria-label="Slide position">01 / 05</output></div><button type="button" id="slides-pause" aria-pressed="false">Pause slides</button></div>
-    <div class="engineering-fields" role="group" aria-label="Choose an engineering system slide" hidden data-carousel-indicators>{% for slide in slides %}<button type="button" data-slide-index="{{ forloop.counter0 }}" aria-label="Show {{ slide.name }} slide" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ slide.code }}<span class="indicator-bar" aria-hidden="true"></span></button>{% endfor %}</div>
-    <p id="slides-announcement" class="visually-hidden" role="status"></p>
-    <noscript><p class="carousel-note">ICE, BEV, FCEV, HEV and Vehicle Dynamics. Enable JavaScript to browse all five illustrations.</p></noscript>
-  </section>
-  <div class="cohort-credit"><span class="cohort-mark" aria-hidden="true">01</span><div><strong>Developed by the first cohort of MTech Automotive Engineering.</strong><p>A student-led practical-learning initiative supporting applied automotive education, simulation and collaborative research at ATU.</p></div></div>
+<link href="{% static 'css/welcome.css' %}" rel="stylesheet"><link href="{% static 'css/unified-welcome.css' %}" rel="stylesheet">
+<section class="unified-hero" aria-labelledby="welcome-title" data-story-id="{{ first_story.id }}">
+  <img id="story-image" class="story-photo" src="{% static first_story.imagePath %}" alt="{{ first_story.alt }}" fetchpriority="high" decoding="async">
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="hero-content">
+    <header class="hero-introduction"><p class="hero-kicker">Accra Technical University · Faculty of Engineering</p><h1 id="welcome-title">ATU Virtual Laboratory<span>Engineering, in motion.</span></h1></header>
+    <div class="hero-discovery"><p class="story-category"><span id="story-category">{{ first_story.category }}</span><span>A minute of discovery</span></p><h2 id="learning-topic">{{ first_story.title }}</h2><p id="learning-text">{{ first_story.summary }}</p><a id="learning-source" href="{{ first_story.factSource }}" target="_blank" rel="noopener noreferrer">Explore the science · {{ first_story.factSourceName }} ↗</a></div>
+    <div class="story-controls"><button id="learning-next" type="button">Another fact ↗</button><button id="learning-pause" type="button" aria-pressed="false">Pause rotation</button><p id="learning-note">A new fact and photograph every 60 seconds.</p></div>
+    <div class="story-topics" role="group" aria-label="Choose an engineering topic"><button type="button" data-topic="ICE" aria-label="ICE · Internal Combustion Engine" aria-pressed="true">ICE<span>Combustion</span></button><button type="button" data-topic="BEV" aria-label="BEV · Battery Electric Vehicle" aria-pressed="false">BEV<span>Battery electric</span></button><button type="button" data-topic="FCEV" aria-label="FCEV · Fuel Cell Electric Vehicle" aria-pressed="false">FCEV<span>Hydrogen</span></button><button type="button" data-topic="HEV" aria-label="HEV · Hybrid Electric Vehicle" aria-pressed="false">HEV<span>Hybrid</span></button><button type="button" data-topic="VD" aria-label="VD · Vehicle Dynamics" aria-pressed="false">VD<span>Dynamics</span></button></div>
+    <div class="hero-bottom"><div class="cohort-credit"><div><strong>Developed by the first cohort of MTech Automotive Engineering.</strong><p>A student-led practical-learning initiative supporting applied automotive education, simulation and collaborative research at ATU.</p></div></div><p class="story-photo-credit"><a id="photo-source" href="{{ first_story.imageSource }}" target="_blank" rel="noopener noreferrer">Photo: {{ first_story.creator }}</a><a id="photo-license" href="{{ first_story.imageLicenseUrl }}" target="_blank" rel="noopener noreferrer">{{ first_story.imageLicense }}</a><span>Resized / cropped for display.</span></p></div>
+  </div>
 </section>
-<section class="welcome-learning welcome-discovery" aria-labelledby="learning-title" data-fact-url="{% url 'core:learning_fact' %}" data-fact-id="{{ learning_fact.id }}">
-  <header><p class="eyebrow">A minute of discovery</p><h2 id="learning-title">Did you know?</h2><p class="discovery-intro">A small insight. A new way to see engineering.</p></header>
-  <div class="discovery-art"><img id="learning-image" src="{% static 'images/welcome/'|add:learning_artwork|add:'.svg' %}" data-art-ice="{% static 'images/welcome/ice.svg' %}" data-art-bev="{% static 'images/welcome/bev.svg' %}" data-art-fcev="{% static 'images/welcome/fcev.svg' %}" data-art-hybrid="{% static 'images/welcome/hybrid.svg' %}" data-art-vd="{% static 'images/welcome/vd.svg' %}" data-art-general="{% static 'images/welcome/general.svg' %}" alt="Illustrative automotive engineering diagram" width="800" height="360"><span class="discovery-art-label">ENGINEERING INSIGHT</span></div>
-  <div id="learning-content" aria-live="off"><h3 id="learning-topic">{{ learning_fact.title }}</h3><div class="learning-copy" tabindex="0" role="region" aria-label="Educational fact explanation"><p id="learning-text">{{ learning_fact.text }}</p></div><div class="learning-attribution"><a id="learning-source" href="{{ learning_fact.source_url }}" target="_blank" rel="noopener noreferrer">Read more · {{ learning_fact.source_name }} <span aria-hidden="true">↗</span></a><p class="learning-credit" id="learning-credit">{{ learning_fact.credit }}</p><a id="learning-license" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" hidden>CC BY-SA 4.0</a></div></div>
-  <div class="discovery-bottom"><p class="learning-note" id="learning-note"><span aria-hidden="true">◷</span> Changes every 60 seconds. Facts may repeat over time.</p><div class="learning-actions"><button class="btn btn-primary" id="learning-next" type="button" hidden>Another fact <span aria-hidden="true">↗</span></button><button class="btn btn-outline-secondary" id="learning-pause" type="button" aria-pressed="false" hidden>Pause rotation</button></div></div>
-  <p id="learning-announcement" class="visually-hidden" role="status"></p><noscript><p class="small">Enable JavaScript for a new fact every minute. Platform access and General Help still work.</p></noscript>
-</section>
-</div><script type="module" src="{% static 'js/welcome-slides.mjs' %}"></script><script type="module" src="{% static 'js/learning-facts.mjs' %}"></script>
+<p id="learning-announcement" class="visually-hidden" role="status" aria-live="polite"></p>
+<noscript><p class="hero-noscript">Enable JavaScript to explore more fact/photo pairs. Sign in and General Help remain available.</p></noscript>
+{{ stories|json_script:"welcome-stories" }}<script type="module" src="{% static 'js/unified-welcome.mjs' %}"></script>
 {% endblock %}{% block footer %}{% include "includes/public_footer.html" %}{% endblock %}

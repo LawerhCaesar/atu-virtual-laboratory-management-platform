@@ -12,7 +12,7 @@ styles=getSampleStyleSheet();styles.add(ParagraphStyle('Lead',fontName='Helvetic
 styles.add(ParagraphStyle('GlossaryName',fontName='Helvetica-Bold',fontSize=10,leading=14,spaceBefore=5,spaceAfter=3))
 safe=lambda s:html.escape(s.replace('•','|').replace('→','to').replace('’',"'").replace('–','-').replace('—','-').replace('≥','>=').replace('Ω','ohm').replace('−','-').replace('×','x').replace('÷','/'))
 p=lambda s,style='BodyText':Paragraph(safe(s),styles[style])
-story=[p('ATU VIRTUAL LABORATORY','Heading2'),p(data['title'],'Heading1'),p('Distance, battery-only operation, hydrogen support, plug-in charging and HiAce diesel comparison','Lead'),p('Local review | 2 November 2026'),p('A practical guide from first use to test design. The system is a browser-based educational simulation; physical vehicle and energy-system validation are separate activities.')]
+story=[p('ATU VIRTUAL LABORATORY','Heading2'),p(data['title'],'Heading1'),p('Distance, battery-only operation, hydrogen support, plug-in charging and HiAce diesel comparison','Lead'),p('Local review | 17 December 2026'),p('A practical guide from first use to test design. The system is a browser-based educational simulation; physical vehicle and energy-system validation are separate activities.')]
 for title,paragraphs in data['sections']:
  story.append(KeepTogether([p(title,'Heading2'),p(paragraphs[0])]))
  for text in paragraphs[1:]:story.append(KeepTogether([p(text)]))
