@@ -167,3 +167,8 @@ ATU also advertises the following awards. They are recorded here but are not ass
 - Diploma in Cyber Security
 
 The admissions advertisement also lists technician, access and professional pathways, which fall outside the three qualification levels currently supported by this laboratory registration form. See the admissions PDF for those pathways.
+
+
+## 21 December 2026 follow-up
+
+See [onboarding and catalogue refinements](dec21-refinements/README.md) for the extended 74-choice public catalogue, 30 other published offerings, 59 confirmed importable assignments, remaining review gaps and the non-destructive import command. The November counts and lazy-creation description above are historical.

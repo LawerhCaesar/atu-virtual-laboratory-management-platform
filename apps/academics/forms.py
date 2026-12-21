@@ -11,16 +11,25 @@ class AcademicSetupForm(forms.ModelForm):
         fields = ("faculty", "department", "programme", "student_or_staff_id")
 
     def __init__(self, *args, user, **kwargs):
+        if "instance" not in kwargs:
+            kwargs["instance"] = getattr(user, "academic_profile", None)
         super().__init__(*args, **kwargs)
         self.user = user
+        self.fields["programme"].label_from_instance = lambda programme: (
+            programme.name if not programme.award or programme.award.casefold() in programme.name.casefold()
+            else f"{programme.name} · {programme.award}"
+        )
         from .catalogue import requested_structure_initial
         for key, value in requested_structure_initial(user).items():
             self.initial.setdefault(key, value)
+        self.initial.update({key: value for key, value in user.onboarding_draft.items() if key in self.fields})
         if user.index_number:
             self.initial.setdefault("student_or_staff_id", user.index_number)
             self.fields["student_or_staff_id"].help_text = "Use the index number supplied at registration: " + user.index_number
         if user.role == user.Role.LECTURER:
             self.fields["programme"].required = False
+        else:
+            self.fields["programme"].required = True
 
     def clean(self):
         cleaned = super().clean()

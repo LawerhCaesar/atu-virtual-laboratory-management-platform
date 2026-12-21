@@ -32,6 +32,9 @@ class Programme(models.Model):
     department = models.ForeignKey(Department, on_delete=models.PROTECT, related_name="programmes")
     name = models.CharField(max_length=180)
     code = models.CharField(max_length=24, unique=True)
+    award = models.CharField(max_length=50, blank=True)
+    source_url = models.URLField(blank=True, help_text="Official source confirming the programme and academic assignment.")
+    source_checked_on = models.DateField(null=True, blank=True)
 
     class Meta:
         ordering = ["name"]

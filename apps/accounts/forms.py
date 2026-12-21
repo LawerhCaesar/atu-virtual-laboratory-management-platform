@@ -42,12 +42,14 @@ class RegistrationForm(UserCreationForm):
         self.order_fields(["full_name", "role", "qualification", "faculty", "department", "programme", "index_number", "email", "password1", "password2"])
 
     def clean_index_number(self):
-        value = normalise_index(self.cleaned_data.get("index_number"))
-        if value:
-            from apps.academics.models import AcademicProfile
-            if User.objects.filter(index_number__iexact=value).exists() or AcademicProfile.objects.filter(student_or_staff_id__iexact=value).exists():
-                raise forms.ValidationError("This index number is already assigned to an account.")
-        return value
+        return normalise_index(self.cleaned_data.get("index_number"))
+
+    def validate_unique(self):
+        super().validate_unique()
+        from apps.academics.models import AcademicProfile
+        value = self.cleaned_data.get("index_number")
+        if value and AcademicProfile.objects.filter(student_or_staff_id__iexact=value).exists():
+            self.add_error("index_number", forms.ValidationError("Review your registration details or contact support.", code="unique"))
 
     def clean(self):
         cleaned = super().clean()

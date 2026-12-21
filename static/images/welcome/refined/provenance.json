@@ -1,0 +1,362 @@
+{
+  "ice-overview": {
+    "creator": "TTTNIS",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Toyota_K_engine_cutaway.jpg",
+    "imageLicense": "CC0",
+    "imageLicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "imageType": "Real component photograph",
+    "sourceDimensions": [
+      4581,
+      3457
+    ],
+    "variants": [
+      {
+        "path": "images/welcome/refined/ice-overview-720.webp",
+        "width": 720,
+        "height": 543,
+        "sha256": "a05e70729c787accd1948e230cd68cef20a23fb82eb0a4eb7f881d8e1cb0d03b"
+      },
+      {
+        "path": "images/welcome/refined/ice-overview-1440.webp",
+        "width": 1440,
+        "height": 1087,
+        "sha256": "610681b1c75a1a8a4a99386d446f0f1b5cb1bce945630e502c46627cb70d3c4e"
+      },
+      {
+        "path": "images/welcome/refined/ice-overview-2560.webp",
+        "width": 2560,
+        "height": 1932,
+        "sha256": "da7b438c7ca5dcb20a6c2be1eda0e396f4978c2f79d29eaf3513a62328b89b04"
+      }
+    ],
+    "imagePath": "images/welcome/refined/ice-overview-2560.webp",
+    "imageSha256": "da7b438c7ca5dcb20a6c2be1eda0e396f4978c2f79d29eaf3513a62328b89b04",
+    "adaptation": "Aspect-ratio-preserving WebP compression and responsive downscaling; browser crop. No component alterations.",
+    "checkedAt": "2026-12-21",
+    "focalPoint": "68% 50%"
+  },
+  "bev-overview": {
+    "creator": "Norsk Elbilforening",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:2013_Nissan_Leaf_cutaway.jpg",
+    "imageLicense": "CC BY 2.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "imageType": "Real component photograph",
+    "sourceDimensions": [
+      4272,
+      2848
+    ],
+    "variants": [
+      {
+        "path": "images/welcome/refined/bev-overview-720.webp",
+        "width": 720,
+        "height": 480,
+        "sha256": "093520fcea62da48405525d09c97c2b625ee7274f3ea722e62673b014c7369df"
+      },
+      {
+        "path": "images/welcome/refined/bev-overview-1440.webp",
+        "width": 1440,
+        "height": 960,
+        "sha256": "970637f04741350219c59283205ec4f895dc1e6813a21f3cd514da09133385be"
+      },
+      {
+        "path": "images/welcome/refined/bev-overview-2560.webp",
+        "width": 2560,
+        "height": 1707,
+        "sha256": "2b3987ab9a784b3c2b8cd31079d27a33d7016d124623053c5857332c112a9b2f"
+      }
+    ],
+    "imagePath": "images/welcome/refined/bev-overview-2560.webp",
+    "imageSha256": "2b3987ab9a784b3c2b8cd31079d27a33d7016d124623053c5857332c112a9b2f",
+    "adaptation": "Aspect-ratio-preserving WebP compression and responsive downscaling; browser crop. No component alterations.",
+    "checkedAt": "2026-12-21",
+    "focalPoint": "68% 50%"
+  },
+  "hev-overview": {
+    "creator": "Hatsukari715",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Honda_Hybrid_System_02.JPG",
+    "imageLicense": "Public domain",
+    "imageLicenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "imageType": "Real component photograph",
+    "sourceDimensions": [
+      3288,
+      2364
+    ],
+    "variants": [
+      {
+        "path": "images/welcome/refined/hev-overview-720.webp",
+        "width": 720,
+        "height": 518,
+        "sha256": "83eb8536b2117dd480316cd1c1cf9e4e38a94b95f22f18f7a6933512a4f8a4fe"
+      },
+      {
+        "path": "images/welcome/refined/hev-overview-1440.webp",
+        "width": 1440,
+        "height": 1035,
+        "sha256": "5e7a33cf76649eaf4a2aaca3cbce0ffca5bf82f669b4fe98edd75efd88213d54"
+      },
+      {
+        "path": "images/welcome/refined/hev-overview-2560.webp",
+        "width": 2560,
+        "height": 1841,
+        "sha256": "1c3302142c13dee97de9b4449afe266aa2861daca93267f22188c84cb2952f44"
+      }
+    ],
+    "imagePath": "images/welcome/refined/hev-overview-2560.webp",
+    "imageSha256": "1c3302142c13dee97de9b4449afe266aa2861daca93267f22188c84cb2952f44",
+    "adaptation": "Aspect-ratio-preserving WebP compression and responsive downscaling; browser crop. No component alterations.",
+    "checkedAt": "2026-12-21",
+    "focalPoint": "68% 50%"
+  },
+  "mirai-stack": {
+    "creator": "Mariordo (Mario Roberto Durán Ortiz)",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Toyota_Mirai_fuel_cell_stack_and_hydrogen_tank_SAO_2016_9026.jpg",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "imageType": "Real component photograph",
+    "sourceDimensions": [
+      2400,
+      1600
+    ],
+    "variants": [
+      {
+        "path": "images/welcome/refined/mirai-stack-720.webp",
+        "width": 720,
+        "height": 480,
+        "sha256": "340f8f6e3d92d9758260456cc1cb404ac0776a9e7a1842e8cb756ccc6dbfacb1"
+      },
+      {
+        "path": "images/welcome/refined/mirai-stack-1440.webp",
+        "width": 1440,
+        "height": 960,
+        "sha256": "282ed667e1dc63ded9f84f4a421b1540fe5a37588f8e9c1d2904cd60a1cd4064"
+      },
+      {
+        "path": "images/welcome/refined/mirai-stack-2400.webp",
+        "width": 2400,
+        "height": 1600,
+        "sha256": "93f2f0049ef1b185626857d783c34834320e0f7d25259a487f05499fc7a5d6ef"
+      }
+    ],
+    "imagePath": "images/welcome/refined/mirai-stack-2400.webp",
+    "imageSha256": "93f2f0049ef1b185626857d783c34834320e0f7d25259a487f05499fc7a5d6ef",
+    "adaptation": "Aspect-ratio-preserving WebP compression and responsive downscaling; browser crop. No component alterations.",
+    "checkedAt": "2026-12-21",
+    "focalPoint": "68% 50%"
+  },
+  "electric-motor": {
+    "creator": "Mariordo (Mario Roberto Durán Ortiz)",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Toyota_Mirai_power_control_unit_and_electric_motor_SAO_2016_9019.jpg",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "imageType": "Real component photograph",
+    "sourceDimensions": [
+      2400,
+      1600
+    ],
+    "variants": [
+      {
+        "path": "images/welcome/refined/electric-motor-720.webp",
+        "width": 720,
+        "height": 480,
+        "sha256": "1516c7a27b27b0772f24cde30f8cecda0fd661000907df8e3881fb68f9a3c5fe"
+      },
+      {
+        "path": "images/welcome/refined/electric-motor-1440.webp",
+        "width": 1440,
+        "height": 960,
+        "sha256": "e29d0d54ef1263f52033b4f87026b0eef9f541e9673f12576bf993dbb6008d8c"
+      },
+      {
+        "path": "images/welcome/refined/electric-motor-2400.webp",
+        "width": 2400,
+        "height": 1600,
+        "sha256": "2f39f844693b399445e849ee347389a9f464198b59879b7a93179f1c1154e4af"
+      }
+    ],
+    "imagePath": "images/welcome/refined/electric-motor-2400.webp",
+    "imageSha256": "2f39f844693b399445e849ee347389a9f464198b59879b7a93179f1c1154e4af",
+    "adaptation": "Aspect-ratio-preserving WebP compression and responsive downscaling; browser crop. No component alterations.",
+    "checkedAt": "2026-12-21",
+    "focalPoint": "68% 50%"
+  },
+  "traction-battery": {
+    "creator": "Norsk Elbilforening",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:2013_Nissan_Leaf_cutaway.jpg",
+    "imageLicense": "CC BY 2.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "imageType": "Real BEV cutaway photograph showing underfloor battery enclosure.",
+    "sourceDimensions": [
+      4272,
+      2848
+    ],
+    "variants": [
+      {
+        "path": "images/welcome/refined/bev-overview-720.webp",
+        "width": 720,
+        "height": 480,
+        "sha256": "093520fcea62da48405525d09c97c2b625ee7274f3ea722e62673b014c7369df"
+      },
+      {
+        "path": "images/welcome/refined/bev-overview-1440.webp",
+        "width": 1440,
+        "height": 960,
+        "sha256": "970637f04741350219c59283205ec4f895dc1e6813a21f3cd514da09133385be"
+      },
+      {
+        "path": "images/welcome/refined/bev-overview-2560.webp",
+        "width": 2560,
+        "height": 1707,
+        "sha256": "2b3987ab9a784b3c2b8cd31079d27a33d7016d124623053c5857332c112a9b2f"
+      }
+    ],
+    "imagePath": "images/welcome/refined/bev-overview-2560.webp",
+    "imageSha256": "2b3987ab9a784b3c2b8cd31079d27a33d7016d124623053c5857332c112a9b2f",
+    "adaptation": "Aspect-ratio-preserving WebP compression and responsive downscaling; browser crop. No component alterations.",
+    "checkedAt": "2026-12-21",
+    "focalPoint": "68% 50%"
+  },
+  "fuel-tank": {
+    "creator": "Cschirp",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Automobile_Fuel_tank_cutaway.JPG",
+    "imageLicense": "CC BY-SA 3.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "imageType": "Real component photograph",
+    "sourceDimensions": [
+      1920,
+      1095
+    ],
+    "variants": [
+      {
+        "path": "images/welcome/refined/fuel-tank-720.webp",
+        "width": 720,
+        "height": 411,
+        "sha256": "aac21e918909a6cab98d5b3da9910b0d4587ac237c767275da48fb486a757953"
+      },
+      {
+        "path": "images/welcome/refined/fuel-tank-1440.webp",
+        "width": 1440,
+        "height": 821,
+        "sha256": "c6084dedd5e483e1adac49f7630d774921d4a7a00c4578cbd1fbac3054954ce4"
+      },
+      {
+        "path": "images/welcome/refined/fuel-tank-1920.webp",
+        "width": 1920,
+        "height": 1095,
+        "sha256": "47f9eb1e3696175bd1758c3fcb73d393982303ab36aba550ba9e3e7d8a294ab9"
+      }
+    ],
+    "imagePath": "images/welcome/refined/fuel-tank-1920.webp",
+    "imageSha256": "47f9eb1e3696175bd1758c3fcb73d393982303ab36aba550ba9e3e7d8a294ab9",
+    "adaptation": "Aspect-ratio-preserving WebP compression and responsive downscaling; browser crop. No component alterations.",
+    "checkedAt": "2026-12-21",
+    "focalPoint": "68% 50%"
+  },
+  "differential": {
+    "creator": "BiH",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Differential_with_gears_and_bearings.jpg",
+    "imageLicense": "Public domain",
+    "imageLicenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "imageType": "Real component photograph",
+    "sourceDimensions": [
+      1920,
+      1440
+    ],
+    "variants": [
+      {
+        "path": "images/welcome/refined/differential-720.webp",
+        "width": 720,
+        "height": 540,
+        "sha256": "d7a3b6f6cbf55c00dd6e8408aa66cbd5938d42fb99b34da742333b027300976b"
+      },
+      {
+        "path": "images/welcome/refined/differential-1440.webp",
+        "width": 1440,
+        "height": 1080,
+        "sha256": "90b3850c839e5eedcfed6d6cdfe774ab66fff47e15123695a4929b67fa97db02"
+      },
+      {
+        "path": "images/welcome/refined/differential-1920.webp",
+        "width": 1920,
+        "height": 1440,
+        "sha256": "c6c8b86b6b26d26948f998cd26d30ef3f9e7df9e77a9802031f83b73ec167f88"
+      }
+    ],
+    "imagePath": "images/welcome/refined/differential-1920.webp",
+    "imageSha256": "c6c8b86b6b26d26948f998cd26d30ef3f9e7df9e77a9802031f83b73ec167f88",
+    "adaptation": "Aspect-ratio-preserving WebP compression and responsive downscaling; browser crop. No component alterations.",
+    "checkedAt": "2026-12-21",
+    "focalPoint": "68% 50%"
+  },
+  "brake-servo": {
+    "creator": "Paul Day",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Servofreno_seccionado.jpg",
+    "imageLicense": "CC0",
+    "imageLicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "imageType": "Real component photograph",
+    "sourceDimensions": [
+      1600,
+      856
+    ],
+    "variants": [
+      {
+        "path": "images/welcome/refined/brake-servo-720.webp",
+        "width": 720,
+        "height": 385,
+        "sha256": "a3dc9ab62a375f79d625ddf863f8d276eb1c048294d1fa71101547ef02ff1c1c"
+      },
+      {
+        "path": "images/welcome/refined/brake-servo-1440.webp",
+        "width": 1440,
+        "height": 770,
+        "sha256": "4cc988870e2936efb8a17bd4079679476fe5bbcd759e894337beb6dcb2d3ba9c"
+      },
+      {
+        "path": "images/welcome/refined/brake-servo-1600.webp",
+        "width": 1600,
+        "height": 856,
+        "sha256": "3206c30aa812b6d84a0bfa649a5d067db56966c0c1c3395ab80ae44bb719893c"
+      }
+    ],
+    "imagePath": "images/welcome/refined/brake-servo-1600.webp",
+    "imageSha256": "3206c30aa812b6d84a0bfa649a5d067db56966c0c1c3395ab80ae44bb719893c",
+    "adaptation": "Aspect-ratio-preserving WebP compression and responsive downscaling; browser crop. No component alterations.",
+    "checkedAt": "2026-12-21",
+    "focalPoint": "68% 50%"
+  },
+  "abs-overview": {
+    "creator": "AI-generated illustration · ATU Virtual Laboratory",
+    "imageSource": "/static/images/welcome/refined/provenance.json",
+    "imageLicense": "AI illustration",
+    "imageLicenseUrl": "/static/images/welcome/refined/provenance.json",
+    "imageType": "AI-generated four-channel ABS teaching illustration; not manufacturer routing or ATU equipment.",
+    "sourceDimensions": [
+      1672,
+      941
+    ],
+    "variants": [
+      {
+        "path": "images/welcome/refined/abs-overview-720.webp",
+        "width": 720,
+        "height": 405,
+        "sha256": "d1f442234b324a26e94f120f35d35536d6930c1f3c2dfea142e1f14ff553ac71"
+      },
+      {
+        "path": "images/welcome/refined/abs-overview-1440.webp",
+        "width": 1440,
+        "height": 810,
+        "sha256": "4b444db79987052e7f951079a79df8144ef5eebe9a7fc4431e5061fc106af389"
+      },
+      {
+        "path": "images/welcome/refined/abs-overview-1672.webp",
+        "width": 1672,
+        "height": 941,
+        "sha256": "3d89c34c1184ec68dd7bbcfa813faa98ad816edfe1ca64e049cfaddc27d7fa55"
+      }
+    ],
+    "imagePath": "images/welcome/refined/abs-overview-1672.webp",
+    "imageSha256": "3d89c34c1184ec68dd7bbcfa813faa98ad816edfe1ca64e049cfaddc27d7fa55",
+    "adaptation": "AI-generated illustrative topology; visually reviewed for four wheel brakes, central hydraulic modulator, master cylinder, wheel cables and pipework. Not a wiring schematic or OEM service reference. Compressed to responsive WebP.",
+    "checkedAt": "2026-12-21",
+    "focalPoint": "68% 50%"
+  }
+}

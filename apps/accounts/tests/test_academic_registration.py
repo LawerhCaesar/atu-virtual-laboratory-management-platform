@@ -26,6 +26,7 @@ def test_verified_selection_persists_without_granting_or_creating_academic_acces
     form = AcademicSetupForm(user=user)
     assert form.initial['department'] == Department.objects.get(name='Mechanical Engineering').pk
     assert form.initial['programme'] == Programme.objects.get(name='MTech Food and Bioprocess Engineering').pk
+    user.refresh_from_db()
     assert user.approval_status == 'ACADEMIC_SETUP'
     assert not AcademicProfile.objects.filter(user=user).exists()
     html = client.get(reverse('accounts:register')).content.decode()

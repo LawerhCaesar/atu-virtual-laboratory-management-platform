@@ -27,7 +27,7 @@ def test_welcome_and_access_layout_keyboard_and_assets(page, live_server, width,
     for route,name in [('/','home'),('/accounts/access/','access')]:
         page.goto(live_server.url+route)
         if route == '/':
-            expect(page.locator('#learning-topic')).to_have_text('A spark sets it in motion.')
+            expect(page.locator('#welcome-title')).to_contain_text('Engineering at Your Fingertips')
         page.wait_for_function("[...document.images].filter(i=>!i.closest('[hidden]')).every(i=>i.complete&&i.naturalWidth>0)")
         expect(page.locator('footer small')).to_contain_text('© 2026 Atrax-R Technologies. All rights reserved.')
         expect(page.locator('footer')).to_have_count(1)
@@ -67,7 +67,7 @@ def test_topics_keep_image_fact_and_credits_together(page,live_server):
 
 def test_unavailable_photo_retains_complete_scene_and_enlarged_text_can_scroll(page,live_server):
     page.goto(live_server.url);page.wait_for_function('window.WelcomeStories');before=page.evaluate('window.WelcomeStories.current')
-    page.route('**/images/welcome/photos/*.jpg',lambda route:route.abort())
+    page.route('**/images/welcome/refined/*.webp',lambda route:route.abort())
     page.locator('[data-topic=VD]').click();expect(page.locator('#learning-note')).to_contain_text('Unable to load')
     assert page.evaluate('window.WelcomeStories.current')==before
     expect(page.locator('#learning-topic')).to_have_text(before['title']);expect(page.locator('#photo-source')).to_have_attribute('href',before['imageSource'])

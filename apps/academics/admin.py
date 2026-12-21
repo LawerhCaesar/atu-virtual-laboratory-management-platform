@@ -28,9 +28,16 @@ class DepartmentAdmin(admin.ModelAdmin):
 
 @admin.register(Programme)
 class ProgrammeAdmin(admin.ModelAdmin):
-    list_display = ("name", "code", "department")
+    list_display = ("name", "award", "code", "department", "source_checked_on")
     list_filter = ("department__faculty", "department")
     search_fields = ("name", "code")
+
+    def get_form(self, request, obj=None, **kwargs):
+        form = super().get_form(request, obj, **kwargs)
+        if obj is None:
+            for field in ("award", "source_url", "source_checked_on"):
+                form.base_fields[field].required = True
+        return form
 
 
 @admin.register(AcademicProfile)

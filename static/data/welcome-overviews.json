@@ -1,0 +1,227 @@
+{
+  "ICE": {
+    "id": "overview-ice",
+    "category": "ICE",
+    "title": "Inside a combustion engine.",
+    "summary": "Explore combustion, fuel storage and the mechanical components behind engine power.",
+    "factSource": "https://afdc.energy.gov/vehicles/how-do-gasoline-cars-work",
+    "factSourceName": "U.S. Department of Energy",
+    "factLicense": "Original educational summary; further reading linked. No claim of manufacturer endorsement.",
+    "creator": "TTTNIS",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Toyota_K_engine_cutaway.jpg",
+    "imageLicense": "CC0",
+    "imageLicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "imageType": "Real component photograph",
+    "sourceDimensions": [
+      4581,
+      3457
+    ],
+    "variants": [
+      {
+        "path": "images/welcome/refined/ice-overview-720.webp",
+        "width": 720,
+        "height": 543,
+        "sha256": "a05e70729c787accd1948e230cd68cef20a23fb82eb0a4eb7f881d8e1cb0d03b"
+      },
+      {
+        "path": "images/welcome/refined/ice-overview-1440.webp",
+        "width": 1440,
+        "height": 1087,
+        "sha256": "610681b1c75a1a8a4a99386d446f0f1b5cb1bce945630e502c46627cb70d3c4e"
+      },
+      {
+        "path": "images/welcome/refined/ice-overview-2560.webp",
+        "width": 2560,
+        "height": 1932,
+        "sha256": "da7b438c7ca5dcb20a6c2be1eda0e396f4978c2f79d29eaf3513a62328b89b04"
+      }
+    ],
+    "imagePath": "images/welcome/refined/ice-overview-2560.webp",
+    "imageSha256": "da7b438c7ca5dcb20a6c2be1eda0e396f4978c2f79d29eaf3513a62328b89b04",
+    "adaptation": "Aspect-ratio-preserving WebP compression and responsive downscaling; browser crop. No component alterations.",
+    "checkedAt": "2026-12-21",
+    "focalPoint": "68% 50%",
+    "alt": "Toyota K petrol-engine cutaway exposing pistons, crankshaft and valve gear.",
+    "fallbackId": "ice-combustion"
+  },
+  "BEV": {
+    "id": "overview-bev",
+    "category": "BEV",
+    "title": "Follow an electric vehicle’s energy.",
+    "summary": "A BEV architecture brings together its traction battery, electric drive and power electronics.",
+    "factSource": "https://afdc.energy.gov/vehicles/how-do-all-electric-cars-work",
+    "factSourceName": "U.S. Department of Energy",
+    "factLicense": "Original educational summary; further reading linked. No claim of manufacturer endorsement.",
+    "creator": "Norsk Elbilforening",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:2013_Nissan_Leaf_cutaway.jpg",
+    "imageLicense": "CC BY 2.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "imageType": "Real component photograph",
+    "sourceDimensions": [
+      4272,
+      2848
+    ],
+    "variants": [
+      {
+        "path": "images/welcome/refined/bev-overview-720.webp",
+        "width": 720,
+        "height": 480,
+        "sha256": "093520fcea62da48405525d09c97c2b625ee7274f3ea722e62673b014c7369df"
+      },
+      {
+        "path": "images/welcome/refined/bev-overview-1440.webp",
+        "width": 1440,
+        "height": 960,
+        "sha256": "970637f04741350219c59283205ec4f895dc1e6813a21f3cd514da09133385be"
+      },
+      {
+        "path": "images/welcome/refined/bev-overview-2560.webp",
+        "width": 2560,
+        "height": 1707,
+        "sha256": "2b3987ab9a784b3c2b8cd31079d27a33d7016d124623053c5857332c112a9b2f"
+      }
+    ],
+    "imagePath": "images/welcome/refined/bev-overview-2560.webp",
+    "imageSha256": "2b3987ab9a784b3c2b8cd31079d27a33d7016d124623053c5857332c112a9b2f",
+    "adaptation": "Aspect-ratio-preserving WebP compression and responsive downscaling; browser crop. No component alterations.",
+    "checkedAt": "2026-12-21",
+    "focalPoint": "68% 50%",
+    "alt": "Nissan Leaf cutaway with its underfloor traction-battery enclosure visible; a BEV component example.",
+    "fallbackId": "bev-electric-store"
+  },
+  "FCEV": {
+    "id": "overview-fcev",
+    "category": "FCEV",
+    "title": "From hydrogen to electric drive.",
+    "summary": "Fuel-cell vehicles combine hydrogen storage and an electricity-producing stack with an electrical drivetrain.",
+    "factSource": "https://afdc.energy.gov/vehicles/how-do-fuel-cell-electric-cars-work",
+    "factSourceName": "U.S. Department of Energy",
+    "factLicense": "Original educational summary; further reading linked. No claim of manufacturer endorsement.",
+    "creator": "Mariordo (Mario Roberto Durán Ortiz)",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Toyota_Mirai_fuel_cell_stack_and_hydrogen_tank_SAO_2016_9026.jpg",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "imageType": "Real component photograph",
+    "sourceDimensions": [
+      2400,
+      1600
+    ],
+    "variants": [
+      {
+        "path": "images/welcome/refined/mirai-stack-720.webp",
+        "width": 720,
+        "height": 480,
+        "sha256": "340f8f6e3d92d9758260456cc1cb404ac0776a9e7a1842e8cb756ccc6dbfacb1"
+      },
+      {
+        "path": "images/welcome/refined/mirai-stack-1440.webp",
+        "width": 1440,
+        "height": 960,
+        "sha256": "282ed667e1dc63ded9f84f4a421b1540fe5a37588f8e9c1d2904cd60a1cd4064"
+      },
+      {
+        "path": "images/welcome/refined/mirai-stack-2400.webp",
+        "width": 2400,
+        "height": 1600,
+        "sha256": "93f2f0049ef1b185626857d783c34834320e0f7d25259a487f05499fc7a5d6ef"
+      }
+    ],
+    "imagePath": "images/welcome/refined/mirai-stack-2400.webp",
+    "imageSha256": "93f2f0049ef1b185626857d783c34834320e0f7d25259a487f05499fc7a5d6ef",
+    "adaptation": "Aspect-ratio-preserving WebP compression and responsive downscaling; browser crop. No component alterations.",
+    "checkedAt": "2026-12-21",
+    "focalPoint": "68% 50%",
+    "alt": "Toyota Mirai cutaway showing the fuel-cell stack and hydrogen storage cylinder.",
+    "fallbackId": "fcev-storage"
+  },
+  "HEV": {
+    "id": "overview-hev",
+    "category": "HEV",
+    "title": "Engine and electric machine, together.",
+    "summary": "Hybrid hardware combines combustion and electric drive. This Honda exhibit is one architecture, not every hybrid.",
+    "factSource": "https://afdc.energy.gov/vehicles/how-do-hybrid-electric-cars-work",
+    "factSourceName": "U.S. Department of Energy",
+    "factLicense": "Original educational summary; further reading linked. No claim of manufacturer endorsement.",
+    "creator": "Hatsukari715",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Honda_Hybrid_System_02.JPG",
+    "imageLicense": "Public domain",
+    "imageLicenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "imageType": "Real component photograph",
+    "sourceDimensions": [
+      3288,
+      2364
+    ],
+    "variants": [
+      {
+        "path": "images/welcome/refined/hev-overview-720.webp",
+        "width": 720,
+        "height": 518,
+        "sha256": "83eb8536b2117dd480316cd1c1cf9e4e38a94b95f22f18f7a6933512a4f8a4fe"
+      },
+      {
+        "path": "images/welcome/refined/hev-overview-1440.webp",
+        "width": 1440,
+        "height": 1035,
+        "sha256": "5e7a33cf76649eaf4a2aaca3cbce0ffca5bf82f669b4fe98edd75efd88213d54"
+      },
+      {
+        "path": "images/welcome/refined/hev-overview-2560.webp",
+        "width": 2560,
+        "height": 1841,
+        "sha256": "1c3302142c13dee97de9b4449afe266aa2861daca93267f22188c84cb2952f44"
+      }
+    ],
+    "imagePath": "images/welcome/refined/hev-overview-2560.webp",
+    "imageSha256": "1c3302142c13dee97de9b4449afe266aa2861daca93267f22188c84cb2952f44",
+    "adaptation": "Aspect-ratio-preserving WebP compression and responsive downscaling; browser crop. No component alterations.",
+    "checkedAt": "2026-12-21",
+    "focalPoint": "68% 50%",
+    "alt": "Honda hybrid engine, electric-machine and transmission cutaway; one example of hybrid hardware.",
+    "fallbackId": "hev-recover"
+  },
+  "VD": {
+    "id": "overview-vd",
+    "category": "VD",
+    "title": "Four wheels. One feedback system.",
+    "summary": "An illustrative four-channel ABS layout: wheel brakes and speed sensing connect to a hydraulic modulator and controller.",
+    "factSource": "https://www.bosch-mobility.com/en/solutions/braking-systems/antilock-braking-system/",
+    "factSourceName": "Bosch Mobility",
+    "factLicense": "Original educational summary; further reading linked. No claim of manufacturer endorsement.",
+    "creator": "AI-generated illustration · ATU Virtual Laboratory",
+    "imageSource": "/static/images/welcome/refined/provenance.json",
+    "imageLicense": "AI illustration",
+    "imageLicenseUrl": "/static/images/welcome/refined/provenance.json",
+    "imageType": "AI-generated four-channel ABS teaching illustration; not manufacturer routing or ATU equipment.",
+    "sourceDimensions": [
+      1672,
+      941
+    ],
+    "variants": [
+      {
+        "path": "images/welcome/refined/abs-overview-720.webp",
+        "width": 720,
+        "height": 405,
+        "sha256": "d1f442234b324a26e94f120f35d35536d6930c1f3c2dfea142e1f14ff553ac71"
+      },
+      {
+        "path": "images/welcome/refined/abs-overview-1440.webp",
+        "width": 1440,
+        "height": 810,
+        "sha256": "4b444db79987052e7f951079a79df8144ef5eebe9a7fc4431e5061fc106af389"
+      },
+      {
+        "path": "images/welcome/refined/abs-overview-1672.webp",
+        "width": 1672,
+        "height": 941,
+        "sha256": "3d89c34c1184ec68dd7bbcfa813faa98ad816edfe1ca64e049cfaddc27d7fa55"
+      }
+    ],
+    "imagePath": "images/welcome/refined/abs-overview-1672.webp",
+    "imageSha256": "3d89c34c1184ec68dd7bbcfa813faa98ad816edfe1ca64e049cfaddc27d7fa55",
+    "adaptation": "AI-generated illustrative topology; visually reviewed for four wheel brakes, central hydraulic modulator, master cylinder, wheel cables and pipework. Not a wiring schematic or OEM service reference. Compressed to responsive WebP.",
+    "checkedAt": "2026-12-21",
+    "focalPoint": "68% 50%",
+    "alt": "AI-generated four-wheel ABS teaching layout showing disc brakes, modulator, master cylinder and wheel connections; not an OEM service diagram.",
+    "fallbackId": "vd-open-diff"
+  }
+}

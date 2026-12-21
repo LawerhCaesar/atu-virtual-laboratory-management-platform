@@ -25,13 +25,13 @@ from .models import AdministratorNotice, Notification, PlatformSettings, Support
 from .services import cancel_notice, notice_recipients, notify, send_notice
 from .laboratory import ENGINE_MODEL_NAME, ENGINE_VIEW_KEYS, SYSTEM_MODELS, SYSTEMS
 from .learning_facts import backup_fact, random_fact
-from .welcome import SLIDES, artwork_key, welcome_stories
+from .welcome import SLIDES, artwork_key, welcome_stories, welcome_overviews
 
 
 def home(request):
     # Never make sign-in/page rendering wait for an external content provider.
     stories = welcome_stories()
-    return render(request, "core/home.html", {"stories": stories, "first_story": stories[0]})
+    return render(request, "core/home.html", {"stories": stories, "overviews": welcome_overviews(), "first_story": welcome_overviews()["ICE"]})
 
 
 @never_cache
@@ -112,9 +112,7 @@ def dashboard(request):
         raise PermissionDenied
     context = {}
     if request.user.role == User.Role.ADMINISTRATOR:
-        context["pending_count"] = User.objects.filter(
-            approval_status=User.ApprovalStatus.PENDING
-        ).count()
+        context["pending_count"] = User.objects.incomplete_registrations().count()
         context["offering_count"] = CourseOffering.objects.filter(is_active=True).count()
         context["resource_review_count"] = ApprovedResource.objects.filter(
             status=ApprovedResource.Status.DRAFT

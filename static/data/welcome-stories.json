@@ -3,210 +3,1350 @@
     "id": "ice-spark",
     "category": "ICE",
     "title": "A spark sets it in motion.",
-    "summary": "A petrol engine mixes fuel with air and uses a spark to begin combustion. The expanding gases push the pistons.",
+    "summary": "A petrol engine ignites an air–fuel mixture with a spark. Expanding gases drive its pistons.",
     "factSource": "https://afdc.energy.gov/vehicles/how-do-gasoline-cars-work",
     "factSourceName": "U.S. Department of Energy",
-    "factLicense": "Original ATU educational summary, independently paraphrased; source linked for verification.",
-    "imagePath": "images/welcome/photos/hybrid-engine.jpg",
-    "alt": "Cutaway Toyota 1NZ-FXE engine showing cylinders, pistons and motor-generator hardware.",
-    "creator": "Hatsukari715",
-    "imageSource": "https://commons.wikimedia.org/wiki/File:Toyota_1NZ-FXE_Engine_01.JPG",
-    "imageLicense": "Public domain",
-    "imageLicenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "factLicense": "Original educational summary; further reading linked. No claim of manufacturer endorsement.",
+    "creator": "TTTNIS",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Toyota_K_engine_cutaway.jpg",
+    "imageLicense": "CC0",
+    "imageLicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "imageType": "Real component photograph",
-    "adaptation": "Resized JPEG; browser crops for layout. No components altered.",
+    "sourceDimensions": [
+      4581,
+      3457
+    ],
+    "variants": [
+      {
+        "path": "images/welcome/refined/ice-overview-720.webp",
+        "width": 720,
+        "height": 543,
+        "sha256": "a05e70729c787accd1948e230cd68cef20a23fb82eb0a4eb7f881d8e1cb0d03b"
+      },
+      {
+        "path": "images/welcome/refined/ice-overview-1440.webp",
+        "width": 1440,
+        "height": 1087,
+        "sha256": "610681b1c75a1a8a4a99386d446f0f1b5cb1bce945630e502c46627cb70d3c4e"
+      },
+      {
+        "path": "images/welcome/refined/ice-overview-2560.webp",
+        "width": 2560,
+        "height": 1932,
+        "sha256": "da7b438c7ca5dcb20a6c2be1eda0e396f4978c2f79d29eaf3513a62328b89b04"
+      }
+    ],
+    "imagePath": "images/welcome/refined/ice-overview-2560.webp",
+    "imageSha256": "da7b438c7ca5dcb20a6c2be1eda0e396f4978c2f79d29eaf3513a62328b89b04",
+    "adaptation": "Aspect-ratio-preserving WebP compression and responsive downscaling; browser crop. No component alterations.",
+    "checkedAt": "2026-12-21",
     "focalPoint": "68% 50%",
-    "fallbackId": "vd-differential",
-    "imageSha256": "503e759d7c8a43107ac5c1b422c661377145af8e6a65cf18128e66e154938c1b",
-    "checkedAt": "2026-12-17"
+    "alt": "Toyota K petrol-engine cutaway exposing pistons, crankshaft and valve gear.",
+    "fallbackId": "ice-combustion"
   },
   {
     "id": "ice-tank",
     "category": "ICE",
     "title": "Fuel storage has a structure.",
-    "summary": "A fuel tank stores the vehicle’s fuel until the engine needs it. This cutaway reveals the tank’s internal construction.",
+    "summary": "The fuel tank stores liquid fuel until the engine needs it. The cutaway reveals its internal construction.",
     "factSource": "https://afdc.energy.gov/vehicles/how-do-gasoline-cars-work",
     "factSourceName": "U.S. Department of Energy",
-    "factLicense": "Original ATU educational summary, independently paraphrased; source linked for verification.",
-    "imagePath": "images/welcome/photos/fuel-tank.jpg",
-    "alt": "Automotive fuel-tank cutaway showing its internal compartments and pickup.",
+    "factLicense": "Original educational summary; further reading linked. No claim of manufacturer endorsement.",
     "creator": "Cschirp",
     "imageSource": "https://commons.wikimedia.org/wiki/File:Automobile_Fuel_tank_cutaway.JPG",
     "imageLicense": "CC BY-SA 3.0",
     "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "imageType": "Real component photograph",
-    "adaptation": "Resized JPEG; browser crops for layout. No components altered.",
+    "sourceDimensions": [
+      1920,
+      1095
+    ],
+    "variants": [
+      {
+        "path": "images/welcome/refined/fuel-tank-720.webp",
+        "width": 720,
+        "height": 411,
+        "sha256": "aac21e918909a6cab98d5b3da9910b0d4587ac237c767275da48fb486a757953"
+      },
+      {
+        "path": "images/welcome/refined/fuel-tank-1440.webp",
+        "width": 1440,
+        "height": 821,
+        "sha256": "c6084dedd5e483e1adac49f7630d774921d4a7a00c4578cbd1fbac3054954ce4"
+      },
+      {
+        "path": "images/welcome/refined/fuel-tank-1920.webp",
+        "width": 1920,
+        "height": 1095,
+        "sha256": "47f9eb1e3696175bd1758c3fcb73d393982303ab36aba550ba9e3e7d8a294ab9"
+      }
+    ],
+    "imagePath": "images/welcome/refined/fuel-tank-1920.webp",
+    "imageSha256": "47f9eb1e3696175bd1758c3fcb73d393982303ab36aba550ba9e3e7d8a294ab9",
+    "adaptation": "Aspect-ratio-preserving WebP compression and responsive downscaling; browser crop. No component alterations.",
+    "checkedAt": "2026-12-21",
     "focalPoint": "68% 50%",
-    "fallbackId": "vd-differential",
-    "imageSha256": "fabbe2b44810d1f37891375834fb00e714dc1d8d9302b8fa331646a1b22301d3",
-    "checkedAt": "2026-12-17"
+    "alt": "Sectioned automotive fuel tank exposing internal compartments and fuel pickup.",
+    "fallbackId": "ice-injection"
+  },
+  {
+    "id": "ice-injection",
+    "category": "ICE",
+    "title": "Fuel must reach the engine.",
+    "summary": "Stored fuel travels from the tank through a fuel line to the engine’s fuel-delivery system.",
+    "factSource": "https://afdc.energy.gov/vehicles/how-do-gasoline-cars-work",
+    "factSourceName": "U.S. Department of Energy",
+    "factLicense": "Original educational summary; further reading linked. No claim of manufacturer endorsement.",
+    "creator": "Cschirp",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Automobile_Fuel_tank_cutaway.JPG",
+    "imageLicense": "CC BY-SA 3.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "imageType": "Real component photograph",
+    "sourceDimensions": [
+      1920,
+      1095
+    ],
+    "variants": [
+      {
+        "path": "images/welcome/refined/fuel-tank-720.webp",
+        "width": 720,
+        "height": 411,
+        "sha256": "aac21e918909a6cab98d5b3da9910b0d4587ac237c767275da48fb486a757953"
+      },
+      {
+        "path": "images/welcome/refined/fuel-tank-1440.webp",
+        "width": 1440,
+        "height": 821,
+        "sha256": "c6084dedd5e483e1adac49f7630d774921d4a7a00c4578cbd1fbac3054954ce4"
+      },
+      {
+        "path": "images/welcome/refined/fuel-tank-1920.webp",
+        "width": 1920,
+        "height": 1095,
+        "sha256": "47f9eb1e3696175bd1758c3fcb73d393982303ab36aba550ba9e3e7d8a294ab9"
+      }
+    ],
+    "imagePath": "images/welcome/refined/fuel-tank-1920.webp",
+    "imageSha256": "47f9eb1e3696175bd1758c3fcb73d393982303ab36aba550ba9e3e7d8a294ab9",
+    "adaptation": "Aspect-ratio-preserving WebP compression and responsive downscaling; browser crop. No component alterations.",
+    "checkedAt": "2026-12-21",
+    "focalPoint": "68% 50%",
+    "alt": "Sectioned automotive fuel tank exposing internal compartments and fuel pickup.",
+    "fallbackId": "ice-tank"
+  },
+  {
+    "id": "ice-combustion",
+    "category": "ICE",
+    "title": "Combustion supplies mechanical power.",
+    "summary": "The engine converts energy released by burning fuel into mechanical power for the drivetrain.",
+    "factSource": "https://afdc.energy.gov/vehicles/how-do-gasoline-cars-work",
+    "factSourceName": "U.S. Department of Energy",
+    "factLicense": "Original educational summary; further reading linked. No claim of manufacturer endorsement.",
+    "creator": "TTTNIS",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Toyota_K_engine_cutaway.jpg",
+    "imageLicense": "CC0",
+    "imageLicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "imageType": "Real component photograph",
+    "sourceDimensions": [
+      4581,
+      3457
+    ],
+    "variants": [
+      {
+        "path": "images/welcome/refined/ice-overview-720.webp",
+        "width": 720,
+        "height": 543,
+        "sha256": "a05e70729c787accd1948e230cd68cef20a23fb82eb0a4eb7f881d8e1cb0d03b"
+      },
+      {
+        "path": "images/welcome/refined/ice-overview-1440.webp",
+        "width": 1440,
+        "height": 1087,
+        "sha256": "610681b1c75a1a8a4a99386d446f0f1b5cb1bce945630e502c46627cb70d3c4e"
+      },
+      {
+        "path": "images/welcome/refined/ice-overview-2560.webp",
+        "width": 2560,
+        "height": 1932,
+        "sha256": "da7b438c7ca5dcb20a6c2be1eda0e396f4978c2f79d29eaf3513a62328b89b04"
+      }
+    ],
+    "imagePath": "images/welcome/refined/ice-overview-2560.webp",
+    "imageSha256": "da7b438c7ca5dcb20a6c2be1eda0e396f4978c2f79d29eaf3513a62328b89b04",
+    "adaptation": "Aspect-ratio-preserving WebP compression and responsive downscaling; browser crop. No component alterations.",
+    "checkedAt": "2026-12-21",
+    "focalPoint": "68% 50%",
+    "alt": "Toyota K petrol-engine cutaway exposing pistons, crankshaft and valve gear.",
+    "fallbackId": "ice-spark"
+  },
+  {
+    "id": "ice-pickup",
+    "category": "ICE",
+    "title": "The tank is the journey’s reserve.",
+    "summary": "A vehicle carries its liquid fuel onboard; refuelling replenishes that stored supply.",
+    "factSource": "https://afdc.energy.gov/vehicles/how-do-gasoline-cars-work",
+    "factSourceName": "U.S. Department of Energy",
+    "factLicense": "Original educational summary; further reading linked. No claim of manufacturer endorsement.",
+    "creator": "Cschirp",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Automobile_Fuel_tank_cutaway.JPG",
+    "imageLicense": "CC BY-SA 3.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "imageType": "Real component photograph",
+    "sourceDimensions": [
+      1920,
+      1095
+    ],
+    "variants": [
+      {
+        "path": "images/welcome/refined/fuel-tank-720.webp",
+        "width": 720,
+        "height": 411,
+        "sha256": "aac21e918909a6cab98d5b3da9910b0d4587ac237c767275da48fb486a757953"
+      },
+      {
+        "path": "images/welcome/refined/fuel-tank-1440.webp",
+        "width": 1440,
+        "height": 821,
+        "sha256": "c6084dedd5e483e1adac49f7630d774921d4a7a00c4578cbd1fbac3054954ce4"
+      },
+      {
+        "path": "images/welcome/refined/fuel-tank-1920.webp",
+        "width": 1920,
+        "height": 1095,
+        "sha256": "47f9eb1e3696175bd1758c3fcb73d393982303ab36aba550ba9e3e7d8a294ab9"
+      }
+    ],
+    "imagePath": "images/welcome/refined/fuel-tank-1920.webp",
+    "imageSha256": "47f9eb1e3696175bd1758c3fcb73d393982303ab36aba550ba9e3e7d8a294ab9",
+    "adaptation": "Aspect-ratio-preserving WebP compression and responsive downscaling; browser crop. No component alterations.",
+    "checkedAt": "2026-12-21",
+    "focalPoint": "68% 50%",
+    "alt": "Sectioned automotive fuel tank exposing internal compartments and fuel pickup.",
+    "fallbackId": "ice-tank"
+  },
+  {
+    "id": "ice-spark-diesel",
+    "category": "ICE",
+    "title": "Petrol and diesel ignite differently.",
+    "summary": "Petrol engines generally use spark ignition. Diesel engines ignite their fuel through compression heating.",
+    "factSource": "https://afdc.energy.gov/vehicles/how-do-gasoline-cars-work",
+    "factSourceName": "U.S. Department of Energy",
+    "factLicense": "Original educational summary; further reading linked. No claim of manufacturer endorsement.",
+    "creator": "TTTNIS",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Toyota_K_engine_cutaway.jpg",
+    "imageLicense": "CC0",
+    "imageLicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "imageType": "Real component photograph",
+    "sourceDimensions": [
+      4581,
+      3457
+    ],
+    "variants": [
+      {
+        "path": "images/welcome/refined/ice-overview-720.webp",
+        "width": 720,
+        "height": 543,
+        "sha256": "a05e70729c787accd1948e230cd68cef20a23fb82eb0a4eb7f881d8e1cb0d03b"
+      },
+      {
+        "path": "images/welcome/refined/ice-overview-1440.webp",
+        "width": 1440,
+        "height": 1087,
+        "sha256": "610681b1c75a1a8a4a99386d446f0f1b5cb1bce945630e502c46627cb70d3c4e"
+      },
+      {
+        "path": "images/welcome/refined/ice-overview-2560.webp",
+        "width": 2560,
+        "height": 1932,
+        "sha256": "da7b438c7ca5dcb20a6c2be1eda0e396f4978c2f79d29eaf3513a62328b89b04"
+      }
+    ],
+    "imagePath": "images/welcome/refined/ice-overview-2560.webp",
+    "imageSha256": "da7b438c7ca5dcb20a6c2be1eda0e396f4978c2f79d29eaf3513a62328b89b04",
+    "adaptation": "Aspect-ratio-preserving WebP compression and responsive downscaling; browser crop. No component alterations.",
+    "checkedAt": "2026-12-21",
+    "focalPoint": "68% 50%",
+    "alt": "Toyota K petrol-engine cutaway exposing pistons, crankshaft and valve gear.",
+    "fallbackId": "ice-spark"
   },
   {
     "id": "bev-pack",
     "category": "BEV",
     "title": "A battery is a complete system.",
-    "summary": "A traction battery stores the electrical energy used by the drive motor. A real pack contains many cells, rather than one enormous battery cell.",
+    "summary": "The traction pack stores energy for the drive motor. This cutaway shows an underfloor battery enclosure.",
     "factSource": "https://afdc.energy.gov/vehicles/how-do-all-electric-cars-work",
     "factSourceName": "U.S. Department of Energy",
-    "factLicense": "Original ATU educational summary, independently paraphrased; source linked for verification.",
-    "imagePath": "images/welcome/photos/traction-battery.jpg",
-    "alt": "Nissan Leaf traction battery pack with its enclosure open to expose modules.",
-    "creator": "Gereon Meyer",
-    "imageSource": "https://commons.wikimedia.org/wiki/File:Battery-Pack-Leaf.jpg",
-    "imageLicense": "CC BY-SA 4.0",
-    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "imageType": "Real component photograph",
-    "adaptation": "Resized JPEG; browser crops for layout. No components altered.",
+    "factLicense": "Original educational summary; further reading linked. No claim of manufacturer endorsement.",
+    "creator": "Norsk Elbilforening",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:2013_Nissan_Leaf_cutaway.jpg",
+    "imageLicense": "CC BY 2.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "imageType": "Real BEV cutaway photograph showing underfloor battery enclosure.",
+    "sourceDimensions": [
+      4272,
+      2848
+    ],
+    "variants": [
+      {
+        "path": "images/welcome/refined/bev-overview-720.webp",
+        "width": 720,
+        "height": 480,
+        "sha256": "093520fcea62da48405525d09c97c2b625ee7274f3ea722e62673b014c7369df"
+      },
+      {
+        "path": "images/welcome/refined/bev-overview-1440.webp",
+        "width": 1440,
+        "height": 960,
+        "sha256": "970637f04741350219c59283205ec4f895dc1e6813a21f3cd514da09133385be"
+      },
+      {
+        "path": "images/welcome/refined/bev-overview-2560.webp",
+        "width": 2560,
+        "height": 1707,
+        "sha256": "2b3987ab9a784b3c2b8cd31079d27a33d7016d124623053c5857332c112a9b2f"
+      }
+    ],
+    "imagePath": "images/welcome/refined/bev-overview-2560.webp",
+    "imageSha256": "2b3987ab9a784b3c2b8cd31079d27a33d7016d124623053c5857332c112a9b2f",
+    "adaptation": "Aspect-ratio-preserving WebP compression and responsive downscaling; browser crop. No component alterations.",
+    "checkedAt": "2026-12-21",
     "focalPoint": "68% 50%",
-    "fallbackId": "vd-differential",
-    "imageSha256": "8894f72e896dda028bd1cfda95e65648145c8df1059191a375fc0fc5f4bd1603",
-    "checkedAt": "2026-12-17"
+    "alt": "Nissan Leaf cutaway with its underfloor traction-battery enclosure visible; a BEV component example.",
+    "fallbackId": "bev-electric-store"
   },
   {
     "id": "bev-motor",
     "category": "BEV",
     "title": "Electricity becomes wheel torque.",
-    "summary": "An electric traction motor turns electrical energy into mechanical motion. Power electronics control how electrical energy reaches the motor.",
+    "summary": "The traction motor turns electrical energy into mechanical motion at the driven wheels.",
     "factSource": "https://afdc.energy.gov/vehicles/how-do-all-electric-cars-work",
     "factSourceName": "U.S. Department of Energy",
-    "factLicense": "Original ATU educational summary, independently paraphrased; source linked for verification.",
-    "imagePath": "images/welcome/photos/electric-motor.jpg",
-    "alt": "Toyota Mirai electric traction motor and power-control-unit cutaway; component reference, not a BEV vehicle photograph.",
+    "factLicense": "Original educational summary; further reading linked. No claim of manufacturer endorsement.",
     "creator": "Mariordo (Mario Roberto Durán Ortiz)",
     "imageSource": "https://commons.wikimedia.org/wiki/File:Toyota_Mirai_power_control_unit_and_electric_motor_SAO_2016_9019.jpg",
     "imageLicense": "CC BY-SA 4.0",
     "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "imageType": "Real component photograph",
-    "adaptation": "Resized JPEG; browser crops for layout. No components altered.",
+    "sourceDimensions": [
+      2400,
+      1600
+    ],
+    "variants": [
+      {
+        "path": "images/welcome/refined/electric-motor-720.webp",
+        "width": 720,
+        "height": 480,
+        "sha256": "1516c7a27b27b0772f24cde30f8cecda0fd661000907df8e3881fb68f9a3c5fe"
+      },
+      {
+        "path": "images/welcome/refined/electric-motor-1440.webp",
+        "width": 1440,
+        "height": 960,
+        "sha256": "e29d0d54ef1263f52033b4f87026b0eef9f541e9673f12576bf993dbb6008d8c"
+      },
+      {
+        "path": "images/welcome/refined/electric-motor-2400.webp",
+        "width": 2400,
+        "height": 1600,
+        "sha256": "2f39f844693b399445e849ee347389a9f464198b59879b7a93179f1c1154e4af"
+      }
+    ],
+    "imagePath": "images/welcome/refined/electric-motor-2400.webp",
+    "imageSha256": "2f39f844693b399445e849ee347389a9f464198b59879b7a93179f1c1154e4af",
+    "adaptation": "Aspect-ratio-preserving WebP compression and responsive downscaling; browser crop. No component alterations.",
+    "checkedAt": "2026-12-21",
     "focalPoint": "68% 50%",
-    "fallbackId": "vd-differential",
-    "imageSha256": "7094f5591975757a9cd4563683de62ff5c6eba6c2d4968ec59b513f87c03b271",
-    "checkedAt": "2026-12-17"
+    "alt": "Toyota Mirai cutaway exposing its electric motor and power-control unit; an electric-drive component example.",
+    "fallbackId": "bev-control"
+  },
+  {
+    "id": "bev-control",
+    "category": "BEV",
+    "title": "Power needs a controller.",
+    "summary": "Power electronics regulate the energy delivered to the motor, controlling its speed and torque.",
+    "factSource": "https://afdc.energy.gov/vehicles/how-do-all-electric-cars-work",
+    "factSourceName": "U.S. Department of Energy",
+    "factLicense": "Original educational summary; further reading linked. No claim of manufacturer endorsement.",
+    "creator": "Mariordo (Mario Roberto Durán Ortiz)",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Toyota_Mirai_power_control_unit_and_electric_motor_SAO_2016_9019.jpg",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "imageType": "Real component photograph",
+    "sourceDimensions": [
+      2400,
+      1600
+    ],
+    "variants": [
+      {
+        "path": "images/welcome/refined/electric-motor-720.webp",
+        "width": 720,
+        "height": 480,
+        "sha256": "1516c7a27b27b0772f24cde30f8cecda0fd661000907df8e3881fb68f9a3c5fe"
+      },
+      {
+        "path": "images/welcome/refined/electric-motor-1440.webp",
+        "width": 1440,
+        "height": 960,
+        "sha256": "e29d0d54ef1263f52033b4f87026b0eef9f541e9673f12576bf993dbb6008d8c"
+      },
+      {
+        "path": "images/welcome/refined/electric-motor-2400.webp",
+        "width": 2400,
+        "height": 1600,
+        "sha256": "2f39f844693b399445e849ee347389a9f464198b59879b7a93179f1c1154e4af"
+      }
+    ],
+    "imagePath": "images/welcome/refined/electric-motor-2400.webp",
+    "imageSha256": "2f39f844693b399445e849ee347389a9f464198b59879b7a93179f1c1154e4af",
+    "adaptation": "Aspect-ratio-preserving WebP compression and responsive downscaling; browser crop. No component alterations.",
+    "checkedAt": "2026-12-21",
+    "focalPoint": "68% 50%",
+    "alt": "Toyota Mirai cutaway exposing its electric motor and power-control unit; an electric-drive component example.",
+    "fallbackId": "bev-motor"
+  },
+  {
+    "id": "bev-regeneration",
+    "category": "BEV",
+    "title": "The motor can work in reverse.",
+    "summary": "During regeneration, a motor-generator converts some vehicle motion back into electrical energy.",
+    "factSource": "https://afdc.energy.gov/vehicles/how-do-all-electric-cars-work",
+    "factSourceName": "U.S. Department of Energy",
+    "factLicense": "Original educational summary; further reading linked. No claim of manufacturer endorsement.",
+    "creator": "Mariordo (Mario Roberto Durán Ortiz)",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Toyota_Mirai_power_control_unit_and_electric_motor_SAO_2016_9019.jpg",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "imageType": "Real component photograph",
+    "sourceDimensions": [
+      2400,
+      1600
+    ],
+    "variants": [
+      {
+        "path": "images/welcome/refined/electric-motor-720.webp",
+        "width": 720,
+        "height": 480,
+        "sha256": "1516c7a27b27b0772f24cde30f8cecda0fd661000907df8e3881fb68f9a3c5fe"
+      },
+      {
+        "path": "images/welcome/refined/electric-motor-1440.webp",
+        "width": 1440,
+        "height": 960,
+        "sha256": "e29d0d54ef1263f52033b4f87026b0eef9f541e9673f12576bf993dbb6008d8c"
+      },
+      {
+        "path": "images/welcome/refined/electric-motor-2400.webp",
+        "width": 2400,
+        "height": 1600,
+        "sha256": "2f39f844693b399445e849ee347389a9f464198b59879b7a93179f1c1154e4af"
+      }
+    ],
+    "imagePath": "images/welcome/refined/electric-motor-2400.webp",
+    "imageSha256": "2f39f844693b399445e849ee347389a9f464198b59879b7a93179f1c1154e4af",
+    "adaptation": "Aspect-ratio-preserving WebP compression and responsive downscaling; browser crop. No component alterations.",
+    "checkedAt": "2026-12-21",
+    "focalPoint": "68% 50%",
+    "alt": "Toyota Mirai cutaway exposing its electric motor and power-control unit; an electric-drive component example.",
+    "fallbackId": "bev-motor"
+  },
+  {
+    "id": "bev-electric-store",
+    "category": "BEV",
+    "title": "Charging replenishes stored energy.",
+    "summary": "A BEV plugs into an external supply to recharge the traction battery used for driving.",
+    "factSource": "https://afdc.energy.gov/vehicles/how-do-all-electric-cars-work",
+    "factSourceName": "U.S. Department of Energy",
+    "factLicense": "Original educational summary; further reading linked. No claim of manufacturer endorsement.",
+    "creator": "Norsk Elbilforening",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:2013_Nissan_Leaf_cutaway.jpg",
+    "imageLicense": "CC BY 2.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "imageType": "Real BEV cutaway photograph showing underfloor battery enclosure.",
+    "sourceDimensions": [
+      4272,
+      2848
+    ],
+    "variants": [
+      {
+        "path": "images/welcome/refined/bev-overview-720.webp",
+        "width": 720,
+        "height": 480,
+        "sha256": "093520fcea62da48405525d09c97c2b625ee7274f3ea722e62673b014c7369df"
+      },
+      {
+        "path": "images/welcome/refined/bev-overview-1440.webp",
+        "width": 1440,
+        "height": 960,
+        "sha256": "970637f04741350219c59283205ec4f895dc1e6813a21f3cd514da09133385be"
+      },
+      {
+        "path": "images/welcome/refined/bev-overview-2560.webp",
+        "width": 2560,
+        "height": 1707,
+        "sha256": "2b3987ab9a784b3c2b8cd31079d27a33d7016d124623053c5857332c112a9b2f"
+      }
+    ],
+    "imagePath": "images/welcome/refined/bev-overview-2560.webp",
+    "imageSha256": "2b3987ab9a784b3c2b8cd31079d27a33d7016d124623053c5857332c112a9b2f",
+    "adaptation": "Aspect-ratio-preserving WebP compression and responsive downscaling; browser crop. No component alterations.",
+    "checkedAt": "2026-12-21",
+    "focalPoint": "68% 50%",
+    "alt": "Nissan Leaf cutaway with its underfloor traction-battery enclosure visible; a BEV component example.",
+    "fallbackId": "bev-pack"
+  },
+  {
+    "id": "bev-no-tank",
+    "category": "BEV",
+    "title": "A different energy store.",
+    "summary": "A battery-electric vehicle stores driving energy electrically, without a petrol tank or combustion engine.",
+    "factSource": "https://afdc.energy.gov/vehicles/how-do-all-electric-cars-work",
+    "factSourceName": "U.S. Department of Energy",
+    "factLicense": "Original educational summary; further reading linked. No claim of manufacturer endorsement.",
+    "creator": "Norsk Elbilforening",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:2013_Nissan_Leaf_cutaway.jpg",
+    "imageLicense": "CC BY 2.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "imageType": "Real component photograph",
+    "sourceDimensions": [
+      4272,
+      2848
+    ],
+    "variants": [
+      {
+        "path": "images/welcome/refined/bev-overview-720.webp",
+        "width": 720,
+        "height": 480,
+        "sha256": "093520fcea62da48405525d09c97c2b625ee7274f3ea722e62673b014c7369df"
+      },
+      {
+        "path": "images/welcome/refined/bev-overview-1440.webp",
+        "width": 1440,
+        "height": 960,
+        "sha256": "970637f04741350219c59283205ec4f895dc1e6813a21f3cd514da09133385be"
+      },
+      {
+        "path": "images/welcome/refined/bev-overview-2560.webp",
+        "width": 2560,
+        "height": 1707,
+        "sha256": "2b3987ab9a784b3c2b8cd31079d27a33d7016d124623053c5857332c112a9b2f"
+      }
+    ],
+    "imagePath": "images/welcome/refined/bev-overview-2560.webp",
+    "imageSha256": "2b3987ab9a784b3c2b8cd31079d27a33d7016d124623053c5857332c112a9b2f",
+    "adaptation": "Aspect-ratio-preserving WebP compression and responsive downscaling; browser crop. No component alterations.",
+    "checkedAt": "2026-12-21",
+    "focalPoint": "68% 50%",
+    "alt": "Nissan Leaf cutaway with its underfloor traction-battery enclosure visible; a BEV component example.",
+    "fallbackId": "bev-pack"
   },
   {
     "id": "fcev-stack",
     "category": "FCEV",
     "title": "Hydrogen makes electricity onboard.",
-    "summary": "A fuel-cell stack combines hydrogen and oxygen to generate electricity. The electricity powers an electric motor; the hydrogen is not burned in that motor.",
+    "summary": "The fuel-cell stack uses hydrogen and oxygen to produce electricity for the electric drive.",
     "factSource": "https://afdc.energy.gov/vehicles/how-do-fuel-cell-electric-cars-work",
     "factSourceName": "U.S. Department of Energy",
-    "factLicense": "Original ATU educational summary, independently paraphrased; source linked for verification.",
-    "imagePath": "images/welcome/photos/mirai-stack.jpg",
-    "alt": "Toyota Mirai cutaway showing the fuel-cell stack in the centre and hydrogen tank on the right.",
+    "factLicense": "Original educational summary; further reading linked. No claim of manufacturer endorsement.",
     "creator": "Mariordo (Mario Roberto Durán Ortiz)",
     "imageSource": "https://commons.wikimedia.org/wiki/File:Toyota_Mirai_fuel_cell_stack_and_hydrogen_tank_SAO_2016_9026.jpg",
     "imageLicense": "CC BY-SA 4.0",
     "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "imageType": "Real component photograph",
-    "adaptation": "Resized JPEG; browser crops for layout. No components altered.",
+    "sourceDimensions": [
+      2400,
+      1600
+    ],
+    "variants": [
+      {
+        "path": "images/welcome/refined/mirai-stack-720.webp",
+        "width": 720,
+        "height": 480,
+        "sha256": "340f8f6e3d92d9758260456cc1cb404ac0776a9e7a1842e8cb756ccc6dbfacb1"
+      },
+      {
+        "path": "images/welcome/refined/mirai-stack-1440.webp",
+        "width": 1440,
+        "height": 960,
+        "sha256": "282ed667e1dc63ded9f84f4a421b1540fe5a37588f8e9c1d2904cd60a1cd4064"
+      },
+      {
+        "path": "images/welcome/refined/mirai-stack-2400.webp",
+        "width": 2400,
+        "height": 1600,
+        "sha256": "93f2f0049ef1b185626857d783c34834320e0f7d25259a487f05499fc7a5d6ef"
+      }
+    ],
+    "imagePath": "images/welcome/refined/mirai-stack-2400.webp",
+    "imageSha256": "93f2f0049ef1b185626857d783c34834320e0f7d25259a487f05499fc7a5d6ef",
+    "adaptation": "Aspect-ratio-preserving WebP compression and responsive downscaling; browser crop. No component alterations.",
+    "checkedAt": "2026-12-21",
     "focalPoint": "68% 50%",
-    "fallbackId": "vd-differential",
-    "imageSha256": "6b22c3156426fdd627f871d905e273c9ebaf2bc642363d210a6aa25fb0701e0c",
-    "checkedAt": "2026-12-17"
+    "alt": "Toyota Mirai cutaway showing the fuel-cell stack and hydrogen storage cylinder.",
+    "fallbackId": "fcev-storage"
   },
   {
     "id": "fcev-buffer",
     "category": "FCEV",
     "title": "The battery still has a job.",
-    "summary": "A fuel-cell vehicle can use a battery to capture braking energy and support acceleration. The fuel cell and battery help meet different parts of the power demand.",
+    "summary": "An FCEV battery can capture braking energy and briefly supplement the fuel cell during acceleration.",
     "factSource": "https://afdc.energy.gov/vehicles/how-do-fuel-cell-electric-cars-work",
     "factSourceName": "U.S. Department of Energy",
-    "factLicense": "Original ATU educational summary, independently paraphrased; source linked for verification.",
-    "imagePath": "images/welcome/photos/mirai-stack.jpg",
-    "alt": "Toyota Mirai fuel-cell powertrain cutaway with stack and hydrogen storage visible.",
+    "factLicense": "Original educational summary; further reading linked. No claim of manufacturer endorsement.",
+    "creator": "Norsk Elbilforening",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:2013_Nissan_Leaf_cutaway.jpg",
+    "imageLicense": "CC BY 2.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "imageType": "Real BEV cutaway photograph showing underfloor battery enclosure.",
+    "sourceDimensions": [
+      4272,
+      2848
+    ],
+    "variants": [
+      {
+        "path": "images/welcome/refined/bev-overview-720.webp",
+        "width": 720,
+        "height": 480,
+        "sha256": "093520fcea62da48405525d09c97c2b625ee7274f3ea722e62673b014c7369df"
+      },
+      {
+        "path": "images/welcome/refined/bev-overview-1440.webp",
+        "width": 1440,
+        "height": 960,
+        "sha256": "970637f04741350219c59283205ec4f895dc1e6813a21f3cd514da09133385be"
+      },
+      {
+        "path": "images/welcome/refined/bev-overview-2560.webp",
+        "width": 2560,
+        "height": 1707,
+        "sha256": "2b3987ab9a784b3c2b8cd31079d27a33d7016d124623053c5857332c112a9b2f"
+      }
+    ],
+    "imagePath": "images/welcome/refined/bev-overview-2560.webp",
+    "imageSha256": "2b3987ab9a784b3c2b8cd31079d27a33d7016d124623053c5857332c112a9b2f",
+    "adaptation": "Aspect-ratio-preserving WebP compression and responsive downscaling; browser crop. No component alterations.",
+    "checkedAt": "2026-12-21",
+    "focalPoint": "68% 50%",
+    "alt": "Nissan Leaf cutaway with its underfloor traction-battery enclosure visible; a BEV component example. Shown as a battery-storage example, not a Mirai pack.",
+    "fallbackId": "fcev-smoothing"
+  },
+  {
+    "id": "fcev-storage",
+    "category": "FCEV",
+    "title": "Hydrogen is stored onboard.",
+    "summary": "The hydrogen tank holds the fuel supplied to the stack as the vehicle needs electrical energy.",
+    "factSource": "https://afdc.energy.gov/vehicles/how-do-fuel-cell-electric-cars-work",
+    "factSourceName": "U.S. Department of Energy",
+    "factLicense": "Original educational summary; further reading linked. No claim of manufacturer endorsement.",
     "creator": "Mariordo (Mario Roberto Durán Ortiz)",
     "imageSource": "https://commons.wikimedia.org/wiki/File:Toyota_Mirai_fuel_cell_stack_and_hydrogen_tank_SAO_2016_9026.jpg",
     "imageLicense": "CC BY-SA 4.0",
     "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "imageType": "Real component photograph",
-    "adaptation": "Resized JPEG; browser crops for layout. No components altered.",
+    "sourceDimensions": [
+      2400,
+      1600
+    ],
+    "variants": [
+      {
+        "path": "images/welcome/refined/mirai-stack-720.webp",
+        "width": 720,
+        "height": 480,
+        "sha256": "340f8f6e3d92d9758260456cc1cb404ac0776a9e7a1842e8cb756ccc6dbfacb1"
+      },
+      {
+        "path": "images/welcome/refined/mirai-stack-1440.webp",
+        "width": 1440,
+        "height": 960,
+        "sha256": "282ed667e1dc63ded9f84f4a421b1540fe5a37588f8e9c1d2904cd60a1cd4064"
+      },
+      {
+        "path": "images/welcome/refined/mirai-stack-2400.webp",
+        "width": 2400,
+        "height": 1600,
+        "sha256": "93f2f0049ef1b185626857d783c34834320e0f7d25259a487f05499fc7a5d6ef"
+      }
+    ],
+    "imagePath": "images/welcome/refined/mirai-stack-2400.webp",
+    "imageSha256": "93f2f0049ef1b185626857d783c34834320e0f7d25259a487f05499fc7a5d6ef",
+    "adaptation": "Aspect-ratio-preserving WebP compression and responsive downscaling; browser crop. No component alterations.",
+    "checkedAt": "2026-12-21",
     "focalPoint": "68% 50%",
-    "fallbackId": "vd-differential",
-    "imageSha256": "6b22c3156426fdd627f871d905e273c9ebaf2bc642363d210a6aa25fb0701e0c",
-    "checkedAt": "2026-12-17"
+    "alt": "Toyota Mirai cutaway showing the fuel-cell stack and hydrogen storage cylinder.",
+    "fallbackId": "fcev-stack"
+  },
+  {
+    "id": "fcev-drive",
+    "category": "FCEV",
+    "title": "The wheels still use an electric motor.",
+    "summary": "An FCEV’s electric traction motor receives electrical power from its fuel cell and battery.",
+    "factSource": "https://afdc.energy.gov/vehicles/how-do-fuel-cell-electric-cars-work",
+    "factSourceName": "U.S. Department of Energy",
+    "factLicense": "Original educational summary; further reading linked. No claim of manufacturer endorsement.",
+    "creator": "Mariordo (Mario Roberto Durán Ortiz)",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Toyota_Mirai_power_control_unit_and_electric_motor_SAO_2016_9019.jpg",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "imageType": "Real component photograph",
+    "sourceDimensions": [
+      2400,
+      1600
+    ],
+    "variants": [
+      {
+        "path": "images/welcome/refined/electric-motor-720.webp",
+        "width": 720,
+        "height": 480,
+        "sha256": "1516c7a27b27b0772f24cde30f8cecda0fd661000907df8e3881fb68f9a3c5fe"
+      },
+      {
+        "path": "images/welcome/refined/electric-motor-1440.webp",
+        "width": 1440,
+        "height": 960,
+        "sha256": "e29d0d54ef1263f52033b4f87026b0eef9f541e9673f12576bf993dbb6008d8c"
+      },
+      {
+        "path": "images/welcome/refined/electric-motor-2400.webp",
+        "width": 2400,
+        "height": 1600,
+        "sha256": "2f39f844693b399445e849ee347389a9f464198b59879b7a93179f1c1154e4af"
+      }
+    ],
+    "imagePath": "images/welcome/refined/electric-motor-2400.webp",
+    "imageSha256": "2f39f844693b399445e849ee347389a9f464198b59879b7a93179f1c1154e4af",
+    "adaptation": "Aspect-ratio-preserving WebP compression and responsive downscaling; browser crop. No component alterations.",
+    "checkedAt": "2026-12-21",
+    "focalPoint": "68% 50%",
+    "alt": "Toyota Mirai cutaway exposing its electric motor and power-control unit; an electric-drive component example.",
+    "fallbackId": "fcev-stack"
+  },
+  {
+    "id": "fcev-stack-cells",
+    "category": "FCEV",
+    "title": "A stack contains many working cells.",
+    "summary": "Individual membrane-electrode assemblies work together inside a fuel-cell stack to generate electricity.",
+    "factSource": "https://afdc.energy.gov/vehicles/how-do-fuel-cell-electric-cars-work",
+    "factSourceName": "U.S. Department of Energy",
+    "factLicense": "Original educational summary; further reading linked. No claim of manufacturer endorsement.",
+    "creator": "Mariordo (Mario Roberto Durán Ortiz)",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Toyota_Mirai_fuel_cell_stack_and_hydrogen_tank_SAO_2016_9026.jpg",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "imageType": "Real component photograph",
+    "sourceDimensions": [
+      2400,
+      1600
+    ],
+    "variants": [
+      {
+        "path": "images/welcome/refined/mirai-stack-720.webp",
+        "width": 720,
+        "height": 480,
+        "sha256": "340f8f6e3d92d9758260456cc1cb404ac0776a9e7a1842e8cb756ccc6dbfacb1"
+      },
+      {
+        "path": "images/welcome/refined/mirai-stack-1440.webp",
+        "width": 1440,
+        "height": 960,
+        "sha256": "282ed667e1dc63ded9f84f4a421b1540fe5a37588f8e9c1d2904cd60a1cd4064"
+      },
+      {
+        "path": "images/welcome/refined/mirai-stack-2400.webp",
+        "width": 2400,
+        "height": 1600,
+        "sha256": "93f2f0049ef1b185626857d783c34834320e0f7d25259a487f05499fc7a5d6ef"
+      }
+    ],
+    "imagePath": "images/welcome/refined/mirai-stack-2400.webp",
+    "imageSha256": "93f2f0049ef1b185626857d783c34834320e0f7d25259a487f05499fc7a5d6ef",
+    "adaptation": "Aspect-ratio-preserving WebP compression and responsive downscaling; browser crop. No component alterations.",
+    "checkedAt": "2026-12-21",
+    "focalPoint": "68% 50%",
+    "alt": "Toyota Mirai cutaway showing the fuel-cell stack and hydrogen storage cylinder.",
+    "fallbackId": "fcev-stack"
+  },
+  {
+    "id": "fcev-smoothing",
+    "category": "FCEV",
+    "title": "Stored energy smooths the demand.",
+    "summary": "A battery buffers short power changes so the fuel cell does not have to follow every acceleration spike.",
+    "factSource": "https://afdc.energy.gov/vehicles/how-do-fuel-cell-electric-cars-work",
+    "factSourceName": "U.S. Department of Energy",
+    "factLicense": "Original educational summary; further reading linked. No claim of manufacturer endorsement.",
+    "creator": "Norsk Elbilforening",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:2013_Nissan_Leaf_cutaway.jpg",
+    "imageLicense": "CC BY 2.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "imageType": "Real BEV cutaway photograph showing underfloor battery enclosure.",
+    "sourceDimensions": [
+      4272,
+      2848
+    ],
+    "variants": [
+      {
+        "path": "images/welcome/refined/bev-overview-720.webp",
+        "width": 720,
+        "height": 480,
+        "sha256": "093520fcea62da48405525d09c97c2b625ee7274f3ea722e62673b014c7369df"
+      },
+      {
+        "path": "images/welcome/refined/bev-overview-1440.webp",
+        "width": 1440,
+        "height": 960,
+        "sha256": "970637f04741350219c59283205ec4f895dc1e6813a21f3cd514da09133385be"
+      },
+      {
+        "path": "images/welcome/refined/bev-overview-2560.webp",
+        "width": 2560,
+        "height": 1707,
+        "sha256": "2b3987ab9a784b3c2b8cd31079d27a33d7016d124623053c5857332c112a9b2f"
+      }
+    ],
+    "imagePath": "images/welcome/refined/bev-overview-2560.webp",
+    "imageSha256": "2b3987ab9a784b3c2b8cd31079d27a33d7016d124623053c5857332c112a9b2f",
+    "adaptation": "Aspect-ratio-preserving WebP compression and responsive downscaling; browser crop. No component alterations.",
+    "checkedAt": "2026-12-21",
+    "focalPoint": "68% 50%",
+    "alt": "Nissan Leaf cutaway with its underfloor traction-battery enclosure visible; a BEV component example. Battery-buffer illustration; not FCEV-specific packaging.",
+    "fallbackId": "fcev-buffer"
   },
   {
     "id": "hev-share",
     "category": "HEV",
     "title": "Two sources share the work.",
-    "summary": "A hybrid combines an engine with an electric motor. Its controller decides how their contributions meet the driver’s demand.",
+    "summary": "A hybrid coordinates a combustion engine with electric-machine power to meet driving demand.",
     "factSource": "https://afdc.energy.gov/vehicles/how-do-hybrid-electric-cars-work",
     "factSourceName": "U.S. Department of Energy",
-    "factLicense": "Original ATU educational summary, independently paraphrased; source linked for verification.",
-    "imagePath": "images/welcome/photos/hybrid-engine.jpg",
-    "alt": "Toyota 1NZ-FXE hybrid engine and motor-generator cutaway.",
+    "factLicense": "Original educational summary; further reading linked. No claim of manufacturer endorsement.",
     "creator": "Hatsukari715",
-    "imageSource": "https://commons.wikimedia.org/wiki/File:Toyota_1NZ-FXE_Engine_01.JPG",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Honda_Hybrid_System_02.JPG",
     "imageLicense": "Public domain",
     "imageLicenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
     "imageType": "Real component photograph",
-    "adaptation": "Resized JPEG; browser crops for layout. No components altered.",
+    "sourceDimensions": [
+      3288,
+      2364
+    ],
+    "variants": [
+      {
+        "path": "images/welcome/refined/hev-overview-720.webp",
+        "width": 720,
+        "height": 518,
+        "sha256": "83eb8536b2117dd480316cd1c1cf9e4e38a94b95f22f18f7a6933512a4f8a4fe"
+      },
+      {
+        "path": "images/welcome/refined/hev-overview-1440.webp",
+        "width": 1440,
+        "height": 1035,
+        "sha256": "5e7a33cf76649eaf4a2aaca3cbce0ffca5bf82f669b4fe98edd75efd88213d54"
+      },
+      {
+        "path": "images/welcome/refined/hev-overview-2560.webp",
+        "width": 2560,
+        "height": 1841,
+        "sha256": "1c3302142c13dee97de9b4449afe266aa2861daca93267f22188c84cb2952f44"
+      }
+    ],
+    "imagePath": "images/welcome/refined/hev-overview-2560.webp",
+    "imageSha256": "1c3302142c13dee97de9b4449afe266aa2861daca93267f22188c84cb2952f44",
+    "adaptation": "Aspect-ratio-preserving WebP compression and responsive downscaling; browser crop. No component alterations.",
+    "checkedAt": "2026-12-21",
     "focalPoint": "68% 50%",
-    "fallbackId": "vd-differential",
-    "imageSha256": "503e759d7c8a43107ac5c1b422c661377145af8e6a65cf18128e66e154938c1b",
-    "checkedAt": "2026-12-17"
+    "alt": "Honda hybrid engine, electric-machine and transmission cutaway; one example of hybrid hardware.",
+    "fallbackId": "hev-recover"
   },
   {
     "id": "hev-recover",
     "category": "HEV",
     "title": "Slowing down can recover energy.",
-    "summary": "In regenerative braking, the moving wheels drive a motor-generator. Some energy returns to the battery instead of all becoming heat in the brakes.",
-    "factSource": "https://afdc.energy.gov/fueleconomy/animations/hybrids/hybrid/hybridbraking.html",
+    "summary": "Regeneration uses a motor-generator to return some braking energy to the traction battery.",
+    "factSource": "https://afdc.energy.gov/vehicles/how-do-hybrid-electric-cars-work",
     "factSourceName": "U.S. Department of Energy",
-    "factLicense": "Original ATU educational summary, independently paraphrased; source linked for verification.",
-    "imagePath": "images/welcome/photos/hybrid-engine.jpg",
-    "alt": "Cutaway of a Toyota hybrid engine and integrated motor-generator components.",
+    "factLicense": "Original educational summary; further reading linked. No claim of manufacturer endorsement.",
     "creator": "Hatsukari715",
-    "imageSource": "https://commons.wikimedia.org/wiki/File:Toyota_1NZ-FXE_Engine_01.JPG",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Honda_Hybrid_System_02.JPG",
     "imageLicense": "Public domain",
     "imageLicenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
     "imageType": "Real component photograph",
-    "adaptation": "Resized JPEG; browser crops for layout. No components altered.",
+    "sourceDimensions": [
+      3288,
+      2364
+    ],
+    "variants": [
+      {
+        "path": "images/welcome/refined/hev-overview-720.webp",
+        "width": 720,
+        "height": 518,
+        "sha256": "83eb8536b2117dd480316cd1c1cf9e4e38a94b95f22f18f7a6933512a4f8a4fe"
+      },
+      {
+        "path": "images/welcome/refined/hev-overview-1440.webp",
+        "width": 1440,
+        "height": 1035,
+        "sha256": "5e7a33cf76649eaf4a2aaca3cbce0ffca5bf82f669b4fe98edd75efd88213d54"
+      },
+      {
+        "path": "images/welcome/refined/hev-overview-2560.webp",
+        "width": 2560,
+        "height": 1841,
+        "sha256": "1c3302142c13dee97de9b4449afe266aa2861daca93267f22188c84cb2952f44"
+      }
+    ],
+    "imagePath": "images/welcome/refined/hev-overview-2560.webp",
+    "imageSha256": "1c3302142c13dee97de9b4449afe266aa2861daca93267f22188c84cb2952f44",
+    "adaptation": "Aspect-ratio-preserving WebP compression and responsive downscaling; browser crop. No component alterations.",
+    "checkedAt": "2026-12-21",
     "focalPoint": "68% 50%",
-    "fallbackId": "vd-differential",
-    "imageSha256": "503e759d7c8a43107ac5c1b422c661377145af8e6a65cf18128e66e154938c1b",
-    "checkedAt": "2026-12-17"
+    "alt": "Honda hybrid engine, electric-machine and transmission cutaway; one example of hybrid hardware.",
+    "fallbackId": "hev-share"
+  },
+  {
+    "id": "hev-store",
+    "category": "HEV",
+    "title": "The battery stores recovered energy.",
+    "summary": "A hybrid traction battery stores energy for its motor; packaging and capacity differ between vehicles.",
+    "factSource": "https://afdc.energy.gov/vehicles/how-do-hybrid-electric-cars-work",
+    "factSourceName": "U.S. Department of Energy",
+    "factLicense": "Original educational summary; further reading linked. No claim of manufacturer endorsement.",
+    "creator": "Norsk Elbilforening",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:2013_Nissan_Leaf_cutaway.jpg",
+    "imageLicense": "CC BY 2.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "imageType": "Real BEV cutaway photograph showing underfloor battery enclosure.",
+    "sourceDimensions": [
+      4272,
+      2848
+    ],
+    "variants": [
+      {
+        "path": "images/welcome/refined/bev-overview-720.webp",
+        "width": 720,
+        "height": 480,
+        "sha256": "093520fcea62da48405525d09c97c2b625ee7274f3ea722e62673b014c7369df"
+      },
+      {
+        "path": "images/welcome/refined/bev-overview-1440.webp",
+        "width": 1440,
+        "height": 960,
+        "sha256": "970637f04741350219c59283205ec4f895dc1e6813a21f3cd514da09133385be"
+      },
+      {
+        "path": "images/welcome/refined/bev-overview-2560.webp",
+        "width": 2560,
+        "height": 1707,
+        "sha256": "2b3987ab9a784b3c2b8cd31079d27a33d7016d124623053c5857332c112a9b2f"
+      }
+    ],
+    "imagePath": "images/welcome/refined/bev-overview-2560.webp",
+    "imageSha256": "2b3987ab9a784b3c2b8cd31079d27a33d7016d124623053c5857332c112a9b2f",
+    "adaptation": "Aspect-ratio-preserving WebP compression and responsive downscaling; browser crop. No component alterations.",
+    "checkedAt": "2026-12-21",
+    "focalPoint": "68% 50%",
+    "alt": "Nissan Leaf cutaway with its underfloor traction-battery enclosure visible; a BEV component example. Illustrates battery storage, not a hybrid-specific battery installation.",
+    "fallbackId": "hev-share"
+  },
+  {
+    "id": "hev-fuel",
+    "category": "HEV",
+    "title": "Hybrid does not mean fuel-free.",
+    "summary": "A conventional hybrid still carries liquid fuel for its combustion engine.",
+    "factSource": "https://afdc.energy.gov/vehicles/how-do-hybrid-electric-cars-work",
+    "factSourceName": "U.S. Department of Energy",
+    "factLicense": "Original educational summary; further reading linked. No claim of manufacturer endorsement.",
+    "creator": "Cschirp",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Automobile_Fuel_tank_cutaway.JPG",
+    "imageLicense": "CC BY-SA 3.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "imageType": "Real component photograph",
+    "sourceDimensions": [
+      1920,
+      1095
+    ],
+    "variants": [
+      {
+        "path": "images/welcome/refined/fuel-tank-720.webp",
+        "width": 720,
+        "height": 411,
+        "sha256": "aac21e918909a6cab98d5b3da9910b0d4587ac237c767275da48fb486a757953"
+      },
+      {
+        "path": "images/welcome/refined/fuel-tank-1440.webp",
+        "width": 1440,
+        "height": 821,
+        "sha256": "c6084dedd5e483e1adac49f7630d774921d4a7a00c4578cbd1fbac3054954ce4"
+      },
+      {
+        "path": "images/welcome/refined/fuel-tank-1920.webp",
+        "width": 1920,
+        "height": 1095,
+        "sha256": "47f9eb1e3696175bd1758c3fcb73d393982303ab36aba550ba9e3e7d8a294ab9"
+      }
+    ],
+    "imagePath": "images/welcome/refined/fuel-tank-1920.webp",
+    "imageSha256": "47f9eb1e3696175bd1758c3fcb73d393982303ab36aba550ba9e3e7d8a294ab9",
+    "adaptation": "Aspect-ratio-preserving WebP compression and responsive downscaling; browser crop. No component alterations.",
+    "checkedAt": "2026-12-21",
+    "focalPoint": "68% 50%",
+    "alt": "Sectioned automotive fuel tank exposing internal compartments and fuel pickup.",
+    "fallbackId": "hev-share"
+  },
+  {
+    "id": "hev-self-charge",
+    "category": "HEV",
+    "title": "Not every hybrid plugs in.",
+    "summary": "Conventional hybrids recharge using their engine and regenerative braking rather than an external charging plug.",
+    "factSource": "https://afdc.energy.gov/vehicles/how-do-hybrid-electric-cars-work",
+    "factSourceName": "U.S. Department of Energy",
+    "factLicense": "Original educational summary; further reading linked. No claim of manufacturer endorsement.",
+    "creator": "Hatsukari715",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Honda_Hybrid_System_02.JPG",
+    "imageLicense": "Public domain",
+    "imageLicenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "imageType": "Real component photograph",
+    "sourceDimensions": [
+      3288,
+      2364
+    ],
+    "variants": [
+      {
+        "path": "images/welcome/refined/hev-overview-720.webp",
+        "width": 720,
+        "height": 518,
+        "sha256": "83eb8536b2117dd480316cd1c1cf9e4e38a94b95f22f18f7a6933512a4f8a4fe"
+      },
+      {
+        "path": "images/welcome/refined/hev-overview-1440.webp",
+        "width": 1440,
+        "height": 1035,
+        "sha256": "5e7a33cf76649eaf4a2aaca3cbce0ffca5bf82f669b4fe98edd75efd88213d54"
+      },
+      {
+        "path": "images/welcome/refined/hev-overview-2560.webp",
+        "width": 2560,
+        "height": 1841,
+        "sha256": "1c3302142c13dee97de9b4449afe266aa2861daca93267f22188c84cb2952f44"
+      }
+    ],
+    "imagePath": "images/welcome/refined/hev-overview-2560.webp",
+    "imageSha256": "1c3302142c13dee97de9b4449afe266aa2861daca93267f22188c84cb2952f44",
+    "adaptation": "Aspect-ratio-preserving WebP compression and responsive downscaling; browser crop. No component alterations.",
+    "checkedAt": "2026-12-21",
+    "focalPoint": "68% 50%",
+    "alt": "Honda hybrid engine, electric-machine and transmission cutaway; one example of hybrid hardware.",
+    "fallbackId": "hev-share"
+  },
+  {
+    "id": "hev-drive-path",
+    "category": "HEV",
+    "title": "Power still needs a mechanical path.",
+    "summary": "The transmission passes mechanical power from the engine or electric machine towards the wheels.",
+    "factSource": "https://afdc.energy.gov/vehicles/how-do-hybrid-electric-cars-work",
+    "factSourceName": "U.S. Department of Energy",
+    "factLicense": "Original educational summary; further reading linked. No claim of manufacturer endorsement.",
+    "creator": "Hatsukari715",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Honda_Hybrid_System_02.JPG",
+    "imageLicense": "Public domain",
+    "imageLicenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "imageType": "Real component photograph",
+    "sourceDimensions": [
+      3288,
+      2364
+    ],
+    "variants": [
+      {
+        "path": "images/welcome/refined/hev-overview-720.webp",
+        "width": 720,
+        "height": 518,
+        "sha256": "83eb8536b2117dd480316cd1c1cf9e4e38a94b95f22f18f7a6933512a4f8a4fe"
+      },
+      {
+        "path": "images/welcome/refined/hev-overview-1440.webp",
+        "width": 1440,
+        "height": 1035,
+        "sha256": "5e7a33cf76649eaf4a2aaca3cbce0ffca5bf82f669b4fe98edd75efd88213d54"
+      },
+      {
+        "path": "images/welcome/refined/hev-overview-2560.webp",
+        "width": 2560,
+        "height": 1841,
+        "sha256": "1c3302142c13dee97de9b4449afe266aa2861daca93267f22188c84cb2952f44"
+      }
+    ],
+    "imagePath": "images/welcome/refined/hev-overview-2560.webp",
+    "imageSha256": "1c3302142c13dee97de9b4449afe266aa2861daca93267f22188c84cb2952f44",
+    "adaptation": "Aspect-ratio-preserving WebP compression and responsive downscaling; browser crop. No component alterations.",
+    "checkedAt": "2026-12-21",
+    "focalPoint": "68% 50%",
+    "alt": "Honda hybrid engine, electric-machine and transmission cutaway; one example of hybrid hardware.",
+    "fallbackId": "hev-share"
   },
   {
     "id": "vd-differential",
     "category": "VD",
     "title": "Corners need different wheel speeds.",
-    "summary": "The outside wheel travels farther through a corner. A differential lets the two driven wheels turn at different speeds while transmitting drive.",
+    "summary": "A differential allows driven wheels to rotate at different speeds as their paths diverge in a turn.",
     "factSource": "https://www.eaton.com/sg/en-us/products/differentials-traction-control/open-differential.html",
     "factSourceName": "Eaton",
-    "factLicense": "Original ATU educational summary, independently paraphrased; source linked for verification.",
-    "imagePath": "images/welcome/photos/differential.jpg",
-    "alt": "Actual differential assembly with its ring gear, smaller gears and bearings exposed.",
+    "factLicense": "Original educational summary; further reading linked. No claim of manufacturer endorsement.",
     "creator": "BiH",
     "imageSource": "https://commons.wikimedia.org/wiki/File:Differential_with_gears_and_bearings.jpg",
     "imageLicense": "Public domain",
     "imageLicenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
     "imageType": "Real component photograph",
-    "adaptation": "Resized JPEG; browser crops for layout. No components altered.",
+    "sourceDimensions": [
+      1920,
+      1440
+    ],
+    "variants": [
+      {
+        "path": "images/welcome/refined/differential-720.webp",
+        "width": 720,
+        "height": 540,
+        "sha256": "d7a3b6f6cbf55c00dd6e8408aa66cbd5938d42fb99b34da742333b027300976b"
+      },
+      {
+        "path": "images/welcome/refined/differential-1440.webp",
+        "width": 1440,
+        "height": 1080,
+        "sha256": "90b3850c839e5eedcfed6d6cdfe774ab66fff47e15123695a4929b67fa97db02"
+      },
+      {
+        "path": "images/welcome/refined/differential-1920.webp",
+        "width": 1920,
+        "height": 1440,
+        "sha256": "c6c8b86b6b26d26948f998cd26d30ef3f9e7df9e77a9802031f83b73ec167f88"
+      }
+    ],
+    "imagePath": "images/welcome/refined/differential-1920.webp",
+    "imageSha256": "c6c8b86b6b26d26948f998cd26d30ef3f9e7df9e77a9802031f83b73ec167f88",
+    "adaptation": "Aspect-ratio-preserving WebP compression and responsive downscaling; browser crop. No component alterations.",
+    "checkedAt": "2026-12-21",
     "focalPoint": "68% 50%",
-    "fallbackId": "ice-spark",
-    "imageSha256": "7ce68f1ba0e29a81d69f5b5a782cc2c43320b7c6490b997290af070f7aeded54",
-    "checkedAt": "2026-12-17"
+    "alt": "Exposed differential ring gear, side gears and bearings.",
+    "fallbackId": "vd-open-diff"
   },
   {
     "id": "vd-booster",
     "category": "VD",
     "title": "Pressure helps your foot.",
-    "summary": "A vacuum brake booster uses a pressure difference across a diaphragm to assist the driver’s pedal force. This cutaway exposes the working chambers.",
+    "summary": "A vacuum booster assists pedal force using a pressure difference across a diaphragm.",
     "factSource": "https://www.bosch-mobility.com/en/solutions/braking-systems/vacuum-brake-booster/",
     "factSourceName": "Bosch Mobility",
-    "factLicense": "Original ATU educational summary, independently paraphrased; source linked for verification.",
-    "imagePath": "images/welcome/photos/brake-servo.jpg",
-    "alt": "Sectioned vacuum brake booster revealing the diaphragm, chambers and pushrod.",
+    "factLicense": "Original educational summary; further reading linked. No claim of manufacturer endorsement.",
     "creator": "Paul Day",
     "imageSource": "https://commons.wikimedia.org/wiki/File:Servofreno_seccionado.jpg",
     "imageLicense": "CC0",
     "imageLicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "imageType": "Real component photograph",
-    "adaptation": "Resized JPEG; browser crops for layout. No components altered.",
+    "sourceDimensions": [
+      1600,
+      856
+    ],
+    "variants": [
+      {
+        "path": "images/welcome/refined/brake-servo-720.webp",
+        "width": 720,
+        "height": 385,
+        "sha256": "a3dc9ab62a375f79d625ddf863f8d276eb1c048294d1fa71101547ef02ff1c1c"
+      },
+      {
+        "path": "images/welcome/refined/brake-servo-1440.webp",
+        "width": 1440,
+        "height": 770,
+        "sha256": "4cc988870e2936efb8a17bd4079679476fe5bbcd759e894337beb6dcb2d3ba9c"
+      },
+      {
+        "path": "images/welcome/refined/brake-servo-1600.webp",
+        "width": 1600,
+        "height": 856,
+        "sha256": "3206c30aa812b6d84a0bfa649a5d067db56966c0c1c3395ab80ae44bb719893c"
+      }
+    ],
+    "imagePath": "images/welcome/refined/brake-servo-1600.webp",
+    "imageSha256": "3206c30aa812b6d84a0bfa649a5d067db56966c0c1c3395ab80ae44bb719893c",
+    "adaptation": "Aspect-ratio-preserving WebP compression and responsive downscaling; browser crop. No component alterations.",
+    "checkedAt": "2026-12-21",
     "focalPoint": "68% 50%",
-    "fallbackId": "vd-differential",
-    "imageSha256": "0a148f2b8b99aa39ece84ca134df33962e61a28877a3d8fbf8c2802443fffeff",
-    "checkedAt": "2026-12-17"
+    "alt": "Sectioned vacuum brake booster exposing its diaphragm, chambers and pushrod.",
+    "fallbackId": "vd-differential"
+  },
+  {
+    "id": "vd-abs",
+    "category": "VD",
+    "title": "Braking without locking the wheels.",
+    "summary": "ABS adjusts wheel-brake pressure when a wheel approaches lock, helping preserve steering control.",
+    "factSource": "https://www.bosch-mobility.com/en/solutions/braking-systems/antilock-braking-system/",
+    "factSourceName": "Bosch Mobility",
+    "factLicense": "Original educational summary; further reading linked. No claim of manufacturer endorsement.",
+    "creator": "AI-generated illustration · ATU Virtual Laboratory",
+    "imageSource": "/static/images/welcome/refined/provenance.json",
+    "imageLicense": "AI illustration",
+    "imageLicenseUrl": "/static/images/welcome/refined/provenance.json",
+    "imageType": "AI-generated four-channel ABS teaching illustration; not manufacturer routing or ATU equipment.",
+    "sourceDimensions": [
+      1672,
+      941
+    ],
+    "variants": [
+      {
+        "path": "images/welcome/refined/abs-overview-720.webp",
+        "width": 720,
+        "height": 405,
+        "sha256": "d1f442234b324a26e94f120f35d35536d6930c1f3c2dfea142e1f14ff553ac71"
+      },
+      {
+        "path": "images/welcome/refined/abs-overview-1440.webp",
+        "width": 1440,
+        "height": 810,
+        "sha256": "4b444db79987052e7f951079a79df8144ef5eebe9a7fc4431e5061fc106af389"
+      },
+      {
+        "path": "images/welcome/refined/abs-overview-1672.webp",
+        "width": 1672,
+        "height": 941,
+        "sha256": "3d89c34c1184ec68dd7bbcfa813faa98ad816edfe1ca64e049cfaddc27d7fa55"
+      }
+    ],
+    "imagePath": "images/welcome/refined/abs-overview-1672.webp",
+    "imageSha256": "3d89c34c1184ec68dd7bbcfa813faa98ad816edfe1ca64e049cfaddc27d7fa55",
+    "adaptation": "AI-generated illustrative topology; visually reviewed for four wheel brakes, central hydraulic modulator, master cylinder, wheel cables and pipework. Not a wiring schematic or OEM service reference. Compressed to responsive WebP.",
+    "checkedAt": "2026-12-21",
+    "focalPoint": "68% 50%",
+    "alt": "AI-generated four-wheel ABS teaching layout showing disc brakes, modulator, master cylinder and wheel connections; not an OEM service diagram.",
+    "fallbackId": "vd-sensors"
+  },
+  {
+    "id": "vd-sensors",
+    "category": "VD",
+    "title": "Each wheel reports its speed.",
+    "summary": "Wheel-speed sensors provide the feedback used by the ABS controller to detect impending wheel lock.",
+    "factSource": "https://www.bosch-mobility.com/en/solutions/braking-systems/antilock-braking-system/",
+    "factSourceName": "Bosch Mobility",
+    "factLicense": "Original educational summary; further reading linked. No claim of manufacturer endorsement.",
+    "creator": "AI-generated illustration · ATU Virtual Laboratory",
+    "imageSource": "/static/images/welcome/refined/provenance.json",
+    "imageLicense": "AI illustration",
+    "imageLicenseUrl": "/static/images/welcome/refined/provenance.json",
+    "imageType": "AI-generated four-channel ABS teaching illustration; not manufacturer routing or ATU equipment.",
+    "sourceDimensions": [
+      1672,
+      941
+    ],
+    "variants": [
+      {
+        "path": "images/welcome/refined/abs-overview-720.webp",
+        "width": 720,
+        "height": 405,
+        "sha256": "d1f442234b324a26e94f120f35d35536d6930c1f3c2dfea142e1f14ff553ac71"
+      },
+      {
+        "path": "images/welcome/refined/abs-overview-1440.webp",
+        "width": 1440,
+        "height": 810,
+        "sha256": "4b444db79987052e7f951079a79df8144ef5eebe9a7fc4431e5061fc106af389"
+      },
+      {
+        "path": "images/welcome/refined/abs-overview-1672.webp",
+        "width": 1672,
+        "height": 941,
+        "sha256": "3d89c34c1184ec68dd7bbcfa813faa98ad816edfe1ca64e049cfaddc27d7fa55"
+      }
+    ],
+    "imagePath": "images/welcome/refined/abs-overview-1672.webp",
+    "imageSha256": "3d89c34c1184ec68dd7bbcfa813faa98ad816edfe1ca64e049cfaddc27d7fa55",
+    "adaptation": "AI-generated illustrative topology; visually reviewed for four wheel brakes, central hydraulic modulator, master cylinder, wheel cables and pipework. Not a wiring schematic or OEM service reference. Compressed to responsive WebP.",
+    "checkedAt": "2026-12-21",
+    "focalPoint": "68% 50%",
+    "alt": "AI-generated four-wheel ABS teaching layout showing disc brakes, modulator, master cylinder and wheel connections; not an OEM service diagram.",
+    "fallbackId": "vd-abs"
+  },
+  {
+    "id": "vd-modulator",
+    "category": "VD",
+    "title": "Pressure is actively controlled.",
+    "summary": "The ABS hydraulic unit combines valves, a return pump and electronics to adjust individual wheel-brake pressure.",
+    "factSource": "https://www.bosch-mobility.com/en/solutions/braking-systems/antilock-braking-system/",
+    "factSourceName": "Bosch Mobility",
+    "factLicense": "Original educational summary; further reading linked. No claim of manufacturer endorsement.",
+    "creator": "AI-generated illustration · ATU Virtual Laboratory",
+    "imageSource": "/static/images/welcome/refined/provenance.json",
+    "imageLicense": "AI illustration",
+    "imageLicenseUrl": "/static/images/welcome/refined/provenance.json",
+    "imageType": "AI-generated four-channel ABS teaching illustration; not manufacturer routing or ATU equipment.",
+    "sourceDimensions": [
+      1672,
+      941
+    ],
+    "variants": [
+      {
+        "path": "images/welcome/refined/abs-overview-720.webp",
+        "width": 720,
+        "height": 405,
+        "sha256": "d1f442234b324a26e94f120f35d35536d6930c1f3c2dfea142e1f14ff553ac71"
+      },
+      {
+        "path": "images/welcome/refined/abs-overview-1440.webp",
+        "width": 1440,
+        "height": 810,
+        "sha256": "4b444db79987052e7f951079a79df8144ef5eebe9a7fc4431e5061fc106af389"
+      },
+      {
+        "path": "images/welcome/refined/abs-overview-1672.webp",
+        "width": 1672,
+        "height": 941,
+        "sha256": "3d89c34c1184ec68dd7bbcfa813faa98ad816edfe1ca64e049cfaddc27d7fa55"
+      }
+    ],
+    "imagePath": "images/welcome/refined/abs-overview-1672.webp",
+    "imageSha256": "3d89c34c1184ec68dd7bbcfa813faa98ad816edfe1ca64e049cfaddc27d7fa55",
+    "adaptation": "AI-generated illustrative topology; visually reviewed for four wheel brakes, central hydraulic modulator, master cylinder, wheel cables and pipework. Not a wiring schematic or OEM service reference. Compressed to responsive WebP.",
+    "checkedAt": "2026-12-21",
+    "focalPoint": "68% 50%",
+    "alt": "AI-generated four-wheel ABS teaching layout showing disc brakes, modulator, master cylinder and wheel connections; not an OEM service diagram.",
+    "fallbackId": "vd-abs"
+  },
+  {
+    "id": "vd-open-diff",
+    "category": "VD",
+    "title": "One input, two rotating outputs.",
+    "summary": "An open differential transmits drive while allowing the two axle shafts to turn at different speeds.",
+    "factSource": "https://www.eaton.com/sg/en-us/products/differentials-traction-control/open-differential.html",
+    "factSourceName": "Eaton",
+    "factLicense": "Original educational summary; further reading linked. No claim of manufacturer endorsement.",
+    "creator": "BiH",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Differential_with_gears_and_bearings.jpg",
+    "imageLicense": "Public domain",
+    "imageLicenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "imageType": "Real component photograph",
+    "sourceDimensions": [
+      1920,
+      1440
+    ],
+    "variants": [
+      {
+        "path": "images/welcome/refined/differential-720.webp",
+        "width": 720,
+        "height": 540,
+        "sha256": "d7a3b6f6cbf55c00dd6e8408aa66cbd5938d42fb99b34da742333b027300976b"
+      },
+      {
+        "path": "images/welcome/refined/differential-1440.webp",
+        "width": 1440,
+        "height": 1080,
+        "sha256": "90b3850c839e5eedcfed6d6cdfe774ab66fff47e15123695a4929b67fa97db02"
+      },
+      {
+        "path": "images/welcome/refined/differential-1920.webp",
+        "width": 1920,
+        "height": 1440,
+        "sha256": "c6c8b86b6b26d26948f998cd26d30ef3f9e7df9e77a9802031f83b73ec167f88"
+      }
+    ],
+    "imagePath": "images/welcome/refined/differential-1920.webp",
+    "imageSha256": "c6c8b86b6b26d26948f998cd26d30ef3f9e7df9e77a9802031f83b73ec167f88",
+    "adaptation": "Aspect-ratio-preserving WebP compression and responsive downscaling; browser crop. No component alterations.",
+    "checkedAt": "2026-12-21",
+    "focalPoint": "68% 50%",
+    "alt": "Exposed differential ring gear, side gears and bearings.",
+    "fallbackId": "vd-differential"
   }
 ]
