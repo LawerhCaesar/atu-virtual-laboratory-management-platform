@@ -60,6 +60,8 @@ Creative Commons/public-domain photo creators, source pages, licences, modificat
 
 ## Migration and rollout
 
+Additive migrations include persistent database defaults for new non-null columns, so an older application release can still insert users/programmes after code rollback. A legacy-column insert regression verifies this behavior.
+
 Additive migrations:
 
 - `accounts.0005_onboarding_draft`: persisted safe draft values and review flag.
@@ -78,7 +80,7 @@ The handover distinguishes local implementation/testing from production verifica
 ### Recorded verification
 
 - Broad backend suite: 348 passed; its row-lock test is skipped on SQLite and separately passes on PostgreSQL.
-- PostgreSQL onboarding/academic/management suite: 115 passed, including concurrency, rollback, terminal decisions, and catalogue preservation.
+- PostgreSQL onboarding/academic/management suite: 116 passed, including concurrency, rollback, terminal decisions, and catalogue preservation.
 - Combined homepage/accessibility/phase/onboarding browser suite: 17 passed.
 - Catalogue command rehearsal: trial proposes 59 programmes, first apply creates 59, repeated apply creates zero; all on disposable local PostgreSQL.
 - JavaScript syntax, Django system/migration checks and whitespace checks passed.

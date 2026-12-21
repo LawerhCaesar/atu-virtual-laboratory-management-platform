@@ -13,7 +13,7 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='programme',
             name='award',
-            field=models.CharField(blank=True, max_length=50),
+            field=models.CharField(blank=True, db_default='', max_length=50),
         ),
         migrations.AddField(
             model_name='programme',
@@ -23,6 +23,6 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='programme',
             name='source_url',
-            field=models.URLField(blank=True, help_text='Official source confirming the programme and academic assignment.'),
+            field=models.URLField(blank=True, db_default='', help_text='Official source confirming the programme and academic assignment.'),
         ),
     ]

@@ -145,3 +145,18 @@ def test_explicit_rejection_remains_terminal(client,administrator):
     assert user.check_password('SafePassword!238')
     assert not User.objects.incomplete_registrations().filter(pk=user.pk).exists()
     assert AuditEvent.objects.filter(action='ACCOUNT_REJECTED',target_id=str(user.pk)).count()==1
+
+def test_additive_fields_have_database_defaults_for_older_code(academic_structure):
+    from django.db import connection
+    user=applicant()
+    # Simulate the previous release inserting only the columns it knows.
+    fields=[field.column for field in User._meta.fields if field.column not in ['id','onboarding_draft']]
+    quote=connection.ops.quote_name
+    columns=','.join(quote(field) for field in fields)
+    values=','.join('%s' if field=='email' else quote(field) for field in fields)
+    with connection.cursor() as cursor:
+        cursor.execute(f'INSERT INTO {quote(User._meta.db_table)} ({columns}) SELECT {values} FROM {quote(User._meta.db_table)} WHERE id=%s',['legacy-default@example.edu',user.pk])
+        cursor.execute('INSERT INTO academics_programme (department_id,name,code) VALUES (%s,%s,%s)',[academic_structure[1].pk,'Legacy inserted programme','LEGACY-PROGRAMME'])
+    assert User.objects.get(email='legacy-default@example.edu').onboarding_draft=={}
+    programme=Programme.objects.get(code='LEGACY-PROGRAMME')
+    assert programme.award=='' and programme.source_url=='' and programme.source_checked_on is None
