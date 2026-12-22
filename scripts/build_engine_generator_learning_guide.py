@@ -12,7 +12,7 @@ styles=getSampleStyleSheet();styles.add(ParagraphStyle('Lead',fontName='Helvetic
 styles.add(ParagraphStyle('GlossaryName',fontName='Helvetica-Bold',fontSize=10,leading=14,spaceBefore=5,spaceAfter=3))
 safe=lambda s:html.escape(s.replace('•','|').replace('→','to').replace('’',"'").replace('–','-').replace('—','-').replace('≥','>=').replace('Ω','ohm').replace('−','-').replace('×','x').replace('÷','/'))
 p=lambda s,style='BodyText':Paragraph(safe(s),styles[style])
-story=[p('ATU VIRTUAL LABORATORY','Heading2'),p(data['title'],'Heading1'),p('Real component photographs, standard plots, fuel inventory and reproducible tests','Lead'),p('Local review | 2 November 2026'),p('A practical guide from first use to test design. The system is a browser-based educational simulation; physical generating-set and vehicle validation are separate activities.')]
+story=[p('ATU VIRTUAL LABORATORY','Heading2'),p(data['title'],'Heading1'),p('Interactive test bench, Genesis-reference cluster, fuel inventory and reproducible tests','Lead'),p('Revision | 22 December 2026'),p('A practical guide from first use to test design. The system is a browser-based educational simulation; physical generating-set and vehicle validation are separate activities.')]
 for title,paragraphs in data['sections']:
  story.append(p(title,'Heading2'))
  for text in paragraphs:story.append(p(text))
@@ -28,7 +28,7 @@ for key,text in data['signals'].items():
 story.append(p('Photograph sources and licences','Heading2'))
 for title,author,url,licence,licence_url in data['credits']:
  story.append(p(title+' | '+author+' | '+licence));story.append(p(url));story.append(p(licence_url))
-story.append(p('Photographs are unmodified originals. The browser shows a close-up of the motor-generator region. They identify component families and do not supply model calibration. CC BY-SA images retain their stated licences. No manufacturer endorsement is implied.'))
+story.append(p('Photographs are unmodified originals. The guide retains the original component references; the cluster reuses the existing teaching overlay. They identify component families and do not supply model calibration. CC BY-SA images retain their stated licences. No manufacturer endorsement is implied.'))
 def footer(canvas,doc):
  canvas.saveState();canvas.setStrokeColor(colors.HexColor('#cbdce5'));canvas.line(48,43,547,43);canvas.setFont('Helvetica',8);canvas.setFillColor(colors.HexColor('#38576a'));canvas.drawString(48,29,'ATU | Engine-generator conversion | Learning guide');canvas.drawRightString(547,29,str(doc.page));canvas.restoreState()
 SimpleDocTemplate(str(output),pagesize=(595.28,841.89),rightMargin=48,leftMargin=48,topMargin=46,bottomMargin=58,title=data['title'],author='ATU Virtual Laboratory').build(story,onFirstPage=footer,onLaterPages=footer)

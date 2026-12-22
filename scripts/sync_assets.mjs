@@ -35,3 +35,5 @@ await build({entryPoints:[`${root}frontend/brake-hub-3d.mjs`],outfile:`${root}st
 await build({entryPoints:[`${root}frontend/series-parallel-drive.mjs`],outfile:`${root}static/js/series-parallel/drivetrain.bundle.mjs`,bundle:true,minify:true,format:'esm',target:'es2022',legalComments:'eof'});
 await build({entryPoints:[`${root}frontend/p2-drive.mjs`],outfile:`${root}static/js/p2-hybrid/drive.bundle.mjs`,bundle:true,minify:true,format:'esm',target:'es2022',legalComments:'eof'});
 await build({entryPoints:[`${root}frontend/wheel-slip-corner.mjs`],outfile:`${root}static/js/wheel-slip/corner.bundle.mjs`,bundle:true,minify:true,format:'esm',target:'es2022',legalComments:'eof'});
+
+await build({entryPoints:[`${root}frontend/engine-generator-3d.mjs`],outfile:`${root}static/js/engine-generator/assembly.bundle.mjs`,bundle:true,minify:true,format:'esm',target:'es2022',legalComments:'eof'});

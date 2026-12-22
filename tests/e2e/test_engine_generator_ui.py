@@ -76,6 +76,6 @@ def test_engine_generator_preview(browser,demo_records,live_server):
         page.locator('#eg-pause').click();page.locator('#eg-stage').screenshot(path=str(DEST/'flow-desktop.png'))
         page.locator('#eg-preset').select_option('limited');page.locator('#eg-load-preset').click()
         page.locator('#eg-live').click();page.locator('#eg-stage').scroll_into_view_if_needed();page.wait_for_timeout(3000)
-        page.locator('#eg-pause').click();video=page.video
+        page.locator('#eg-pause').click();page.locator('#eg-reset').click();page.wait_for_timeout(500);page.set_viewport_size({'width':390,'height':844});page.locator('#eg-stage').scroll_into_view_if_needed();page.screenshot(path=str(DEST/'mobile-assembly.png'));page.wait_for_timeout(800);video=page.video
     finally:context.close()
     video.save_as(str(DEST/'engine-generator-preview.webm'))

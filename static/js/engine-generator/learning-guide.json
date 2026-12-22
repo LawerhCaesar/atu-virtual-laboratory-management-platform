@@ -2,11 +2,26 @@
   "title": "Engine–Generator Fuel-to-Electric: learning and experiment guide",
   "sections": [
     [
+      "Project credit",
+      [
+        "Student name: Gyebi Offei Henry",
+        "Index number: 0125037M"
+      ]
+    ],
+    [
       "Your first experiment",
       [
         "Keep Reference gradual demand and choose Run complete scenario. The full 120 seconds is calculated; move Recorded time to inspect any sample. Start live reveals the same equations gradually. Pause freezes time. Step advances by one calculation interval.",
-        "Watch the chain: stored fuel supplies chemical energy; the engine turns the shaft; the generator turns shaft power into electricity. The DC-link photograph identifies receiving hardware, but the calculation ends at generator electrical output. There is no DC-link voltage, current, capacitance or switching solver.",
-        "Choose a component photo to focus on it, or Whole conversion to see all four. Activity arrows follow calculated positive power. Animate energy flow and reduced-motion settings stop decorative movement; the original component photographs do not become mechanical-motion measurements."
+        "Watch the chain: stored fuel supplies chemical energy; the engine turns the shaft; the generator turns shaft power into electricity. The DC-link boundary identifies receiving hardware, but the calculation ends at generator electrical output. There is no DC-link voltage, current, capacitance or switching solver.",
+        "Choose Whole system, Engine, Generator, DC link or Motor. Drag to orbit, scroll to zoom, or use arrow keys and +/−. Cutaway exposes pistons, rods, crankshaft, rotors and stationary windings. Mechanical motion uses a 60× visual slowdown. Labels and the overview remain useful with motion disabled. Reference photos and credits are retained below. Replay watches the recorded samples without recalculating a different run."
+      ]
+    ],
+    [
+      "Understand the model boundary",
+      [
+        "Generated electrical power at the DC link is the quantitative end of this model. Rectification, inverter and traction motor are illustrative; no AC waveform, motor rpm, torque, vehicle speed or measured battery charging is inferred. External SOC stays fixed.",
+        "Available toward demand is the smaller of nonnegative demand and generated power. Positive generation above demand is Surplus at DC link; demand above generation is unmet demand. Low-SOC support is a target, and need not equal actual surplus while the response is delayed, ramping or limited.",
+        "At selected time means electrical output divided by fuel power at that sample. Whole run means total generated energy divided by total fuel energy. With no fuel input, efficiency and electricity per litre are undefined; the display says N/A while legacy numeric exports retain zero."
       ]
     ],
     [
@@ -262,6 +277,13 @@
       "https://commons.wikimedia.org/wiki/File:ToyotaOpenHSD.jpg",
       "CC BY-SA 3.0",
       "https://creativecommons.org/licenses/by-sa/3.0/"
+    ],
+    [
+      "Genesis GV70 cluster reference",
+      "Damian B Oh",
+      "https://commons.wikimedia.org/wiki/File:Genesis_GV70_JK1_SDS_I_Slate_Gray_Velvet_Burgundy_Two_Tone_(6).jpg",
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
     ]
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "note": "Original unmodified component photographs. Browser close-up cropping only. Licensed images retain their original licences; no manufacturer endorsement or model calibration is implied.",
+  "note": "Original unmodified component photographs. Cluster reference uses the existing educational overlay. Licensed images retain their original licences; no manufacturer endorsement or model calibration is implied.",
   "credits": [
     [
       "Fuel tank cutaway",
@@ -21,6 +21,13 @@
       "https://commons.wikimedia.org/wiki/File:ToyotaOpenHSD.jpg",
       "CC BY-SA 3.0",
       "https://creativecommons.org/licenses/by-sa/3.0/"
+    ],
+    [
+      "Genesis GV70 cluster reference",
+      "Damian B Oh",
+      "https://commons.wikimedia.org/wiki/File:Genesis_GV70_JK1_SDS_I_Slate_Gray_Velvet_Burgundy_Two_Tone_(6).jpg",
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
     ]
   ]
 }
