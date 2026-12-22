@@ -14,11 +14,16 @@ def test_student_profiles_on_every_module(client):
   r=client.get(reverse(route))
   assert r.status_code==200
   assert b'The student behind this module' in r.content
-  if route == 'core:yankson':
+  if route in {'core:yankson', 'core:engine_generator'}:
    assert b'Portrait coming soon' not in r.content
    assert b'About the student' not in r.content
    assert b'module-student-portrait' not in r.content
-   assert b'Emmanuel Yankson Sackey' in r.content
+   if route == 'core:yankson':
+    assert b'Emmanuel Yankson Sackey' in r.content
+   else:
+    assert b'Gyebi Offei Henry' in r.content
+    assert b'0125037M' in r.content
+    assert b'Student name to be confirmed' not in r.content
   else:
    assert b'Portrait coming soon' in r.content
    if route == 'core:p2_hybrid':
