@@ -33,6 +33,9 @@ def main():
     with connection.cursor() as cursor:
         cursor.execute(f"CREATE SCHEMA IF NOT EXISTS {connection.ops.quote_name(schema)}")
     call_command("migrate", interactive=False)
+    # The reviewed catalogue is additive/idempotent; never change existing
+    # profiles or infer unconfirmed programme assignments during a release.
+    call_command("import_atu_catalogue", apply=True)
     call_command("verify_evidence_storage")
     connection.close()
     os.execv(sys.executable, [
