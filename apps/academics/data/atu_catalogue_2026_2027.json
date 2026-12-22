@@ -24,7 +24,10 @@
     "procurement": "https://atu.edu.gh/department-of-procurement-and-supply-chain-management/",
     "marketing": "https://atu.edu.gh/marketing/",
     "engineering_report": "https://atu.edu.gh/wp-content/uploads/2024/12/vice-chancellors-report.pdf",
-    "fees_2025": "https://atu.edu.gh/wp-content/uploads/2025/08/Schedule-Of-Fees-For-2025-2026_250813_123212.pdf"
+    "fees_2025": "https://atu.edu.gh/wp-content/uploads/2025/08/Schedule-Of-Fees-For-2025-2026_250813_123212.pdf",
+    "graduate_current": "https://atu.edu.gh/gradsch/academic-programmes/",
+    "special_december": "https://atu.edu.gh/wp-content/uploads/2026/12/ATU-SPECIAL-ADMISSION.pdf",
+    "diploma_current": "https://atu.edu.gh/diploma-professional-programmes/"
   },
   "faculties": [
     {
@@ -1118,6 +1121,97 @@
         "medical"
       ],
       "department_confirmed": true
+    },
+    {
+      "id": "btech-artificial-intelligence-computational-mathematics",
+      "name": "BTech Artificial Intelligence & Computational Mathematics",
+      "qualification": "BTECH",
+      "department": null,
+      "faculty": null,
+      "department_confirmed": false,
+      "sources": [
+        "special_december"
+      ],
+      "checked_on": "2026-12-21",
+      "official_programme_code": null
+    },
+    {
+      "id": "mtech-entrepreneurship-electronic-business",
+      "name": "MTech Entrepreneurship & Electronic Business",
+      "qualification": "MTECH",
+      "department": null,
+      "faculty": null,
+      "department_confirmed": false,
+      "sources": [
+        "special_december"
+      ],
+      "checked_on": "2026-12-21",
+      "official_programme_code": null
+    },
+    {
+      "id": "mtech-computer-science",
+      "name": "MTech Computer Science",
+      "qualification": "MTECH",
+      "department": null,
+      "faculty": null,
+      "department_confirmed": false,
+      "sources": [
+        "special_december"
+      ],
+      "checked_on": "2026-12-21",
+      "official_programme_code": null
+    },
+    {
+      "id": "mtech-laboratory-quality-assurance-and-risk-management",
+      "name": "MTech Laboratory Quality Assurance and Risk Management",
+      "qualification": "MTECH",
+      "department": null,
+      "faculty": null,
+      "department_confirmed": false,
+      "sources": [
+        "graduate_current"
+      ],
+      "checked_on": "2026-12-21",
+      "official_programme_code": null
+    },
+    {
+      "id": "mtech-medical-laboratory-science-chemical-pathology",
+      "name": "MTech Medical Laboratory Science (Chemical Pathology)",
+      "qualification": "MTECH",
+      "department": null,
+      "faculty": null,
+      "department_confirmed": false,
+      "sources": [
+        "graduate_current"
+      ],
+      "checked_on": "2026-12-21",
+      "official_programme_code": null
+    },
+    {
+      "id": "mtech-medical-laboratory-science-haematology-and-transfusion-science",
+      "name": "MTech Medical Laboratory Science (Haematology and Transfusion Science)",
+      "qualification": "MTECH",
+      "department": null,
+      "faculty": null,
+      "department_confirmed": false,
+      "sources": [
+        "graduate_current"
+      ],
+      "checked_on": "2026-12-21",
+      "official_programme_code": null
+    },
+    {
+      "id": "mtech-medical-laboratory-science-histopathology-and-cytopathology",
+      "name": "MTech Medical Laboratory Science (Histopathology and Cytopathology)",
+      "qualification": "MTECH",
+      "department": null,
+      "faculty": null,
+      "department_confirmed": false,
+      "sources": [
+        "graduate_current"
+      ],
+      "checked_on": "2026-12-21",
+      "official_programme_code": null
     }
   ],
   "other_awards": [
@@ -1219,5 +1313,407 @@
     "A null programme department means the department association was not verified. These choices are explicitly flagged for administrator confirmation, rather than assigned by guesswork.",
     "The 2026/2027 advertisement governs programme availability; current programme and department pages supplement aliases and associations. HND Dispensing Technology is explicitly listed by the SLT department.",
     "Department association for MTech Automotive/Plant Maintenance follows the Mechanical Engineering subject grouping; administrators confirm all selections before activation."
+  ],
+  "extended_on": "2026-12-21",
+  "additional_programmes": [
+    {
+      "id": "msc-construction-project-management",
+      "name": "MSc Construction Project Management",
+      "qualification": "MSC",
+      "department": "building",
+      "faculty": "built-environment",
+      "department_confirmed": true,
+      "sources": [
+        "building",
+        "admissions_2026"
+      ],
+      "checked_on": "2026-12-21",
+      "official_programme_code": null
+    },
+    {
+      "id": "msc-marketing-strategy-and-innovation",
+      "name": "MSc Marketing Strategy and Innovation",
+      "qualification": "MSC",
+      "department": null,
+      "faculty": null,
+      "department_confirmed": false,
+      "sources": [
+        "admissions_2026"
+      ],
+      "checked_on": "2026-12-21",
+      "official_programme_code": null
+    },
+    {
+      "id": "msc-procurement-supply-chain-management",
+      "name": "MSc Procurement & Supply Chain Management",
+      "qualification": "MSC",
+      "department": null,
+      "faculty": null,
+      "department_confirmed": false,
+      "sources": [
+        "admissions_2026"
+      ],
+      "checked_on": "2026-12-21",
+      "official_programme_code": null
+    },
+    {
+      "id": "msc-applied-accounting-and-finance",
+      "name": "MSc Applied Accounting and Finance",
+      "qualification": "MSC",
+      "department": null,
+      "faculty": null,
+      "department_confirmed": false,
+      "sources": [
+        "admissions_2026"
+      ],
+      "checked_on": "2026-12-21",
+      "official_programme_code": null
+    },
+    {
+      "id": "msc-financial-analytics",
+      "name": "MSc Financial Analytics",
+      "qualification": "MSC",
+      "department": null,
+      "faculty": null,
+      "department_confirmed": false,
+      "sources": [
+        "admissions_2026"
+      ],
+      "checked_on": "2026-12-21",
+      "official_programme_code": null
+    },
+    {
+      "id": "msc-logistics-and-transport-management",
+      "name": "MSc Logistics and Transport Management",
+      "qualification": "MSC",
+      "department": null,
+      "faculty": null,
+      "department_confirmed": false,
+      "sources": [
+        "admissions_2026"
+      ],
+      "checked_on": "2026-12-21",
+      "official_programme_code": null
+    },
+    {
+      "id": "msc-applied-artificial-intelligence-decision-analytics",
+      "name": "MSc Applied Artificial Intelligence & Decision Analytics",
+      "qualification": "MSC",
+      "department": null,
+      "faculty": null,
+      "department_confirmed": false,
+      "sources": [
+        "graduate_current"
+      ],
+      "checked_on": "2026-12-21",
+      "official_programme_code": null
+    },
+    {
+      "id": "bsc-economics-and-finance",
+      "name": "BSc Economics and Finance",
+      "qualification": "BSC",
+      "department": null,
+      "faculty": null,
+      "department_confirmed": false,
+      "sources": [
+        "admissions_2026"
+      ],
+      "checked_on": "2026-12-21",
+      "official_programme_code": null
+    },
+    {
+      "id": "diploma-in-business-administration",
+      "name": "Diploma in Business Administration",
+      "qualification": "DIPLOMA",
+      "department": null,
+      "faculty": null,
+      "department_confirmed": false,
+      "sources": [
+        "diploma_current"
+      ],
+      "checked_on": "2026-12-21",
+      "official_programme_code": null
+    },
+    {
+      "id": "diploma-in-computerized-accounting",
+      "name": "Diploma in Computerized Accounting",
+      "qualification": "DIPLOMA",
+      "department": null,
+      "faculty": null,
+      "department_confirmed": false,
+      "sources": [
+        "diploma_current"
+      ],
+      "checked_on": "2026-12-21",
+      "official_programme_code": null
+    },
+    {
+      "id": "diploma-in-banking-technology-accounting",
+      "name": "Diploma in Banking Technology & Accounting",
+      "qualification": "DIPLOMA",
+      "department": null,
+      "faculty": null,
+      "department_confirmed": false,
+      "sources": [
+        "diploma_current"
+      ],
+      "checked_on": "2026-12-21",
+      "official_programme_code": null
+    },
+    {
+      "id": "diploma-in-public-relations",
+      "name": "Diploma in Public Relations",
+      "qualification": "DIPLOMA",
+      "department": null,
+      "faculty": null,
+      "department_confirmed": false,
+      "sources": [
+        "diploma_current"
+      ],
+      "checked_on": "2026-12-21",
+      "official_programme_code": null
+    },
+    {
+      "id": "diploma-in-marketing",
+      "name": "Diploma in Marketing",
+      "qualification": "DIPLOMA",
+      "department": null,
+      "faculty": null,
+      "department_confirmed": false,
+      "sources": [
+        "diploma_current"
+      ],
+      "checked_on": "2026-12-21",
+      "official_programme_code": null
+    },
+    {
+      "id": "diploma-in-information-technology-it",
+      "name": "Diploma in Information Technology (IT)",
+      "qualification": "DIPLOMA",
+      "department": null,
+      "faculty": null,
+      "department_confirmed": false,
+      "sources": [
+        "diploma_current"
+      ],
+      "checked_on": "2026-12-21",
+      "official_programme_code": null
+    },
+    {
+      "id": "diploma-in-interior-design-and-technology",
+      "name": "Diploma in Interior Design and Technology",
+      "qualification": "DIPLOMA",
+      "department": null,
+      "faculty": null,
+      "department_confirmed": false,
+      "sources": [
+        "diploma_current"
+      ],
+      "checked_on": "2026-12-21",
+      "official_programme_code": null
+    },
+    {
+      "id": "diploma-in-procurement-and-supply-chain-management",
+      "name": "Diploma in Procurement and Supply Chain Management",
+      "qualification": "DIPLOMA",
+      "department": null,
+      "faculty": null,
+      "department_confirmed": false,
+      "sources": [
+        "diploma_current"
+      ],
+      "checked_on": "2026-12-21",
+      "official_programme_code": null
+    },
+    {
+      "id": "diploma-in-architectural-technology",
+      "name": "Diploma in Architectural Technology",
+      "qualification": "DIPLOMA",
+      "department": null,
+      "faculty": null,
+      "department_confirmed": false,
+      "sources": [
+        "diploma_current"
+      ],
+      "checked_on": "2026-12-21",
+      "official_programme_code": null
+    },
+    {
+      "id": "diploma-in-hotel-and-catering-management",
+      "name": "Diploma in Hotel and Catering Management",
+      "qualification": "DIPLOMA",
+      "department": null,
+      "faculty": null,
+      "department_confirmed": false,
+      "sources": [
+        "diploma_current"
+      ],
+      "checked_on": "2026-12-21",
+      "official_programme_code": null
+    },
+    {
+      "id": "diploma-in-cyber-security",
+      "name": "Diploma in Cyber Security",
+      "qualification": "DIPLOMA",
+      "department": null,
+      "faculty": null,
+      "department_confirmed": false,
+      "sources": [
+        "diploma_current"
+      ],
+      "checked_on": "2026-12-21",
+      "official_programme_code": null
+    },
+    {
+      "id": "diploma-in-data-science-analytics",
+      "name": "Diploma in Data Science & Analytics",
+      "qualification": "DIPLOMA",
+      "department": null,
+      "faculty": null,
+      "department_confirmed": false,
+      "sources": [
+        "special_december"
+      ],
+      "checked_on": "2026-12-21",
+      "official_programme_code": null
+    },
+    {
+      "id": "construction-technician-course-ctc-part-i-ii",
+      "name": "Construction Technician Course (CTC) Part I & II",
+      "qualification": "TECHNICIAN",
+      "department": null,
+      "faculty": null,
+      "department_confirmed": false,
+      "sources": [
+        "admissions_2026"
+      ],
+      "checked_on": "2026-12-21",
+      "official_programme_code": null
+    },
+    {
+      "id": "mechanical-engineering-technician-met-part-i-ii",
+      "name": "Mechanical Engineering Technician (MET) Part I & II",
+      "qualification": "TECHNICIAN",
+      "department": null,
+      "faculty": null,
+      "department_confirmed": false,
+      "sources": [
+        "admissions_2026"
+      ],
+      "checked_on": "2026-12-21",
+      "official_programme_code": null
+    },
+    {
+      "id": "motor-vehicle-technician-mvt-part-i-ii",
+      "name": "Motor Vehicle Technician (MVT) Part I & II",
+      "qualification": "TECHNICIAN",
+      "department": null,
+      "faculty": null,
+      "department_confirmed": false,
+      "sources": [
+        "admissions_2026"
+      ],
+      "checked_on": "2026-12-21",
+      "official_programme_code": null
+    },
+    {
+      "id": "electrical-engineering-technician-eet-part-i-ii",
+      "name": "Electrical Engineering Technician (EET) Part I & II",
+      "qualification": "TECHNICIAN",
+      "department": null,
+      "faculty": null,
+      "department_confirmed": false,
+      "sources": [
+        "admissions_2026"
+      ],
+      "checked_on": "2026-12-21",
+      "official_programme_code": null
+    },
+    {
+      "id": "refrigeration-technician-part-i-ii",
+      "name": "Refrigeration Technician Part I & II",
+      "qualification": "TECHNICIAN",
+      "department": null,
+      "faculty": null,
+      "department_confirmed": false,
+      "sources": [
+        "admissions_2026"
+      ],
+      "checked_on": "2026-12-21",
+      "official_programme_code": null
+    },
+    {
+      "id": "science-laboratory-technician-part-i",
+      "name": "Science Laboratory Technician Part I",
+      "qualification": "TECHNICIAN",
+      "department": null,
+      "faculty": null,
+      "department_confirmed": false,
+      "sources": [
+        "admissions_2026"
+      ],
+      "checked_on": "2026-12-21",
+      "official_programme_code": null
+    },
+    {
+      "id": "advanced-fashion",
+      "name": "Advanced Fashion",
+      "qualification": "TECHNICIAN",
+      "department": null,
+      "faculty": null,
+      "department_confirmed": false,
+      "sources": [
+        "admissions_2026"
+      ],
+      "checked_on": "2026-12-21",
+      "official_programme_code": null
+    },
+    {
+      "id": "international-certificate-in-logistics-and-transport-cilt",
+      "name": "International Certificate in Logistics and Transport (CILT)",
+      "qualification": "CERTIFICATE",
+      "department": null,
+      "faculty": null,
+      "department_confirmed": false,
+      "sources": [
+        "diploma_current"
+      ],
+      "checked_on": "2026-12-21",
+      "official_programme_code": null
+    },
+    {
+      "id": "international-diploma-in-logistics-and-transport-dilt",
+      "name": "International Diploma in Logistics and Transport (DILT)",
+      "qualification": "DIPLOMA",
+      "department": null,
+      "faculty": null,
+      "department_confirmed": false,
+      "sources": [
+        "diploma_current"
+      ],
+      "checked_on": "2026-12-21",
+      "official_programme_code": null
+    },
+    {
+      "id": "international-advanced-diploma-in-logistics-and-transport-adilt",
+      "name": "International Advanced Diploma in Logistics and Transport (ADILT)",
+      "qualification": "ADVANCED DIPLOMA",
+      "department": null,
+      "faculty": null,
+      "department_confirmed": false,
+      "sources": [
+        "diploma_current"
+      ],
+      "checked_on": "2026-12-21",
+      "official_programme_code": null
+    }
+  ],
+  "coverage_notes": [
+    "Public student index rules remain HND=D, BTECH=B, MTECH=M. Other verified awards are inventoried for administrator review; no index suffix is invented.",
+    "A null faculty/department is an unverified assignment, never permission to activate without valid academic details.",
+    "December special admissions supplements the full academic-year list; omission from the limited extension advert does not remove existing programmes.",
+    "Multimedia Comm. Brands Management in the December advert has ambiguous wording; do not silently merge or create a second degree. Confirm with Graduate School.",
+    "Renewable Energy Technologies in the December advert is retained as an official naming variant of the existing Renewable Energy Technology entry pending registrar confirmation.",
+    "The diploma/professional page joins ADILT and Biomedical Technician Maintenance Technician Programme on one line. The biomedical wording is unresolved; not imported as a guessed qualification."
   ]
 }

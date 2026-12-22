@@ -1,5 +1,7 @@
 from django.contrib import messages
 from django.db.models import Count, Q
+from django.db import transaction, IntegrityError
+from django.core.exceptions import ValidationError
 from django.shortcuts import get_object_or_404, redirect, render
 
 from apps.accounts.decorators import administrator_required
@@ -18,15 +20,36 @@ def academic_setup(request, user_id):
         messages.error(request, "That account is not awaiting academic setup.")
         return redirect("accounts:pending_approvals")
     form = AcademicSetupForm(request.POST or None, user=user)
+    if request.method == "POST" and request.POST.get("action") == "draft":
+        with transaction.atomic():
+            locked = User.objects.select_for_update().get(pk=user.pk)
+            if locked.approval_status != User.ApprovalStatus.ACADEMIC_SETUP:
+                messages.error(request, "The account state changed. Refresh before continuing.")
+            else:
+                locked.onboarding_draft = {key: request.POST.get(key, "")[:100] for key in form.fields}
+                locked.onboarding_draft["programme_needs_review"] = request.POST.get("programme_needs_review") == "on"
+                locked.save(update_fields=["onboarding_draft"])
+                record_event(actor=request.user, action="ONBOARDING_DRAFT_SAVED", target=locked,
+                             metadata={"programme_needs_review": locked.onboarding_draft["programme_needs_review"]})
+                messages.success(request, "Draft saved. Registration remains pending; no access has been granted.")
+        return redirect("accounts:pending_approvals")
     if request.method == "POST" and form.is_valid():
         try:
             complete_academic_setup(user=user, configured_by=request.user, profile_form=form)
-        except ValueError as exc:
-            messages.error(request, str(exc))
+        except (ValueError, ValidationError, IntegrityError):
+            form.add_error(None, "Setup could not be completed. The registration remains pending. Check the details and retry.")
         else:
             messages.success(request, f"{user.full_name}'s account is now active.")
             return redirect("accounts:pending_approvals")
-    return render(request, "academics/setup.html", {"form": form, "account": user})
+    from .models import Department, Programme
+    choices = {"departments": list(Department.objects.values("id", "name", "faculty_id")),
+               "programmes": list(Programme.objects.values("id", "name", "department_id"))}
+    from .catalogue import registration_catalogue
+    source_catalogue = registration_catalogue()
+    review = [{**item, "source_url": source_catalogue["sources"][item["sources"][0]]}
+              for item in [*source_catalogue["programmes"], *source_catalogue.get("additional_programmes", [])]
+              if not item["department_confirmed"]]
+    return render(request, "academics/setup.html", {"form": form, "account": user, "setup_catalogue": choices, "catalogue_review": review})
 
 
 @administrator_required

@@ -1,4 +1,4 @@
-{% extends "base.html" %}
+{% extends "base.html" %}{% load static %}
 {% block title %}Academic setup | ATU Virtual Laboratory{% endblock %}
 {% block content %}
 <div class="form-shell mx-auto">
@@ -16,8 +16,19 @@
   <form method="post" novalidate class="card card-body shadow-sm mt-4">
     {% csrf_token %}
     {% include "includes/form_fields.html" %}
+    <div id="programme-search-field" hidden><label for="programme-search">Find a programme</label><input id="programme-search" class="form-control mb-2" type="search" placeholder="Search official programme titles" autocomplete="off">
+    <p id="catalogue-status" role="status" class="small">Choose a faculty and department to narrow the programmes. No matching programme? Save for review.</p></div>
+    <label class="mb-3"><input type="checkbox" name="programme_needs_review" {% if account.onboarding_draft.programme_needs_review %}checked{% endif %}> Programme needs review</label>
     <button class="btn btn-primary" type="submit">Save and activate account</button>
+    <button class="btn btn-outline-secondary mt-2" type="submit" name="action" value="draft" formnovalidate>Save draft / defer</button>
+    <a class="mt-3" href="{% url 'accounts:pending_approvals' %}">Back to pending registrations</a>
   </form>
+  <details class="mt-4"><summary>Programme missing? Verified offerings needing academic assignment</summary>
+    <p>These published titles need their faculty/department confirmed before import. Save the registration for programme review. Existing HND/BTech/MTech index rules remain in use; other award index formats need registrar confirmation.</p>
+    <ul>{% for programme in catalogue_review %}<li>{{ programme.name }} · {{ programme.qualification }} — <a href="{{ programme.source_url }}" target="_blank" rel="noopener noreferrer">Official source</a></li>{% endfor %}</ul>
+    {% if request.user.is_staff %}<a href="{% url 'admin:academics_programme_add' %}">Add a verified programme in academic administration</a>{% endif %}
+  </details>
+  {{ setup_catalogue|json_script:"setup-catalogue" }}<script src="{% static 'js/academic-setup.js' %}" defer></script>
 </div>
 {% endblock %}
 

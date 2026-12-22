@@ -18,7 +18,7 @@ def selection_snapshot(faculty_id, department_id, programme_id=""):
         "faculty_id": faculty_id, "department_id": department_id,
         "programme_id": programme_id or "", "faculty": faculty["name"],
         "department": department["name"], "programme": programme["name"] if programme else "",
-        "catalogue_reviewed_on": catalogue["reviewed_on"],
+        "catalogue_reviewed_on": programme.get("checked_on", catalogue["reviewed_on"]) if programme else catalogue["reviewed_on"],
         "department_confirmation_required": bool(programme and not programme["department_confirmed"]),
     }
 
@@ -73,3 +73,30 @@ def requested_structure_initial(user):
         if programme:
             initial["programme"] = programme.pk
     return initial
+
+
+def validate_catalogue(data):
+    """Fail before an import if source relationships or stable identities are invalid."""
+    from urllib.parse import urlsplit
+    faculties = {item['id']: item for item in data['faculties']}
+    departments = {item['id']: item for item in data['departments']}
+    programmes = [*data['programmes'], *data.get('additional_programmes', [])]
+    if len(faculties) != len(data['faculties']) or len(departments) != len(data['departments']):
+        raise ValueError('Duplicate academic structure IDs.')
+    if len({item['id'] for item in programmes}) != len(programmes):
+        raise ValueError('Duplicate programme IDs.')
+    for department in departments.values():
+        if department['faculty'] not in faculties:
+            raise ValueError('Unknown department faculty.')
+    for programme in programmes:
+        if not programme['name'] or len(programme['name']) > 180:
+            raise ValueError('Invalid programme title.')
+        for source in programme['sources']:
+            url = urlsplit(data['sources'][source])
+            if url.scheme != 'https' or url.hostname != 'atu.edu.gh':
+                raise ValueError('Catalogue source must be an official ATU HTTPS page.')
+        if programme['department_confirmed']:
+            department = departments.get(programme['department'])
+            if not department or department['faculty'] != programme['faculty']:
+                raise ValueError('Invalid confirmed faculty/programme relationship.')
+    return True

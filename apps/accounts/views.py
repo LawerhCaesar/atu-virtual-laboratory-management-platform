@@ -30,13 +30,28 @@ def register(request):
         return redirect("accounts:access")
     initial = {"role": WORKSPACES[hint]["role"]} if hint in {"student", "lecturer"} else {}
     form = RegistrationForm(request.POST or None, initial=initial)
-    if request.method == "POST" and form.is_valid():
+    if request.method == "POST":
+        valid = form.is_valid()
+        # Never disclose whether an email/index has a pending, active or rejected identity.
+        duplicate = False
+        for field in ("email", "index_number"):
+            errors = form.errors.as_data().get(field, [])
+            if errors and all(error.code == "unique" for error in errors):
+                duplicate = True
+                del form._errors[field]
+        if duplicate and not form.errors:
+            from django.contrib.auth.hashers import make_password
+            make_password(request.POST.get("password1", ""))
+            return render(request, "accounts/registration_complete.html")
+    else:
+        valid = False
+    if request.method == "POST" and valid:
         try:
             with transaction.atomic():
                 user = form.save()
                 record_event(actor=user, action="ACCOUNT_REGISTERED", target=user, request=request)
         except IntegrityError:
-            form.add_error(None, "An account already uses that email address or index number. Review your details.")
+            return render(request, "accounts/registration_complete.html")
         else:
             return render(request, "accounts/registration_complete.html", {"registered_user": user})
     from apps.academics.catalogue import registration_catalogue
@@ -102,8 +117,14 @@ def platform_logout(request):
 
 @administrator_required
 def pending_approvals(request):
-    users = User.objects.filter(approval_status=User.ApprovalStatus.PENDING).order_by("date_joined")
-    return render(request, "accounts/pending_approvals.html", {"pending_users": users})
+    users = User.objects.incomplete_registrations().order_by("date_joined")
+    query = request.GET.get("q", "").strip()[:254]
+    if query:
+        users = users.filter(Q(email__iexact=query) | Q(full_name__icontains=query) | Q(index_number__iexact=query))
+    needs_review = request.GET.get("needs_review") == "1"
+    if needs_review:
+        users = users.filter(onboarding_draft__programme_needs_review=True)
+    return render(request, "accounts/pending_approvals.html", {"pending_users": users, "query": query, "needs_review": needs_review})
 
 
 @administrator_required

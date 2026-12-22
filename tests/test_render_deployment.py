@@ -15,6 +15,40 @@ import yaml
 from config.environment import postgres_options, render_signing_key, validate_production_environment
 
 
+@pytest.mark.parametrize("catalogue_failure", [False, True])
+def test_render_release_requires_migrations_and_catalogue_before_serving(settings, tmp_path, monkeypatch, catalogue_failure):
+    from contextlib import nullcontext
+    from types import SimpleNamespace
+    from unittest.mock import Mock
+    from django.core.management.base import CommandError
+    from deploy import render_start
+
+    settings.DEBUG = False
+    settings.MEDIA_ROOT = tmp_path
+    monkeypatch.setenv("POSTGRES_SCHEMA", "atu_staging")
+    cursor = Mock()
+    database = SimpleNamespace(vendor="postgresql", cursor=lambda: nullcontext(cursor),
+                               ops=SimpleNamespace(quote_name=lambda value: '"' + value + '"'), close=Mock())
+    monkeypatch.setattr("django.db.connection", database)
+    commands = []
+    def release_command(name, **kwargs):
+        commands.append((name, kwargs))
+        if name == "import_atu_catalogue" and catalogue_failure:
+            raise CommandError("Synthetic catalogue conflict")
+    monkeypatch.setattr("django.core.management.call_command", release_command)
+    serve = Mock()
+    monkeypatch.setattr(render_start.os, "execv", serve)
+    if catalogue_failure:
+        with pytest.raises(CommandError, match="catalogue conflict"):
+            render_start.main()
+        serve.assert_not_called()
+    else:
+        render_start.main()
+        serve.assert_called_once()
+        assert commands.index(("migrate", {"interactive": False})) < commands.index(("import_atu_catalogue", {"apply": True}))
+        assert commands[-1][0] == "verify_evidence_storage"
+
+
 def test_supabase_options_require_ssl_and_isolate_schema():
     assert postgres_options({"POSTGRES_SSLMODE": "require", "POSTGRES_SCHEMA": "atu_staging"}) == {
         "sslmode": "require", "options": "-c search_path=atu_staging", "connect_timeout": 5,

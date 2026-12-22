@@ -10,6 +10,10 @@ from django.utils.crypto import salted_hmac
 class UserManager(BaseUserManager):
     use_in_migrations = True
 
+    def incomplete_registrations(self):
+        return self.filter(role__in=["STUDENT", "LECTURER"],
+                           approval_status__in=["PENDING", "ACADEMIC_SETUP"])
+
     def _create_user(self, email, password, **extra_fields):
         if not email:
             raise ValueError("An email address is required.")
@@ -65,6 +69,7 @@ class User(AbstractUser):
     index_number = models.CharField(max_length=9, unique=True, null=True, blank=True, verbose_name="index number")
     qualification = models.CharField(max_length=5, choices=Qualification.choices, blank=True, default="", verbose_name="course")
     registration_academics = models.JSONField(default=dict, blank=True, help_text="Self-reported academic selection; an administrator must confirm academic setup.")
+    onboarding_draft = models.JSONField(default=dict, db_default={}, blank=True)
     email = models.EmailField(unique=True)
     full_name = models.CharField(max_length=180)
     role = models.CharField(max_length=16, choices=Role.choices, default=Role.STUDENT)

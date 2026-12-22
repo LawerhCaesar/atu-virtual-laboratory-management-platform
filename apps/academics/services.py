@@ -1,4 +1,5 @@
 from django.db import transaction
+from django.utils import timezone
 
 from apps.accounts.models import User
 from apps.auditlog.services import record_event
@@ -8,6 +9,11 @@ from .models import Enrollment, TeachingAssignment
 
 @transaction.atomic
 def complete_academic_setup(*, user, configured_by, profile_form):
+    if not configured_by.is_platform_active or configured_by.role != User.Role.ADMINISTRATOR:
+        raise ValueError("An active Administrator is required.")
+    user = User.objects.select_for_update().get(pk=user.pk)
+    if user.role not in [User.Role.STUDENT, User.Role.LECTURER]:
+        raise ValueError("Only student and lecturer registrations can complete academic onboarding.")
     if user.approval_status != User.ApprovalStatus.ACADEMIC_SETUP:
         raise ValueError("The account is not awaiting academic setup.")
     profile = profile_form.save(commit=False)
@@ -16,7 +22,12 @@ def complete_academic_setup(*, user, configured_by, profile_form):
     profile.full_clean()
     profile.save()
     user.approval_status = User.ApprovalStatus.ACTIVE
-    user.save(update_fields=["approval_status"])
+    user.onboarding_draft = {}
+    user.reviewed_by = configured_by
+    user.reviewed_at = timezone.now()
+    user.save(update_fields=["approval_status", "onboarding_draft", "reviewed_by", "reviewed_at"])
+    record_event(actor=configured_by, action="ACCOUNT_APPROVED", target=user,
+                 metadata={"profile_id": profile.pk, "next_status": User.ApprovalStatus.ACTIVE})
     record_event(
         actor=configured_by,
         action="ACADEMIC_SETUP_COMPLETED",

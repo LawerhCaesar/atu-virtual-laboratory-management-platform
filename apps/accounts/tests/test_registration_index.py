@@ -78,5 +78,6 @@ def test_approval_setup_prefills_and_preserves_registered_index():
 def test_duplicate_race_is_a_form_error_not_a_server_failure(client):
     with patch('apps.accounts.forms.RegistrationForm.save',side_effect=IntegrityError('duplicate')):
         response=client.post(reverse('accounts:register'),payload())
-    assert response.status_code==200 and b'already uses that email address or index number' in response.content
+    assert response.status_code==200 and b'If your details are eligible' in response.content
+    assert b'already uses that email' not in response.content
     assert not User.objects.filter(email='index@example.edu').exists()

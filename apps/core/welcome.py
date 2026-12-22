@@ -22,3 +22,10 @@ def welcome_stories():
     from pathlib import Path
     from django.conf import settings
     return json.loads((Path(settings.BASE_DIR) / "static/data/welcome-stories.json").read_text())
+
+
+def welcome_overviews():
+    import json
+    from pathlib import Path
+    from django.conf import settings
+    return json.loads((Path(settings.BASE_DIR) / "static/data/welcome-overviews.json").read_text())

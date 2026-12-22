@@ -11,8 +11,13 @@ from .models import User
 
 @transaction.atomic
 def approve_for_academic_setup(*, user, reviewer):
+    if not reviewer.is_platform_active or reviewer.role != User.Role.ADMINISTRATOR:
+        raise ValueError("An active Administrator is required.")
+    user = User.objects.select_for_update().get(pk=user.pk)
     if user.role == User.Role.ADMINISTRATOR:
         raise ValueError("Administrator accounts cannot enter public approval workflow.")
+    if user.approval_status == User.ApprovalStatus.ACADEMIC_SETUP:
+        return user
     if user.approval_status != User.ApprovalStatus.PENDING:
         raise ValueError("Only pending accounts can be approved.")
     from apps.academics.catalogue import prepare_requested_structure
@@ -23,7 +28,7 @@ def approve_for_academic_setup(*, user, reviewer):
     user.save(update_fields=["approval_status", "reviewed_by", "reviewed_at"])
     record_event(
         actor=reviewer,
-        action="ACCOUNT_APPROVED",
+        action="ACADEMIC_SETUP_STARTED",
         target=user,
         metadata={"next_status": User.ApprovalStatus.ACADEMIC_SETUP},
     )
@@ -32,7 +37,12 @@ def approve_for_academic_setup(*, user, reviewer):
 
 @transaction.atomic
 def reject_registration(*, user, reviewer):
-    if user.approval_status != User.ApprovalStatus.PENDING:
+    if not reviewer.is_platform_active or reviewer.role != User.Role.ADMINISTRATOR:
+        raise ValueError("An active Administrator is required.")
+    user = User.objects.select_for_update().get(pk=user.pk)
+    if user.role == User.Role.ADMINISTRATOR:
+        raise ValueError("Administrator accounts cannot enter public approval workflow.")
+    if user.approval_status not in [User.ApprovalStatus.PENDING, User.ApprovalStatus.ACADEMIC_SETUP]:
         raise ValueError("Only pending accounts can be rejected.")
     user.approval_status = User.ApprovalStatus.REJECTED
     user.reviewed_by = reviewer
