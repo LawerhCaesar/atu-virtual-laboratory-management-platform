@@ -12,7 +12,8 @@
   </div>
   {% endif %}<div class="module-student-copy">
     <p class="module-student-eyebrow">The student behind this module</p>
-    <h2 id="module-student-heading">{{ module_student.name }}</h2>
+    {% if module_student.index_number %}<p>Student name</p>{% endif %}<h2 id="module-student-heading">{{ module_student.name }}</h2>
+    {% if module_student.index_number %}<p>Index number: <strong>{{ module_student.index_number }}</strong></p>{% endif %}
     {% if module_student.name_note %}<p class="module-student-note">{{ module_student.name_note }}</p>{% endif %}
     <p class="module-student-project">{{ module_student.module_name }}</p>
     {% if module_student.show_bio %}<h3>About the student</h3>

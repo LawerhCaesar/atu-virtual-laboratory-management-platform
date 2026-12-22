@@ -3,6 +3,9 @@
 Add approved biography text and a local static portrait path when supplied.
 Partial source names remain partial until the student confirms their full name.
 """
+import json
+from pathlib import Path
+
 from .student_biographies import ADJEI_DESMOND_USINKOBO_KWASI, AZIZ_ALLOTEY
 
 MODULE_STUDENTS = {
@@ -42,7 +45,7 @@ MODULE_STUDENTS = {
         ),
     },
     "core:steering_response": {"name": "David Adadzi"},
-    "core:engine_generator": {},
+    "core:engine_generator": json.loads((Path(__file__).resolve().parents[2] / 'static/js/engine-generator/project.json').read_text()),
 }
 
 
@@ -50,6 +53,7 @@ def student_profile(route, module_name):
     source = MODULE_STUDENTS.get(route, {})
     return {
         "name": source.get("name", "Student name to be confirmed"),
+        "index_number": source.get("index_number", ""),
         "name_note": source.get("name_note", ""),
         "bio": source.get("bio", "A short student biography will be added here once provided."),
         "portrait": source.get("portrait", ""),
