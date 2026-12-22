@@ -11,7 +11,7 @@ export function createAssembly(host,onStatus){
  host.append(renderer.domElement);const scene=new T.Scene(),camera=new T.PerspectiveCamera(42,1,.1,100);camera.position.set(9,9,13);
  const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,1,0);controls.enableDamping=false;controls.minDistance=3;controls.maxDistance=45;controls.maxPolarAngle=Math.PI*.49;
  const pmrem=new T.PMREMGenerator(renderer),studio=new RoomEnvironment();
- const reflection=pmrem.fromScene(studio,.04);scene.environment=reflection.texture;scene.environmentIntensity=.64;
+ const reflection=pmrem.fromScene(studio,.04,.1,100,{size:64});scene.environment=reflection.texture;scene.environmentIntensity=.64;
  studio.dispose();pmrem.dispose();sunlight();
  function sunlight(){const rim=new T.DirectionalLight(0xbfdcff,2);rim.position.set(-3,4,-6);scene.add(rim);}
  scene.add(new T.HemisphereLight(0xe7f5ff,0x596475,1.25));const sun=new T.DirectionalLight(0xffedda,4);sun.position.set(3,12,7);sun.shadow.normalBias=.018;sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-10,right:10,top:8,bottom:-8});scene.add(sun);
@@ -149,9 +149,35 @@ export function createAssembly(host,onStatus){
  const leaders=document.createElementNS('http://www.w3.org/2000/svg','svg');leaders.classList.add('eg-label-leaders');host.append(leaders);
  let angle=0,phase=0,cutaway=true,lastSample,lastMotion;const focus={all:[0,1,0],engine:[-2.4,1.3,0],generator:[.65,1,0],'dc-link':[3.1,.8,0],motor:[5.5,1,0]};
  let selectedView='all';const size=()=>{const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;if(selectedView==='all')camera.position.copy(controls.target).add(new T.Vector3(6,6,13).multiplyScalar(Math.max(1,1.5/camera.aspect)));camera.updateProjectionMatrix();render();};
- function render(){if(!renderer)return;const bounds=host.getBoundingClientRect();if(bounds.bottom<0||bounds.top>innerHeight)return;renderer.render(scene,camera);const placed=[];leaders.replaceChildren();leaders.setAttribute('viewBox',`0 0 ${host.clientWidth} ${host.clientHeight}`);for(const{el,p}of labels){const v=p.clone().project(camera),w=host.clientWidth,h=host.clientHeight;const x=Math.max(48,Math.min(w-48,(v.x*.5+.5)*w));let y=Math.max(18,Math.min(h-35,(-v.y*.5+.5)*h-20));while(placed.some(q=>Math.abs(q.x-x)<95&&Math.abs(q.y-y)<24)&&y<h-25)y+=25;placed.push({x,y});el.style.left=x+'px';el.style.top=y+'px';el.hidden=v.z>1||Math.abs(v.x)>1||Math.abs(v.y)>1||(selectedView!=='all'&&Math.abs(p.x-focus[selectedView][0])>1.48);
- if(el.hidden){placed.pop();continue;}const line=document.createElementNS('http://www.w3.org/2000/svg','line');for(const[k,value]of Object.entries({x1:x,y1:y+8,x2:(v.x*.5+.5)*w,y2:(-v.y*.5+.5)*h}))line.setAttribute(k,value);leaders.append(line);}}
-
+ function render(){if(!renderer)return;const bounds=host.getBoundingClientRect();if(bounds.bottom<0||bounds.top>innerHeight)return;renderer.render(scene,camera);const w=host.clientWidth,h=host.clientHeight;
+  leaders.replaceChildren();
+  leaders.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  const rows=[[],[]];
+  for(const {el,p} of labels){
+   const v=p.clone().project(camera);
+   el.hidden=Math.abs(v.z)>1||Math.abs(v.x)>1||Math.abs(v.y)>1||
+      (selectedView!=='all'&&Math.abs(p.x-focus[selectedView][0])>1.48);
+   if(el.hidden)continue;
+   const upper=p.y>1.2&&p.z>=0;
+   rows[upper?0:1].push({el,x:(v.x*.5+.5)*w,y:(.5-v.y*.5)*h});
+  }
+  // Sort by projected position so labels follow the parts even after orbit.
+  rows.forEach((row,side)=>{
+   row.sort((a,b)=>a.x-b.x);
+   const slot=w/row.length;
+   row.forEach(({el,x,y},i)=>{
+    const labelX=(i+.5)*slot;
+    const offset=(slot<105&&i%2?42:0);
+    const labelY=side?h-32-offset:32+offset;
+    el.style.left=labelX+'px';el.style.top=labelY+'px';
+    el.style.width=Math.min(135,slot*(slot<105?1.45:1)-5)+'px';
+    if(i===0||i===row.length-1)el.style.maxWidth=(slot-4)+'px';
+    const leader=document.createElementNS('http://www.w3.org/2000/svg','line');
+    for(const [key,value] of Object.entries({x1:labelX,y1:labelY,x2:x,y2:y}))leader.setAttribute(key,value);
+    leaders.append(leader);
+   });
+  });
+ }
  const observer=new IntersectionObserver(entries=>{if(entries[0].isIntersecting)render();});observer.observe(host);const resize=new ResizeObserver(size);resize.observe(host);controls.addEventListener('change',render);
  renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();onStatus('Graphics context lost · use the labelled dynamic schematic.');host.hidden=true;});
  host.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','-'].includes(e.key))return;e.preventDefault();const delta=camera.position.clone().sub(controls.target);if(e.key.startsWith('Arrow'))delta.applyAxisAngle(new T.Vector3(e.key.includes('Up')||e.key.includes('Down')?1:0,e.key.includes('Left')||e.key.includes('Right')?1:0,0),e.key==='ArrowLeft'||e.key==='ArrowUp'?.12:-.12);else delta.multiplyScalar(e.key==='+'?.9:1.1);camera.position.copy(controls.target).add(delta);controls.update();render();});
