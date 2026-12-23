@@ -1,8 +1,29 @@
-/* Local, instant filtering; server-side relationship validation remains authoritative. */
-(()=>{const node=document.getElementById('setup-catalogue');if(!node)return;
-const data=JSON.parse(node.textContent),faculty=document.getElementById('id_faculty'),department=document.getElementById('id_department'),programme=document.getElementById('id_programme'),search=document.getElementById('programme-search'),status=document.getElementById('catalogue-status');
-const searchField=document.getElementById('programme-search-field');programme.closest('.atu-form-field').before(searchField);searchField.hidden=false;
-search.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();filter();}});
-function options(select,items,value){select.replaceChildren(new Option('Select an option',''),...items.map(item=>new Option(item.name,item.id)));if(items.some(item=>String(item.id)===String(value)))select.value=value;}
-function filter(reset=false){const dep=reset?'':department.value,prog=reset?'':programme.value;options(department,data.departments.filter(d=>String(d.faculty_id)===faculty.value),dep);const items=data.programmes.filter(p=>String(p.department_id)===department.value&&p.name.toLowerCase().includes(search.value.toLowerCase()));options(programme,items,prog);status.textContent=items.length?`${items.length} matching programmes. Confirm the official title before activating.`:'No matching programmes. Clear the search or save this registration for programme review.';}
-faculty.addEventListener('change',()=>filter(true));department.addEventListener('change',()=>filter());search.addEventListener('input',()=>filter());filter();})();
+(() => {
+  const data = JSON.parse(document.getElementById('setup-catalogue').textContent);
+  const [faculty, department, programme] = ['faculty', 'department', 'programme'].map((key) =>
+    document.getElementById('id_' + key),
+  );
+  function replace(field, items) {
+    const prior = field.value;
+    field.replaceChildren(
+      new Option('Select an option', ''),
+      ...items.map((item) => new Option(item.name, item.id)),
+    );
+    if (items.some((item) => String(item.id) === prior)) field.value = prior;
+  }
+  function filter() {
+    const departments = data.departments.filter((d) => String(d.faculty_id) === faculty.value);
+    replace(department, departments);
+    department.disabled = !departments.length;
+    department.closest('.atu-form-field').hidden = !!faculty.value && !departments.length;
+    const matches = data.programmes.filter((p) =>
+      p.department_id ? String(p.department_id) === department.value : String(p.school_id) === faculty.value,
+    );
+    replace(programme, matches);
+    document.getElementById('catalogue-status').textContent = matches.length
+      ? matches.length + ' matching programmes.'
+      : 'Choose the school or department. If unavailable, defer for review.';
+  }
+  faculty.onchange = department.onchange = filter;
+  filter();
+})();

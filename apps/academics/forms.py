@@ -10,11 +10,25 @@ class AcademicSetupForm(forms.ModelForm):
         model = AcademicProfile
         fields = ("faculty", "department", "programme", "student_or_staff_id")
 
-    def __init__(self, *args, user, **kwargs):
+    reason = forms.CharField(required=False, max_length=300, label="Reason for verified correction")
+
+    def __init__(self, *args, user, correction=False, **kwargs):
         if "instance" not in kwargs:
             kwargs["instance"] = getattr(user, "academic_profile", None)
         super().__init__(*args, **kwargs)
         self.user = user
+        self.correction = correction
+        self.fields["reason"].required = correction
+        self.fields["department"].required = False
+        from .catalogue import available_catalogue
+        options = available_catalogue()["programmes"]
+        for name, key in (("programme","pk"),("department","department_pk"),("faculty","faculty_pk")):
+            field = self.fields[name]
+            field.queryset = field.queryset.filter(pk__in=[p[key] for p in options])
+        if user.registration_academics.get("staff_id"):
+            self.initial.setdefault("student_or_staff_id", user.registration_academics["staff_id"])
+        if correction:
+            self.fields["student_or_staff_id"].disabled = True
         self.fields["programme"].label_from_instance = lambda programme: (
             programme.name if not programme.award or programme.award.casefold() in programme.name.casefold()
             else f"{programme.name} · {programme.award}"
@@ -26,10 +40,8 @@ class AcademicSetupForm(forms.ModelForm):
         if user.index_number:
             self.initial.setdefault("student_or_staff_id", user.index_number)
             self.fields["student_or_staff_id"].help_text = "Use the index number supplied at registration: " + user.index_number
-        if user.role == user.Role.LECTURER:
-            self.fields["programme"].required = False
-        else:
-            self.fields["programme"].required = True
+        self.fields["programme"].required = True
+        self.fields["programme"].error_messages["required"] = "A programme is required."
 
     def clean(self):
         cleaned = super().clean()
@@ -44,6 +56,15 @@ class AcademicSetupForm(forms.ModelForm):
                 cleaned["student_or_staff_id"] = entered
         if faculty and department and department.faculty_id != faculty.pk:
             self.add_error("department", "Select a department within the chosen faculty.")
+        if programme and self.user.qualification and programme.award and programme.award != {"TECH":"TECHNICIAN","DIP":"DIPLOMA"}.get(self.user.qualification,self.user.qualification):
+            self.add_error("programme", "Choose a programme matching the registered award.")
+        if programme and not department and (programme.department_id or programme.school_id != getattr(faculty,"pk",None)):
+            self.add_error("department", "Choose the matching department or school.")
+        if not self.correction and self.user.registration_academics.get("award") and not cleaned.get("reason"):
+            from .catalogue import requested_structure_initial
+            expected = requested_structure_initial(self.user)
+            if not expected or any(getattr(cleaned.get(k),"pk",None)!=v for k,v in expected.items()) or cleaned.get("student_or_staff_id") != (self.user.index_number or self.user.registration_academics.get("staff_id")):
+                self.add_error("reason","Record why these details differ from the application.")
         if department and programme and programme.department_id != department.pk:
             self.add_error("programme", "Select a programme within the chosen department.")
         if self.user.role == self.user.Role.STUDENT and not programme:

@@ -1,5 +1,9 @@
 # 12 V micro-hybrid stop-start implementation
 
+See the [current web corrections and results](hev-registration-followups.md) for the revised behaviour and checks.
+
+## Historical baseline before the corrections
+
 The provided master task is the available source of equations and acceptance values. The referenced Simulink model, data guide and Chapters 1–3 were not present in the uploaded directory; parity with those files has not been independently verified.
 
 Implementation plan: use the existing Django authenticated laboratory route and browser-side ES modules; implement the reference equations as a pure function with explicit validation and warnings; register one HEV model and a tailored walkthrough; build responsive inputs, decision, results and an illustrative 2D operating sequence; provide local export and comparison; test the reference and inhibit cases, browser interactions, accessibility and responsive layouts before deployment.

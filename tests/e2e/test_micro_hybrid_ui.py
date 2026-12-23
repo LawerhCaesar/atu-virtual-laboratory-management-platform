@@ -13,6 +13,8 @@ def open_module(page, demo_records, live_server):
     page.get_by_role('link', name='Virtual laboratory', exact=True).click()
     page.get_by_role('link', name='Enter HEV environment', exact=True).click()
     page.get_by_role('link', name='Open 12 V Micro-Hybrid Stop-Start', exact=True).click()
+    expect(page.locator('#ev-panel')).to_be_visible()
+    page.locator('#ev-mode').select_option('comparison')
     expect(page.locator('#micro-status')).to_have_text('Automatic stop permitted')
 
 def test_default_inhibits_export_and_reset(page, demo_records, live_server):
@@ -47,7 +49,7 @@ def test_responsive_and_accessible(page,demo_records,live_server,width):
     assert not report['violations'], json.dumps(report['violations'],indent=2)
     dest=Path('test-results/micro-hybrid');dest.mkdir(parents=True,exist_ok=True)
     page.locator('#micro-animation-title').scroll_into_view_if_needed();page.wait_for_timeout(500);page.screenshot(path=str(dest/f'default-{width}.png'))
-    page.locator('.micro-scene').screenshot(path=str(dest/f'scene-{width}.png'))
+    page.locator('.micro-scene:visible').screenshot(path=str(dest/f'scene-{width}.png'))
     page.get_by_label('Accessory load (W)',exact=True).fill('1000')
     expect(page.locator('#micro-reason')).to_contain_text('Code 7')
     page.locator('#micro-decision').scroll_into_view_if_needed();page.screenshot(path=str(dest/f'inhibited-{width}.png'))
@@ -58,7 +60,7 @@ def test_cluster_controls_inventory_and_help(page,demo_records,live_server):
     page.on('pageerror',lambda error:errors.append(str(error)))
     open_module(page,demo_records,live_server)
     page.get_by_role('button',name='Skip tour',exact=True).click() if page.get_by_role('button',name='Skip tour',exact=True).count() else None
-    cluster=page.locator('.micro-cluster-svg')
+    cluster=page.locator('#micro-cluster .micro-cluster-svg')
     expect(cluster).to_have_attribute('data-engine','on')
     expect(cluster).to_have_attribute('data-speed','30')
     assert page.evaluate("async()=>{const img=new Image();img.src=document.querySelector('.micro-cluster-svg image').getAttribute('href');await img.decode();return img.naturalWidth>1000;}")
@@ -66,7 +68,7 @@ def test_cluster_controls_inventory_and_help(page,demo_records,live_server):
     expect(cluster).to_have_attribute('data-engine','off');expect(cluster).to_have_attribute('data-rpm','0')
     page.locator('#micro-next').click()
     expect(cluster).to_have_attribute('data-starter','true');expect(page.locator('#micro-engine')).to_have_text('Engine STARTING')
-    page.locator('.micro-scene').screenshot(path='test-results/micro-hybrid/starter-cluster.png')
+    page.locator('.micro-scene:visible').screenshot(path='test-results/micro-hybrid/starter-cluster.png')
     page.locator('#micro-next').click();expect(cluster).to_have_attribute('data-engine','on')
     baseline=page.evaluate('window.MicroHybridLab.result.fuelSavedG')
     page.locator('#micro-input-initialFuelL').fill('10')
@@ -87,3 +89,31 @@ def test_cluster_controls_inventory_and_help(page,demo_records,live_server):
     page.locator('#micro-input-initialFuelL').fill('60');expect(cluster).to_have_attribute('data-valid','false')
     expect(page.locator('#micro-next')).to_be_disabled()
     assert not errors
+
+def test_event_controller(page,demo_records,live_server):
+    open_module(page,demo_records,live_server)
+    page.locator('#tour-close').click()
+    page.locator('#ev-mode').select_option('events')
+    page.locator('#micro-input-initialSocPct').fill('60')
+    expect(page.locator('#ev-summary')).to_contain_text('0 restarts')
+    page.locator('#micro-input-initialSocPct').fill('85')
+    page.locator('#micro-input-accessoryLoadW').fill('500')
+    page.locator('#ev-mixed').click()
+    expect(page.locator('#ev-summary')).to_contain_text('3 restarts')
+    page.locator('#ev-jump').select_option(index=3)
+    expect(page.locator('#ev-reading')).to_contain_text('Stop 4')
+    dest=Path('review-evidence/hev-followups/after')
+    dest.mkdir(parents=True,exist_ok=True)
+    page.locator('#ev-output').screenshot(path=str(dest/'event.png'))
+    with page.expect_download() as dl:
+        page.locator('#ev-export').click()
+    dl.value.save_as(dest/'micro-events.json')
+    assert json.loads((dest/'micro-events.json').read_text())['summary']['offTimeS']==52
+    page.locator('#ev-play').click()
+    expect(page.locator('#ev-play')).to_have_text('Pause trace')
+    page.locator('#ev-play').click()
+    page.set_viewport_size({'width':390,'height':950})
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    page.add_script_tag(path='node_modules/axe-core/axe.min.js')
+    issues=page.evaluate("async()=> (await axe.run(document.querySelector('main'),{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}})).violations")
+    assert not issues,issues

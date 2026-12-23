@@ -60,7 +60,7 @@
     [
       "Read the detailed analysis",
       [
-        "The reference solver advances a calculation at time zero as well as later ticks. Cumulative fuel and charging counters include that initial update; energy analysis follows the same updates for consistency. This convention is retained for agreement with the supplied baseline.",
+        "At time zero the counters are zero. Three seconds at 0.1 s contains 30 intervals and 31 samples. Wheel power passes through the final drive, MG2 and inverter. Accessories draw first. Battery terminal power is positive on discharge. Stored power includes charging or discharge losses exactly once. The ceiling limits accepted energy before the SOC update. Unmet braking needs an external brake. Curtailed energy is a storage-side equivalent, never credited to the battery.",
         "Demand and delivery: compare requested wheel power, delivered power and unmet positive demand. If a rating prevents delivery, do not interpret the run as successful target-speed tracking. RMS speed error is a tracking measure, not an efficiency.",
         "Power paths: engine shaft, MG1 electrical, MG2 mechanical and battery power belong to different locations in the conversion chain. Mechanical and electric wheel contributions show how parallel/combined drive share delivery. Positive battery power means discharge; negative means charging.",
         "Road load: rolling resistance, slope and aerodynamic drag are separate forces used in the update. Equivalent wheel torque is derived from delivered power and displayed speed with a protected low-speed denominator. Drive-shaft RPM is derived from wheel speed and the selected ratio; it is not engine RPM.",
@@ -72,7 +72,7 @@
     [
       "Worked verification tests",
       [
-        "Reference check: use All-mode verification at defaults, 30 s and 0.1 s. Expected final speed is about 69.60 km/h, SOC about 60.279%, fuel about 0.07706 L and all charging energy about 0.08269 kWh. These are source-model checks, not physical-road validation.",
+        "Reference check: use All-mode verification at defaults, 30 s and 0.1 s. Expected final speed is about 74.94 km/h, SOC about 60.164%, fuel about 0.07706 L and all charging energy about 0.08052 kWh. These are web regression checks.",
         "Demand-driven clutch test: choose Manual wheel-power demand, starting speed 70 km/h, initial demand 25 kW. With default thresholds the direct path is eligible. Enable a step at 10 s and set the second demand to 65 kW. Inspect the clutch and both wheel-power contributions before and after the step, remembering road speed can also change.",
         "Series route test: choose a starting speed below the direct-drive minimum and a manual positive demand above the electric-preference ceiling, such as 35 kW. Inspect the open clutch, engine/MG1 generation and MG2 traction. Compare with a higher-speed run rather than forcing a mode code.",
         "Fuel constraint test: use manual demand 25 kW at starting speed 70 km/h, initial fuel 0 L, and enable empty-tank shutdown. Engine power and fuel use must be zero. Electrical traction can remain available while SOC is above its lower bound. Try starting SOC at the lower bound to test lack of usable reserve.",
@@ -91,6 +91,11 @@
     ]
   ],
   "signals": {
+    "unmetBrakingKw": "Requested wheel braking still needed after generation.",
+    "batteryTerminalKw": "Power at the battery terminals before internal losses.",
+    "brakingRecoveryKWh": "Energy stored from wheel braking.",
+    "engineChargingKWh": "Energy stored from fuelled generation.",
+    "rejectedEnergyKWh": "Equivalent charge curtailed by storage limits.",
     "targetSpeedKmh": "Requested profile speed, not a promise that available power can achieve it.",
     "actualSpeedKmh": "Calculated longitudinal vehicle speed after the update.",
     "speedErrorKmh": "Target speed minus actual speed.",
@@ -765,7 +770,7 @@
       "min": 0,
       "max": 20,
       "group": "Conversion",
-      "help": "Electrical support load in electric/series/charging allocations.",
+      "help": "DC demand in electric, series, combined, charging and braking modes.",
       "default": 1
     },
     {
@@ -790,12 +795,12 @@
     },
     {
       "key": "regenBatteryMaxKw",
-      "title": "Regenerative charging ceiling",
+      "title": "Battery charging ceiling",
       "unit": "kW",
       "min": 0,
       "max": 300,
       "group": "Conversion",
-      "help": "Upper magnitude of battery charging power during regenerative mode.",
+      "help": "Stored charging limit for braking and engine generation.",
       "default": 35
     },
     {

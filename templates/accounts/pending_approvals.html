@@ -14,12 +14,15 @@
     <tbody>
       {% for account in pending_users %}
       <tr>
-        <td><strong>{{ account.full_name }}</strong><br><span class="text-secondary small">{{ account.email }}</span>{% if account.index_number %}<br><span class="small">{{ account.index_number }} · {{ account.get_qualification_display }}</span>{% endif %}{% if account.registration_academics %}<br><span class="small">{{ account.registration_academics.faculty }} · {{ account.registration_academics.department }}{% if account.registration_academics.programme %}<br>{{ account.registration_academics.programme }}{% endif %}</span>{% if account.registration_academics.department_confirmation_required %}<br><strong class="small">Confirm programme department during academic setup.</strong>{% endif %}{% endif %}</td>
+        <td><strong>{{ account.full_name }}</strong><br><span class="text-secondary small">{{ account.email }}</span>{% if account.index_number %}<br><span class="small">{{ account.index_number }} · {{ account.get_qualification_display }}</span>{% endif %}{% if account.registration_academics %}<br><span class="small">{{ account.registration_academics.faculty }} · {{ account.registration_academics.department }}{% if account.registration_academics.programme %}<br>{{ account.registration_academics.programme }} · {{ account.registration_academics.award }} {{ account.registration_academics.staff_id }}{% endif %}</span>{% if account.registration_academics.department_confirmation_required %}<br><strong class="small">Confirm programme department during academic setup.</strong>{% endif %}{% endif %}</td>
         <td>{{ account.get_role_display }}<br><span class="badge text-bg-light">{{ account.get_approval_status_display }}</span>{% if account.onboarding_draft.programme_needs_review %}<br><strong>Programme needs review</strong>{% endif %}</td>
         <td>{{ account.date_joined|date:"j M Y, H:i" }}</td>
         <td class="text-end">
-          <div class="d-flex justify-content-end gap-2">
-            <form method="post" action="{% url 'accounts:approve_account' account.pk %}">{% csrf_token %}<button class="btn btn-sm btn-success" type="submit">{% if account.approval_status == 'ACADEMIC_SETUP' %}Resume setup{% else %}Start setup{% endif %}</button></form>
+          <div class="d-flex flex-wrap justify-content-end gap-2">
+            {% if account.registration_academics.award and account.approval_status == 'PENDING' %}
+            <form method="post" action="{% url 'accounts:approve_account' account.pk %}">{% csrf_token %}<button name="action" value="approve" class="btn btn-sm btn-success">Approve</button></form>
+            {% elif not account.registration_academics.programme or not account.registration_academics.award %}<span class="small">Academic details require review</span>{% endif %}
+            <form method="post" action="{% url 'accounts:approve_account' account.pk %}">{% csrf_token %}<button class="btn btn-sm btn-success" type="submit">{% if account.approval_status == 'ACADEMIC_SETUP' %}Resume setup{% elif account.registration_academics.award %}Correct details{% else %}Start setup{% endif %}</button></form>
             <form method="post" action="{% url 'accounts:reject_account' account.pk %}">{% csrf_token %}<button class="btn btn-sm btn-outline-danger" type="submit">Reject</button></form>
           </div>
         </td>

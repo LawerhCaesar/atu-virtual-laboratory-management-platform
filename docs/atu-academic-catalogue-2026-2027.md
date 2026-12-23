@@ -1,5 +1,9 @@
 # ATU academic choices for account creation
 
+See the [current web corrections and results](hev-registration-followups.md) for the revised behaviour and checks.
+
+## Historical baseline before the corrections
+
 Reviewed: 21 November 2026. Academic year: 2026/2027.
 
 This catalogue contains 5 faculties/schools, 17 departments and 67 distinct HND/BTech/MTech programme titles. Delivery sessions and straight-degree/top-up routes are consolidated where the award title is the same. It supports laboratory account requests, not applications for admission to ATU.

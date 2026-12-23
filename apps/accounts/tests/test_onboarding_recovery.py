@@ -73,9 +73,9 @@ def test_import_twice_preserves_existing_affiliations():
     counts=(Faculty.objects.count(),Department.objects.count(),Programme.objects.count())
     call_command('import_atu_catalogue',apply=True,stdout=StringIO())
     assert counts==(Faculty.objects.count(),Department.objects.count(),Programme.objects.count())
-    assert counts[0]==5 and counts[2]>50
+    assert counts[0]==6 and counts[2]>50
 
-def test_duplicate_registration_returns_same_neutral_receipt(client):
+def test_duplicate_registration_returns_same_neutral_receipt(client,catalogue):
     first=client.post(reverse('accounts:register'),registration_payload())
     second=client.post(reverse('accounts:register'),registration_payload())
     assert first.templates[0].name == second.templates[0].name, getattr(second.context.get("form"), "errors", None)

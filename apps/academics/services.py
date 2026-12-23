@@ -32,7 +32,7 @@ def complete_academic_setup(*, user, configured_by, profile_form):
         actor=configured_by,
         action="ACADEMIC_SETUP_COMPLETED",
         target=user,
-        metadata={"profile_id": profile.pk},
+        metadata={"profile_id": profile.pk, "reason":profile_form.cleaned_data.get("reason",""), "programme_id":profile.programme_id},
     )
     return profile
 

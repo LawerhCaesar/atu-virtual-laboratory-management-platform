@@ -10,7 +10,8 @@
     {% include "includes/form_fields.html" %}
     <p id="registration-index-status" class="small text-secondary" role="status" aria-live="polite"></p>
     <p id="registration-programme-status" class="small text-secondary" role="status" aria-live="polite"></p>
-    <button class="btn btn-primary" type="submit">Submit registration</button>
+    {% if academic_catalogue.programmes %}<button class="btn btn-primary" type="submit">Submit registration</button>
+    {% else %}<div class="alert alert-warning" role="alert">The programme catalogue is unavailable. Your request has not been submitted. <button class="btn btn-outline-primary" type="submit" name="retry" value="1" formnovalidate>Retry catalogue</button></div>{% endif %}
   </form>
   <p class="small text-secondary mt-3">Programme choices checked against ATU’s 2026/2027 listings. <a href="https://atu.edu.gh/available-programmes/" target="_blank" rel="noopener">View ATU’s official programmes</a>.</p>
 </div>

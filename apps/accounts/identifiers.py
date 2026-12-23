@@ -10,6 +10,10 @@ def normalise_index(value):
 
 
 def validate_student_index(value, qualification):
+    if qualification in {"DIP", "TECH", "MSC"}:
+        if not re.fullmatch(r"[A-Z0-9]{9}", value or ""):
+            raise ValidationError("Enter your nine-character academic index.")
+        return
     suffix = INDEX_SUFFIXES.get(qualification)
     if not suffix:
         raise ValidationError("Select HND, BTECH or MTECH before entering your index number.")
