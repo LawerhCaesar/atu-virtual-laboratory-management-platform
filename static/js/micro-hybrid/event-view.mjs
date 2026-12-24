@@ -1,5 +1,5 @@
 import { simulateEvents, standardStop, codes } from './events.mjs';
-import { createCluster } from './cluster.mjs';
+import { createCluster, readyState, playbackTimer } from './cluster.mjs';
 
 export function eventView(root, reset) {
   const $ = (id) => document.getElementById('ev-' + id);
@@ -11,20 +11,27 @@ export function eventView(root, reset) {
     $('cluster'),
     new URL('../../images/micro-hybrid/genesis-cluster.jpg', import.meta.url).href,
   );
-  let result, settings, cues, timer;
+  let result, settings, cues;
+  const timer = playbackTimer();
   function pause() {
-    clearInterval(timer);
-    timer = null;
+    timer.pause();
     $('play').textContent = 'Play trace';
   }
   $('play').onclick = () => {
-    if (timer) {
+    if (timer.running) {
       pause();
       return;
     }
-    if (+cursor.value === +cursor.max) cursor.value = 0;
+    if (+cursor.value === +cursor.max) {
+      cursor.value = -1;
+      draw();
+    }
+    if (+cursor.value < 0) {
+      cursor.value = 0;
+      draw();
+    }
     $('play').textContent = 'Pause trace';
-    timer = setInterval(() => {
+    timer.start(() => {
       cursor.stepUp();
       draw();
       if (+cursor.value === +cursor.max) pause();
@@ -87,17 +94,28 @@ export function eventView(root, reset) {
   function draw() {
     if (!result) return;
     const e = result.events[+cursor.value];
-    if (e) $('jump').selectedIndex = e.stop - 1;
-    $('prev').disabled = +cursor.value === 0;
-    $('next').disabled = +cursor.value === result.events.length - 1;
-    $('play').disabled = !e;
+    const empty = !result.events.length;
+    $('jump').selectedIndex = e ? e.stop : 0;
+    $('prev').disabled = !e;
+    $('next').disabled = empty || +cursor.value === result.events.length - 1;
+    $('play').disabled = empty;
+    cursor.disabled = empty;
+    $('marker').style.visibility = e ? 'visible' : 'hidden';
+    const usedG = e?.hybridG ?? result.events[0]?.hybridG ?? settings.movingFuelG;
+    const fuel = Math.max(0, settings.initialFuelL - usedG / (1000 * settings.fuelDensityKgPerL));
     if (!e) {
-      cluster.clear();
-      $('reading').textContent = 'No stops scheduled.';
+      cluster.update(readyState({
+        socPct: settings.initialSocPct,
+        voltageV: settings.batteryNominalVoltageV,
+        projectedFuelL: fuel,
+        projectedFuelPct: (100 * fuel) / settings.fuelCapacityL,
+      }));
+      cluster.setIndicators({ starter: 'off', engine: 'off' });
+      $('reading').textContent = 'Ready · 0 km/h · 0 rpm · Engine OFF · Starter inactive' +
+        (empty ? ' · No stops scheduled.' : '');
       return;
     }
     const off = ['Engine off', 'Protection', 'Cranking blocked'].includes(e.state);
-    const fuel = Math.max(0, settings.initialFuelL - e.hybridG / (1000 * settings.fuelDensityKgPerL));
     cluster.update({
       ...e,
       off,
@@ -200,9 +218,9 @@ export function eventView(root, reset) {
       s.rechargeEquivalentG.toFixed(3) +
       ' g recharge equivalent';
     cursor.max = Math.max(0, result.events.length - 1);
-    cursor.value = 0;
+    cursor.value = -1;
     const list = $('jump');
-    list.replaceChildren();
+    list.replaceChildren(new Option('Ready', '-1'));
     result.events.forEach((e, i) => {
       if (e.state === 'Eligibility check')
         list.add(

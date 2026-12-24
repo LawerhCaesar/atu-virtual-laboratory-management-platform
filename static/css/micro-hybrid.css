@@ -17,3 +17,4 @@
 #ev-rows label{font-size:.87rem;font-weight:600}
 #ev-panel{min-width:0}
 #ev-panel [hidden],#micro-hybrid [hidden]{display:none!important}
+#micro-hybrid .micro-cluster-svg[data-ready="true"] .micro-cluster-needle { transition: none; }

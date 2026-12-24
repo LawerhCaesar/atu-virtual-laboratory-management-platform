@@ -1,0 +1,21 @@
+{# Reserve the same space as the interactive cluster while its module loads. #}
+<svg viewBox="0 0 1200 620" role="img" aria-label="Ready · 0 km/h · 0 rpm · Engine OFF · Starter inactive"
+     fill="#eff8ff" text-anchor="middle" font-size="32">
+  <rect width="1200" height="620" fill="#050b12"/>
+  {% for dial in "LR" %}
+    <g transform="translate({% if dial == "L" %}270{% else %}930{% endif %} 278)">
+      <circle r="180" fill="#09131f" stroke="#547383" stroke-width="6"/>
+      <g transform="rotate(135)">
+        <path d="M153 0H169" stroke="white" stroke-width="3"/>
+        <path d="M-18 4L145 0L-18 -4Z" fill="#e4b476"/>
+      </g>
+      <circle r="12" fill="#b8c7cf"/>
+      <text x="-93" y="100" font-size="21">0</text>
+      <text y="42">0</text>
+      <text y="70" font-size="19">{% if dial == "L" %}km/h{% else %}rpm{% endif %}</text>
+    </g>
+  {% endfor %}
+  <text x="600" y="235">Ready</text>
+  <text x="600" y="290">Engine OFF</text>
+  <text x="600" y="345">Starter inactive</text>
+</svg>

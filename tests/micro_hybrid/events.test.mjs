@@ -58,3 +58,46 @@ test('held requests and protection', () => {
     if (change === 'load') assert.ok(r.events.some((e) => e.code === 10));
   }
 });
+
+test('Ready never enters the exported trace or changes fuel and protection checkpoints', () => {
+  const settings = {...DEFAULTS, initialSocPct:85, minimumStopTimeS:6, accessoryLoadW:500, movingFuelG:500};
+  const six = (initialSocPct) => simulateEvents({...settings, initialSocPct}, Array(6).fill(standardStop));
+  const {events, summary:s} = six(85);
+  assert.equal(events[0].state, 'Running');
+  assert.equal(events[0].timeS, 0);
+  assert.deepEqual([s.conventionalG.toFixed(2), s.hybridG.toFixed(2), s.savingG.toFixed(2),
+    s.offTimeS, s.socPct.toFixed(3)], ['532.40','518.37','14.03',180,'81.429']);
+  assert.equal(six(60).summary.offTimeS, 0);
+  assert.equal(six(61).summary.socPct.toFixed(3), '60.405');
+  const stops = [3,7,15,30].map(d => ({...standardStop, durationS:d, forecastS:d}));
+  const mixed = simulateEvents(settings, stops).summary;
+  assert.deepEqual([mixed.restarts,mixed.offTimeS,mixed.savingG.toFixed(3)], [3,52,'3.195']);
+  Object.assign(stops[3], {change:'load',changeS:10,newLoadW:1000});
+  const protection = simulateEvents(settings, stops);
+  assert.equal(protection.events.find(e => e.code === 10).timeS,35);
+  assert.equal(protection.summary.offTimeS,32);
+  assert.equal(protection.summary.savingG.toFixed(3),'1.185');
+});
+
+test('paused or replaced timers cannot deliver stale frames', async (t) => {
+  const {playbackTimer, readyState} = await import('../../static/js/micro-hybrid/cluster.mjs');
+  const callbacks = [];
+  t.mock.method(globalThis, 'setInterval', fn => callbacks.push(fn));
+  t.mock.method(globalThis, 'clearInterval', () => {});
+  const timer = playbackTimer();
+  let shown;
+  const play = () => timer.start(() => { shown = {speedKmh:40, rpm:1800}; }, 500);
+  play();
+  callbacks[0]();
+  timer.pause();
+  assert.deepEqual(shown, {speedKmh:40, rpm:1800});
+  shown = readyState({...shown, starter:true, socPct:85, projectedFuelL:19});
+  callbacks[0]();
+  play();
+  play();
+  callbacks[1]();
+  assert.deepEqual([shown.ready,shown.speedKmh,shown.rpm,shown.starter,shown.socPct,shown.projectedFuelL],
+    [true,0,0,false,85,19]);
+  callbacks[2]();
+  assert.equal(shown.rpm,1800);
+});
