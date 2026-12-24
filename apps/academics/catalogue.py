@@ -9,70 +9,58 @@ def registration_catalogue():
     return json.loads((Path(__file__).parent / "data/atu_catalogue_2026_2027.json").read_text())
 
 
-def selection_snapshot(faculty_id, department_id, programme_id=""):
-    catalogue = registration_catalogue()
-    faculty = next(f for f in catalogue["faculties"] if f["id"] == faculty_id)
-    department = next(d for d in catalogue["departments"] if d["id"] == department_id)
-    programme = next((p for p in catalogue["programmes"] if p["id"] == programme_id), None)
-    return {
-        "faculty_id": faculty_id, "department_id": department_id,
-        "programme_id": programme_id or "", "faculty": faculty["name"],
-        "department": department["name"], "programme": programme["name"] if programme else "",
-        "catalogue_reviewed_on": programme.get("checked_on", catalogue["reviewed_on"]) if programme else catalogue["reviewed_on"],
-        "department_confirmation_required": bool(programme and not programme["department_confirmed"]),
-    }
+def available_catalogue():
+    """Intersect the active database rows with reviewed, unchanged relationships."""
+    from .models import Programme
+    data = registration_catalogue()
+    faculties = {f["id"]: f for f in data["faculties"]}
+    departments = {d["id"]: d for d in data["departments"]}
+    rows = {p.catalogue_id: p for p in Programme.objects.filter(
+        available_for_registration=True, catalogue_id__isnull=False
+    ).select_related("department__faculty", "school")}
+    choices = []
+    for item in data["programmes"] + data.get("additional_programmes", []):
+        p = rows.get(item["id"])
+        if not p or p.name != item["name"] or p.award != item["qualification"]:
+            continue
+        if item.get("school_direct"):
+            if p.department_id or not p.school_id:
+                continue
+            faculty = p.school
+        elif item["department_confirmed"] and p.department_id and not p.school_id:
+            if p.department.name != departments[item["department"]]["name"]:
+                continue
+            faculty = p.department.faculty
+        else:
+            continue
+        if faculty.name == faculties[item["faculty"]]["name"]:
+            choices.append(dict(id=item["id"], name=p.name, department=item["department"] or "",
+                                faculty=item["faculty"], pk=p.pk, faculty_pk=faculty.pk,
+                                department_pk=p.department_id, award=p.award,
+                                qualification={"DIPLOMA":"DIP","TECHNICIAN":"TECH"}.get(p.award,p.award),
+                                checked_on=str(p.source_checked_on)))
+    return {"faculties":[f for f in faculties.values() if any(p["faculty"]==f["id"] for p in choices)],
+            "departments":[d for d in departments.values() if any(p["department"]==d["id"] for p in choices)],
+            "programmes":choices}
 
 
-def prepare_requested_structure(user):
-    """Run only inside the administrator's approval transaction, never on GET.
-
-    Add the requested verified structure without renaming existing records.
-    Unconfirmed programme associations remain for the administrator to configure.
-    """
-    from .models import Department, Faculty, Programme
-    request = user.registration_academics
-    if not request:
-        return {}
-    try:
-        selection = selection_snapshot(request["faculty_id"], request["department_id"], request.get("programme_id"))
-    except (KeyError, StopIteration):
-        return {}
-    faculty, _ = Faculty.objects.get_or_create(
-        name=selection["faculty"], defaults={"code": "ATU-" + request["faculty_id"][:16].upper()},
-    )
-    department, _ = Department.objects.get_or_create(
-        faculty=faculty, name=selection["department"],
-        defaults={"code": "ATU-" + request["department_id"][:16].upper()},
-    )
-    result = {"faculty": faculty.pk, "department": department.pk}
-    if selection["programme"] and not selection["department_confirmation_required"]:
-        import hashlib
-        code = "ATU-" + hashlib.sha256(request["programme_id"].encode()).hexdigest()[:16].upper()
-        programme, _ = Programme.objects.get_or_create(
-            department=department, name=selection["programme"], defaults={"code": code},
-        )
-        result["programme"] = programme.pk
-    return result
+def selection_snapshot(faculty_id, department_id, programme_id, catalogue=None):
+    data = catalogue or available_catalogue()
+    p = next(p for p in data["programmes"] if (p["faculty"], p["department"], p["id"]) ==
+             (faculty_id, department_id, programme_id))
+    return dict(faculty_id=faculty_id, department_id=department_id, programme_id=programme_id,
+                faculty=next(f["name"] for f in data["faculties"] if f["id"]==faculty_id),
+                department=next((d["name"] for d in data["departments"] if d["id"]==department_id),""),
+                programme=p["name"], award=p["award"], catalogue_reviewed_on=p["checked_on"],
+                department_confirmation_required=False)
 
 
 def requested_structure_initial(user):
-    """Prefill only records already available for an administrator to confirm."""
-    from .models import Department, Faculty, Programme
-    selection = user.registration_academics
-    if not selection:
-        return {}
-    faculty = Faculty.objects.filter(name=selection.get("faculty")).first()
-    if not faculty:
-        return {}
-    department = Department.objects.filter(faculty=faculty, name=selection.get("department")).first()
-    if not department:
-        return {"faculty": faculty.pk}
-    initial = {"faculty": faculty.pk, "department": department.pk}
-    if not selection.get("department_confirmation_required"):
-        programme = Programme.objects.filter(department=department, name=selection.get("programme")).first()
-        if programme:
-            initial["programme"] = programme.pk
-    return initial
+    req = user.registration_academics or {}
+    for p in available_catalogue()["programmes"]:
+        if (p["faculty"],p["department"],p["id"]) == (req.get("faculty_id"),req.get("department_id"),req.get("programme_id")):
+            return dict(faculty=p["faculty_pk"],department=p["department_pk"],programme=p["pk"])
+    return {}
 
 
 def validate_catalogue(data):
@@ -95,6 +83,8 @@ def validate_catalogue(data):
             url = urlsplit(data['sources'][source])
             if url.scheme != 'https' or url.hostname != 'atu.edu.gh':
                 raise ValueError('Catalogue source must be an official ATU HTTPS page.')
+        if programme.get('school_direct') and (programme['department'] or programme['faculty'] not in faculties):
+            raise ValueError('Invalid direct school assignment.')
         if programme['department_confirmed']:
             department = departments.get(programme['department'])
             if not department or department['faculty'] != programme['faculty']:

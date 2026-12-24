@@ -49,6 +49,10 @@
     {
       "id": "business",
       "name": "ATU Business School"
+    },
+    {
+      "id": "graduate",
+      "name": "ATU Graduate School"
     }
   ],
   "departments": [
@@ -983,12 +987,15 @@
       "name": "MTech Data Science and Industrial Analytics",
       "qualification": "MTECH",
       "department": null,
-      "faculty": "applied-sciences",
+      "faculty": "graduate",
       "aliases": [],
       "sources": [
+        "graduate_current",
         "admissions_2026"
       ],
-      "department_confirmed": false
+      "department_confirmed": false,
+      "school_direct": true,
+      "checked_on": "2026-12-23"
     },
     {
       "id": "mtech-fashion-production-management",
@@ -1085,29 +1092,33 @@
       "id": "mtech-automotive-engineering",
       "name": "MTech Automotive Engineering",
       "qualification": "MTECH",
-      "department": "mechanical",
-      "faculty": "engineering",
+      "department": null,
+      "faculty": "graduate",
       "aliases": [],
       "sources": [
+        "graduate_current",
         "admissions_2026",
         "mechanical"
       ],
       "department_confirmed": false,
-      "mapping_note": "Subject-based association; final department confirmation is required."
+      "school_direct": true,
+      "checked_on": "2026-12-23"
     },
     {
       "id": "mtech-plant-maintenance-engineering",
       "name": "MTech Plant Maintenance Engineering",
       "qualification": "MTECH",
-      "department": "mechanical",
-      "faculty": "engineering",
+      "department": null,
+      "faculty": "graduate",
       "aliases": [],
       "sources": [
+        "graduate_current",
         "admissions_2026",
         "mechanical"
       ],
       "department_confirmed": false,
-      "mapping_note": "Subject-based association; final department confirmation is required."
+      "school_direct": true,
+      "checked_on": "2026-12-23"
     },
     {
       "id": "mtech-medical-laboratory-science-medical-microbiology",
@@ -1140,78 +1151,84 @@
       "name": "MTech Entrepreneurship & Electronic Business",
       "qualification": "MTECH",
       "department": null,
-      "faculty": null,
+      "faculty": "graduate",
       "department_confirmed": false,
       "sources": [
         "special_december"
       ],
-      "checked_on": "2026-12-21",
-      "official_programme_code": null
+      "checked_on": "2026-12-23",
+      "official_programme_code": null,
+      "school_direct": true
     },
     {
       "id": "mtech-computer-science",
       "name": "MTech Computer Science",
       "qualification": "MTECH",
       "department": null,
-      "faculty": null,
+      "faculty": "graduate",
       "department_confirmed": false,
       "sources": [
         "special_december"
       ],
-      "checked_on": "2026-12-21",
-      "official_programme_code": null
+      "checked_on": "2026-12-23",
+      "official_programme_code": null,
+      "school_direct": true
     },
     {
       "id": "mtech-laboratory-quality-assurance-and-risk-management",
       "name": "MTech Laboratory Quality Assurance and Risk Management",
       "qualification": "MTECH",
       "department": null,
-      "faculty": null,
+      "faculty": "graduate",
       "department_confirmed": false,
       "sources": [
         "graduate_current"
       ],
-      "checked_on": "2026-12-21",
-      "official_programme_code": null
+      "checked_on": "2026-12-23",
+      "official_programme_code": null,
+      "school_direct": true
     },
     {
       "id": "mtech-medical-laboratory-science-chemical-pathology",
       "name": "MTech Medical Laboratory Science (Chemical Pathology)",
       "qualification": "MTECH",
       "department": null,
-      "faculty": null,
+      "faculty": "graduate",
       "department_confirmed": false,
       "sources": [
         "graduate_current"
       ],
-      "checked_on": "2026-12-21",
-      "official_programme_code": null
+      "checked_on": "2026-12-23",
+      "official_programme_code": null,
+      "school_direct": true
     },
     {
       "id": "mtech-medical-laboratory-science-haematology-and-transfusion-science",
       "name": "MTech Medical Laboratory Science (Haematology and Transfusion Science)",
       "qualification": "MTECH",
       "department": null,
-      "faculty": null,
+      "faculty": "graduate",
       "department_confirmed": false,
       "sources": [
         "graduate_current"
       ],
-      "checked_on": "2026-12-21",
-      "official_programme_code": null
+      "checked_on": "2026-12-23",
+      "official_programme_code": null,
+      "school_direct": true
     },
     {
       "id": "mtech-medical-laboratory-science-histopathology-and-cytopathology",
       "name": "MTech Medical Laboratory Science (Histopathology and Cytopathology)",
       "qualification": "MTECH",
       "department": null,
-      "faculty": null,
+      "faculty": "graduate",
       "department_confirmed": false,
       "sources": [
         "graduate_current"
       ],
-      "checked_on": "2026-12-21",
-      "official_programme_code": null
+      "checked_on": "2026-12-23",
+      "official_programme_code": null,
+      "school_direct": true
     }
   ],
   "other_awards": [
@@ -1335,78 +1352,89 @@
       "name": "MSc Marketing Strategy and Innovation",
       "qualification": "MSC",
       "department": null,
-      "faculty": null,
+      "faculty": "graduate",
       "department_confirmed": false,
       "sources": [
+        "graduate_current",
         "admissions_2026"
       ],
-      "checked_on": "2026-12-21",
-      "official_programme_code": null
+      "checked_on": "2026-12-23",
+      "official_programme_code": null,
+      "school_direct": true
     },
     {
       "id": "msc-procurement-supply-chain-management",
       "name": "MSc Procurement & Supply Chain Management",
       "qualification": "MSC",
       "department": null,
-      "faculty": null,
+      "faculty": "graduate",
       "department_confirmed": false,
       "sources": [
+        "graduate_current",
         "admissions_2026"
       ],
-      "checked_on": "2026-12-21",
-      "official_programme_code": null
+      "checked_on": "2026-12-23",
+      "official_programme_code": null,
+      "school_direct": true
     },
     {
       "id": "msc-applied-accounting-and-finance",
       "name": "MSc Applied Accounting and Finance",
       "qualification": "MSC",
       "department": null,
-      "faculty": null,
+      "faculty": "graduate",
       "department_confirmed": false,
       "sources": [
+        "graduate_current",
         "admissions_2026"
       ],
-      "checked_on": "2026-12-21",
-      "official_programme_code": null
+      "checked_on": "2026-12-23",
+      "official_programme_code": null,
+      "school_direct": true
     },
     {
       "id": "msc-financial-analytics",
       "name": "MSc Financial Analytics",
       "qualification": "MSC",
       "department": null,
-      "faculty": null,
+      "faculty": "graduate",
       "department_confirmed": false,
       "sources": [
+        "graduate_current",
         "admissions_2026"
       ],
-      "checked_on": "2026-12-21",
-      "official_programme_code": null
+      "checked_on": "2026-12-23",
+      "official_programme_code": null,
+      "school_direct": true
     },
     {
       "id": "msc-logistics-and-transport-management",
       "name": "MSc Logistics and Transport Management",
       "qualification": "MSC",
       "department": null,
-      "faculty": null,
+      "faculty": "graduate",
       "department_confirmed": false,
       "sources": [
+        "graduate_current",
         "admissions_2026"
       ],
-      "checked_on": "2026-12-21",
-      "official_programme_code": null
+      "checked_on": "2026-12-23",
+      "official_programme_code": null,
+      "school_direct": true
     },
     {
       "id": "msc-applied-artificial-intelligence-decision-analytics",
       "name": "MSc Applied Artificial Intelligence & Decision Analytics",
       "qualification": "MSC",
       "department": null,
-      "faculty": null,
+      "faculty": "graduate",
       "department_confirmed": false,
       "sources": [
         "graduate_current"
       ],
-      "checked_on": "2026-12-21",
-      "official_programme_code": null
+      "checked_on": "2026-12-23",
+      "official_programme_code": null,
+      "school_direct": true
     },
     {
       "id": "bsc-economics-and-finance",
@@ -1438,13 +1466,14 @@
       "id": "diploma-in-computerized-accounting",
       "name": "Diploma in Computerized Accounting",
       "qualification": "DIPLOMA",
-      "department": null,
-      "faculty": null,
-      "department_confirmed": false,
+      "department": "accounting",
+      "faculty": "business",
+      "department_confirmed": true,
       "sources": [
+        "engineering_report",
         "diploma_current"
       ],
-      "checked_on": "2026-12-21",
+      "checked_on": "2026-12-23",
       "official_programme_code": null
     },
     {
@@ -1464,26 +1493,28 @@
       "id": "diploma-in-public-relations",
       "name": "Diploma in Public Relations",
       "qualification": "DIPLOMA",
-      "department": null,
-      "faculty": null,
-      "department_confirmed": false,
+      "department": "liberal",
+      "faculty": "applied-arts",
+      "department_confirmed": true,
       "sources": [
+        "liberal",
         "diploma_current"
       ],
-      "checked_on": "2026-12-21",
+      "checked_on": "2026-12-23",
       "official_programme_code": null
     },
     {
       "id": "diploma-in-marketing",
       "name": "Diploma in Marketing",
       "qualification": "DIPLOMA",
-      "department": null,
-      "faculty": null,
-      "department_confirmed": false,
+      "department": "marketing",
+      "faculty": "business",
+      "department_confirmed": true,
       "sources": [
+        "marketing",
         "diploma_current"
       ],
-      "checked_on": "2026-12-21",
+      "checked_on": "2026-12-23",
       "official_programme_code": null
     },
     {
@@ -1594,26 +1625,28 @@
       "id": "mechanical-engineering-technician-met-part-i-ii",
       "name": "Mechanical Engineering Technician (MET) Part I & II",
       "qualification": "TECHNICIAN",
-      "department": null,
-      "faculty": null,
-      "department_confirmed": false,
+      "department": "mechanical",
+      "faculty": "engineering",
+      "department_confirmed": true,
       "sources": [
+        "mechanical",
         "admissions_2026"
       ],
-      "checked_on": "2026-12-21",
+      "checked_on": "2026-12-23",
       "official_programme_code": null
     },
     {
       "id": "motor-vehicle-technician-mvt-part-i-ii",
       "name": "Motor Vehicle Technician (MVT) Part I & II",
       "qualification": "TECHNICIAN",
-      "department": null,
-      "faculty": null,
-      "department_confirmed": false,
+      "department": "mechanical",
+      "faculty": "engineering",
+      "department_confirmed": true,
       "sources": [
+        "mechanical",
         "admissions_2026"
       ],
-      "checked_on": "2026-12-21",
+      "checked_on": "2026-12-23",
       "official_programme_code": null
     },
     {

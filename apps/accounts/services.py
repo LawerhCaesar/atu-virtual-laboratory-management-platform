@@ -20,8 +20,6 @@ def approve_for_academic_setup(*, user, reviewer):
         return user
     if user.approval_status != User.ApprovalStatus.PENDING:
         raise ValueError("Only pending accounts can be approved.")
-    from apps.academics.catalogue import prepare_requested_structure
-    prepare_requested_structure(user)
     user.approval_status = User.ApprovalStatus.ACADEMIC_SETUP
     user.reviewed_by = reviewer
     user.reviewed_at = timezone.now()
@@ -101,3 +99,21 @@ def change_account_availability(*, user, administrator, action, reason):
     user.save(update_fields=["approval_status", "is_active", "session_revision", "reviewed_by", "reviewed_at"])
     record_event(actor=administrator, action=event, target=user, metadata={"reason": reason.strip(), "role": user.role})
     return user
+
+
+@transaction.atomic
+def approve_submitted(*, user, reviewer):
+    from apps.academics.catalogue import requested_structure_initial
+    from apps.academics.forms import AcademicSetupForm
+    from apps.academics.services import complete_academic_setup
+
+    user = User.objects.select_for_update().get(pk=user.pk)
+    if user.approval_status != User.ApprovalStatus.PENDING or not user.registration_academics.get("award"):
+        raise ValueError("Review the original application in academic setup.")
+    data = requested_structure_initial(user)
+    data["student_or_staff_id"] = user.index_number or user.registration_academics.get("staff_id")
+    form = AcademicSetupForm(data, user=user)
+    if not form.is_valid():
+        raise ValueError("Review the affiliation and academic ID before approval.")
+    approve_for_academic_setup(user=user, reviewer=reviewer)
+    return complete_academic_setup(user=user, configured_by=reviewer, profile_form=form)

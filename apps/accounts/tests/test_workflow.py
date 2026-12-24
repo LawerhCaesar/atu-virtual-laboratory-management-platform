@@ -23,16 +23,10 @@ def administrator():
 @pytest.fixture
 def academic_structure():
     faculty = Faculty.objects.create(name="Faculty of Engineering", code="ENG")
-    department = Department.objects.create(
-        faculty=faculty,
-        name="Automotive Engineering Department",
-        code="AUTO",
-    )
-    programme = Programme.objects.create(
-        department=department,
-        name="MTech Automotive Engineering",
-        code="MTECH-AUTO",
-    )
+    from django.core.management import call_command
+    call_command("import_atu_catalogue", apply=True)
+    programme = Programme.objects.get(catalogue_id="mtech-food-and-bioprocess-engineering")
+    department = programme.department
     return faculty, department, programme
 
 
@@ -44,7 +38,7 @@ def registration_payload(**overrides):
         "qualification": "MTECH",
         "faculty": "engineering",
         "department": "mechanical",
-        "programme": "mtech-automotive-engineering",
+        "programme": "mtech-food-and-bioprocess-engineering",
         "index_number": "01181429M",
         "password1": "SafePassword!238",
         "password2": "SafePassword!238",
@@ -53,7 +47,7 @@ def registration_payload(**overrides):
     return data
 
 
-def test_public_registration_creates_pending_account_and_audit_event(client):
+def test_public_registration_creates_pending_account_and_audit_event(client,catalogue):
     response = client.post(reverse("accounts:register"), registration_payload())
 
     assert response.status_code == 200
@@ -75,7 +69,7 @@ def test_public_registration_rejects_administrator_role(client):
     assert "Select a valid choice" in response.content.decode()
 
 
-def test_email_is_normalised_for_registration_and_sign_in(client):
+def test_email_is_normalised_for_registration_and_sign_in(client,catalogue):
     payload = registration_payload(email="Ama.Mensah@EXAMPLE.EDU")
     client.post(reverse("accounts:register"), payload)
     user = User.objects.get()

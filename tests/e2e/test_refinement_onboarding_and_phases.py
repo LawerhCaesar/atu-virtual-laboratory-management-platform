@@ -61,12 +61,12 @@ def test_admin_can_defer_and_resume_with_searchable_catalogue(page,live_server,d
     # Select by visible text rather than depending on seed-specific internal IDs/codes.
     department=page.locator('#id_department option').filter(has_text='Mechanical Engineering').first.get_attribute('value')
     page.locator('#id_department').select_option(department)
-    page.locator('#programme-search').fill('Food and Bioprocess')
-    expect(page.locator('#catalogue-status')).to_contain_text('1 matching programmes')
+    expect(page.locator('#programme-search')).to_have_count(0)
+    expect(page.locator('#catalogue-status')).to_contain_text('matching programmes')
     page.locator('#id_student_or_staff_id').fill('SYNTHETIC-ONBOARDING')
     programme=page.locator('#id_programme option').filter(has_text='Food and Bioprocess').first.get_attribute('value')
     page.locator('#id_programme').select_option(programme)
-    page.locator('#programme-search').press('Enter');user.refresh_from_db();assert user.approval_status=='ACADEMIC_SETUP'
+    user.refresh_from_db();assert user.approval_status=='ACADEMIC_SETUP'
     page.locator('[name=programme_needs_review]').check();page.get_by_role('button',name='Save draft / defer',exact=True).click()
     expect(page.get_by_role('button',name='Resume setup',exact=True)).to_be_visible()
     page.get_by_role('button',name='Resume setup',exact=True).click();expect(page.locator('#id_student_or_staff_id')).to_have_value('SYNTHETIC-ONBOARDING')

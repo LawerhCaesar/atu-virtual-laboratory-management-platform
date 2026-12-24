@@ -1,3 +1,4 @@
+from django.core.exceptions import ValidationError
 from django.contrib import messages
 from django.contrib.auth import logout
 from django.contrib.auth.views import LoginView, PasswordChangeView
@@ -30,7 +31,10 @@ def register(request):
         return redirect("accounts:access")
     initial = {"role": WORKSPACES[hint]["role"]} if hint in {"student", "lecturer"} else {}
     form = RegistrationForm(request.POST or None, initial=initial)
-    if request.method == "POST":
+    if request.POST.get("retry"):
+        form = RegistrationForm(initial={k:request.POST.get(k,"") for k in form.fields if not k.startswith("password")})
+        valid = False
+    elif request.method == "POST":
         valid = form.is_valid()
         # Never disclose whether an email/index has a pending, active or rejected identity.
         duplicate = False
@@ -54,8 +58,7 @@ def register(request):
             return render(request, "accounts/registration_complete.html")
         else:
             return render(request, "accounts/registration_complete.html", {"registered_user": user})
-    from apps.academics.catalogue import registration_catalogue
-    return render(request, "accounts/register.html", {"form": form, "academic_catalogue": registration_catalogue(), "workspace": hint, "selected_workspace": WORKSPACES.get(hint)})
+    return render(request, "accounts/register.html", {"form": form, "academic_catalogue": form.catalogue, "workspace": hint, "selected_workspace": WORKSPACES.get(hint)})
 
 
 class PlatformLoginView(LoginView):
@@ -133,7 +136,15 @@ def approve_account(request, user_id):
         return HttpResponseNotAllowed(["POST"])
     user = get_object_or_404(User, pk=user_id)
     try:
+        if request.POST.get("action") == "approve":
+            from .services import approve_submitted
+            approve_submitted(user=user, reviewer=request.user)
+            messages.success(request, "Registration approved.")
+            return redirect("accounts:pending_approvals")
         approve_for_academic_setup(user=user, reviewer=request.user)
+    except (IntegrityError, ValidationError):
+        messages.error(request,"Check the submitted affiliation and academic ID. The request remains pending.")
+        return redirect("accounts:pending_approvals")
     except ValueError as exc:
         messages.error(request, str(exc))
         return redirect("accounts:pending_approvals")

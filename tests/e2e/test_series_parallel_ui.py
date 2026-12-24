@@ -7,7 +7,7 @@ def test_series_parallel(page,demo_records,live_server,width):
  page.set_viewport_size({'width':width,'height':1000})
  page.goto(live_server.url+'/accounts/login/');page.get_by_label('Email address or index number',exact=True).fill(demo_records['student'].email);page.get_by_label('Password',exact=True).fill('DemoPass!742');page.get_by_role('button',name='Sign in',exact=True).click()
  page.goto(live_server.url+'/virtual-lab/hev/series-parallel-hybrid/');page.locator('#tour-close').click()
- expect(page.locator('#sp-charts > section')).to_have_count(6)
+ expect(page.locator('#sp-charts > section')).to_have_count(7)
  Path('test-results/series-parallel').mkdir(parents=True,exist_ok=True)
  for tick,name,mode in [('80','combined','Combined drive'),('190','regeneration','Regenerative braking'),('240','charging','Engine charging')]:
   page.locator('#sp-cursor').fill(tick);expect(page.locator('#sp-mode')).to_contain_text(mode);page.screenshot(path=f'test-results/series-parallel/{name}-{width}.png',full_page=True)

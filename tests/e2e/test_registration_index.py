@@ -2,6 +2,13 @@ from pathlib import Path
 import pytest
 from playwright.sync_api import expect
 from apps.accounts.models import User
+@pytest.fixture(autouse=True)
+def seed_catalogue(transactional_db, request):
+    if "demo_records" in request.fixturenames:
+        request.getfixturevalue("demo_records")
+    from django.core.management import call_command
+    call_command("import_atu_catalogue",apply=True)
+
 pytestmark=[pytest.mark.e2e,pytest.mark.django_db(transaction=True)]
 
 @pytest.mark.parametrize('course,suffix',[('HND','D'),('BTECH','B'),('MTECH','M')])
@@ -12,7 +19,7 @@ def test_course_index_registration_and_sign_in(page,live_server,course,suffix):
     page.get_by_label('Course',exact=True).select_option(course)
     page.get_by_label('Faculty / school',exact=True).select_option('engineering')
     page.get_by_label('Department',exact=True).select_option('mechanical')
-    page.get_by_label('Programme',exact=True).select_option({'HND':'hnd-automobile-engineering','BTECH':'btech-automotive-engineering','MTECH':'mtech-automotive-engineering'}[course])
+    page.get_by_label('Programme',exact=True).select_option({'HND':'hnd-automobile-engineering','BTECH':'btech-automotive-engineering','MTECH':'mtech-food-and-bioprocess-engineering'}[course])
     index=page.get_by_label('Username (index number)',exact=True)
     expect(index).to_have_attribute('maxlength','9');expect(index).to_have_attribute('pattern','[0-9]{8}'+suffix)
     index.fill('01181429'+suffix.lower());expect(index).to_have_value('01181429'+suffix)
@@ -46,6 +53,8 @@ def test_format_feedback_course_correction_and_accessibility(page,live_server,wi
     page.get_by_label('Role',exact=True).select_option('LECTURER')
     expect(index).not_to_be_visible();expect(index).to_be_disabled()
     page.get_by_label('Faculty / school',exact=True).select_option('engineering');page.get_by_label('Department',exact=True).select_option('mechanical')
+    page.locator('#id_staff_id').fill('STAFF-12')
+    page.locator('#id_programme').select_option('mtech-food-and-bioprocess-engineering')
     page.get_by_label('Full name',exact=True).fill('New Lecturer');page.get_by_label('Email',exact=True).fill('lecturer-new@example.edu')
     page.get_by_label('Password',exact=True).fill('GoodSecure!742');page.get_by_label('Password confirmation',exact=True).fill('GoodSecure!742')
     page.get_by_role('button',name='Submit registration',exact=True).click()
@@ -69,8 +78,7 @@ def test_academic_choices_filter_and_clear_stale_programmes(page,live_server,wid
     department.select_option('management');programme.select_option('mtech-administration-and-management')
     faculty.select_option('engineering');department.select_option('mechanical')
     page.get_by_label('Course',exact=True).select_option('BTECH')
-    programme.select_option('btech-chemical-and-process-engineering')
-    expect(page.locator('#registration-programme-status')).to_contain_text('department needs confirmation')
+    assert not programme.locator('option[value=btech-chemical-and-process-engineering]').count()
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
 
 
@@ -91,3 +99,35 @@ def test_academic_registration_without_the_filter_script(page,live_server):
     user=User.objects.get(email='no-script@example.edu')
     assert user.registration_academics['programme_id']=='mtech-food-and-bioprocess-engineering'
     assert user.approval_status=='PENDING'
+
+def test_verified_review(page, demo_records, live_server):
+    from django.urls import reverse
+    dest=Path('review-evidence/hev-followups/after')
+    dest.mkdir(parents=True,exist_ok=True)
+    for role in ['STUDENT','LECTURER']:
+        page.goto(live_server.url+'/accounts/register/')
+        page.locator('#id_role').select_option(role)
+        page.locator('#id_full_name').fill('Synthetic '+role)
+        page.locator('#id_faculty').select_option('graduate')
+        expect(page.locator('#id_department')).to_be_hidden()
+        page.locator('#id_programme').select_option('mtech-automotive-engineering')
+        if role=='STUDENT':
+            page.locator('#id_index_number').fill('12345678M')
+        else:
+            page.locator('#id_staff_id').fill('QA-TEST-12')
+        page.locator('#registration-form').screenshot(path=str(dest/(role+'.png')))
+        page.locator('#id_email').fill(role.lower()+'@example.invalid')
+        for n in ['password1','password2']:
+            page.locator('#id_'+n).fill('TestingDemo!745')
+        page.get_by_role('button',name='Submit registration').click()
+        expect(page.get_by_text('Registration received',exact=True)).to_be_visible()
+    page.goto(live_server.url+'/accounts/login/')
+    page.locator('#id_username').fill(demo_records['administrator'].email)
+    page.locator('#id_password').fill('DemoPass!742')
+    page.get_by_role('button',name='Sign in',exact=True).click()
+    page.goto(live_server.url+reverse('accounts:pending_approvals')+'?q=Synthetic')
+    page.locator('main').screenshot(path=str(dest/'pending.png'))
+    for role in ['STUDENT','LECTURER']:
+        page.locator('tr').filter(has_text='Synthetic '+role).get_by_role('button',name='Approve',exact=True).click()
+        user=User.objects.get(email=role.lower()+'@example.invalid')
+        assert user.is_platform_active and user.academic_profile.programme.catalogue_id=='mtech-automotive-engineering'

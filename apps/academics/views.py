@@ -16,10 +16,11 @@ from .services import complete_academic_setup, update_offering_access
 @administrator_required
 def academic_setup(request, user_id):
     user = get_object_or_404(User, pk=user_id)
-    if user.approval_status != User.ApprovalStatus.ACADEMIC_SETUP:
+    correction = user.is_platform_active and user.role in (User.Role.STUDENT, User.Role.LECTURER) and hasattr(user, "academic_profile")
+    if not correction and user.approval_status != User.ApprovalStatus.ACADEMIC_SETUP:
         messages.error(request, "That account is not awaiting academic setup.")
         return redirect("accounts:pending_approvals")
-    form = AcademicSetupForm(request.POST or None, user=user)
+    form = AcademicSetupForm(request.POST or None, user=user, correction=correction)
     if request.method == "POST" and request.POST.get("action") == "draft":
         with transaction.atomic():
             locked = User.objects.select_for_update().get(pk=user.pk)
@@ -35,21 +36,38 @@ def academic_setup(request, user_id):
         return redirect("accounts:pending_approvals")
     if request.method == "POST" and form.is_valid():
         try:
+            if correction:
+                from .models import AcademicProfile
+                with transaction.atomic():
+                    locked = User.objects.select_for_update().get(pk=user.pk)
+                    if not locked.is_platform_active or locked.role != user.role:
+                        raise ValueError("Account changed.")
+                    profile = AcademicProfile.objects.select_for_update().get(user=locked)
+                    old = profile.programme_id
+                    for key in ("faculty","department","programme"):
+                        setattr(profile,key,form.cleaned_data[key])
+                    profile.configured_by = request.user
+                    profile.full_clean()
+                    profile.save()
+                    record_event(actor=request.user,action="ACADEMIC_AFFILIATION_CORRECTED",target=locked,
+                                 metadata={"previous_programme_id":old,"programme_id":profile.programme_id,"reason":form.cleaned_data["reason"]})
+                messages.success(request,"Academic affiliation corrected.")
+                return redirect("accounts:user_management")
             complete_academic_setup(user=user, configured_by=request.user, profile_form=form)
         except (ValueError, ValidationError, IntegrityError):
-            form.add_error(None, "Setup could not be completed. The registration remains pending. Check the details and retry.")
+            form.add_error(None, "Academic changes were not saved. Check the details and retry.")
         else:
             messages.success(request, f"{user.full_name}'s account is now active.")
             return redirect("accounts:pending_approvals")
     from .models import Department, Programme
-    choices = {"departments": list(Department.objects.values("id", "name", "faculty_id")),
-               "programmes": list(Programme.objects.values("id", "name", "department_id"))}
+    choices = {"departments": list(form.fields["department"].queryset.values("id", "name", "faculty_id")),
+               "programmes": list(form.fields["programme"].queryset.values("id", "name", "department_id","school_id"))}
     from .catalogue import registration_catalogue
     source_catalogue = registration_catalogue()
     review = [{**item, "source_url": source_catalogue["sources"][item["sources"][0]]}
               for item in [*source_catalogue["programmes"], *source_catalogue.get("additional_programmes", [])]
-              if not item["department_confirmed"]]
-    return render(request, "academics/setup.html", {"form": form, "account": user, "setup_catalogue": choices, "catalogue_review": review})
+              if not item["department_confirmed"] and not item.get("school_direct")]
+    return render(request, "academics/setup.html", {"correction":correction,"form": form, "account": user, "setup_catalogue": choices, "catalogue_review": review})
 
 
 @administrator_required

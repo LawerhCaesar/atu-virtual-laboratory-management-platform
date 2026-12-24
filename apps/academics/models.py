@@ -29,7 +29,10 @@ class Department(models.Model):
 
 
 class Programme(models.Model):
-    department = models.ForeignKey(Department, on_delete=models.PROTECT, related_name="programmes")
+    catalogue_id = models.SlugField(max_length=150, unique=True, null=True, blank=True, editable=False)
+    available_for_registration = models.BooleanField(default=False, db_default=False)
+    school = models.ForeignKey(Faculty, null=True, blank=True, on_delete=models.PROTECT, related_name="direct_programmes")
+    department = models.ForeignKey(Department, null=True, blank=True, on_delete=models.PROTECT, related_name="programmes")
     name = models.CharField(max_length=180)
     code = models.CharField(max_length=24, unique=True)
     award = models.CharField(max_length=50, blank=True, db_default="")
@@ -51,7 +54,7 @@ class AcademicProfile(models.Model):
         related_name="academic_profile",
     )
     faculty = models.ForeignKey(Faculty, on_delete=models.PROTECT, related_name="profiles")
-    department = models.ForeignKey(Department, on_delete=models.PROTECT, related_name="profiles")
+    department = models.ForeignKey(Department, null=True, blank=True, on_delete=models.PROTECT, related_name="profiles")
     programme = models.ForeignKey(
         Programme,
         null=True,
@@ -74,6 +77,8 @@ class AcademicProfile(models.Model):
 
     def clean(self):
         errors = {}
+        if not self.department_id and (not self.programme_id or self.programme.school_id != self.faculty_id):
+            errors["department"] = "Choose the matching department or a direct school programme."
         if self.department_id and self.department.faculty_id != self.faculty_id:
             errors["department"] = "The department must belong to the selected faculty."
         if self.programme_id and self.programme.department_id != self.department_id:

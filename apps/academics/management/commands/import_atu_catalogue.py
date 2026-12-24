@@ -26,12 +26,29 @@ class Command(BaseCommand):
             obj, created = Department.objects.get_or_create(faculty=faculties[item['faculty']],name=item['name'],defaults={'code':code('department:'+item['id'])})
             departments[item['id']] = obj
             counts['departments_created'] += created
+        active = []
         for item in [*data['programmes'], *data.get('additional_programmes', [])]:
-            if not item['department_confirmed'] or not item['department']:
+            if not item.get('school_direct') and not item['department_confirmed']:
                 counts['unconfirmed'].append(item['id'])
                 continue
-            _,created = Programme.objects.get_or_create(department=departments[item['department']],name=item['name'],defaults={'code':code(item['id']), 'award':item['qualification'], 'source_url':data['sources'][item['sources'][0]], 'source_checked_on':item.get('checked_on',data['reviewed_on'])})
+            department = departments.get(item['department'])
+            school = None if department else faculties[item['faculty']]
+            programme, created = Programme.objects.get_or_create(
+                department=department, school=school, name=item['name'],
+                defaults={'code': code(item['id'])},
+            )
+            if programme.catalogue_id not in (None, item['id']):
+                raise ValueError('Programme identifier conflict')
+            programme.catalogue_id = item['id']
+            programme.award = item['qualification']
+            programme.source_url = data['sources'][item['sources'][0]]
+            programme.source_checked_on = item.get('checked_on', data['reviewed_on'])
+            programme.available_for_registration = True
+            programme.save(update_fields=['catalogue_id','award','source_url','source_checked_on','available_for_registration'])
+            active.append(programme.pk)
             counts['programmes_created'] += created
+        Programme.objects.filter(catalogue_id__isnull=False).exclude(pk__in=active).update(available_for_registration=False)
+        counts['active'] = len(active)
         counts['applied'] = options['apply']
         if not options['apply']:
             transaction.set_rollback(True)

@@ -2,8 +2,8 @@
 {% block title %}Academic setup | ATU Virtual Laboratory{% endblock %}
 {% block content %}
 <div class="form-shell mx-auto">
-  <p class="eyebrow">Account activation</p>
-  <h1 class="h2">Complete academic setup</h1>
+  <p class="eyebrow">Academic review</p>
+  <h1 class="h2">{% if correction %}Correct academic affiliation{% else %}Complete academic setup{% endif %}</h1>
   <p class="text-secondary">Assign the verified academic details for <strong>{{ account.full_name }}</strong> ({{ account.get_role_display }}).</p>
   {% if account.registration_academics %}
   <aside class="alert alert-info" aria-label="Academic details supplied at registration">
@@ -16,15 +16,15 @@
   <form method="post" novalidate class="card card-body shadow-sm mt-4">
     {% csrf_token %}
     {% include "includes/form_fields.html" %}
-    <div id="programme-search-field" hidden><label for="programme-search">Find a programme</label><input id="programme-search" class="form-control mb-2" type="search" placeholder="Search official programme titles" autocomplete="off">
-    <p id="catalogue-status" role="status" class="small">Choose a faculty and department to narrow the programmes. No matching programme? Save for review.</p></div>
+    <p id="catalogue-status" role="status" class="small"></p>
+    {% if correction %}<button class="btn btn-primary">Save verified correction</button>{% else %}
     <label class="mb-3"><input type="checkbox" name="programme_needs_review" {% if account.onboarding_draft.programme_needs_review %}checked{% endif %}> Programme needs review</label>
     <button class="btn btn-primary" type="submit">Save and activate account</button>
-    <button class="btn btn-outline-secondary mt-2" type="submit" name="action" value="draft" formnovalidate>Save draft / defer</button>
+    <button class="btn btn-outline-secondary mt-2" type="submit" name="action" value="draft" formnovalidate>Save draft / defer</button>{% endif %}
     <a class="mt-3" href="{% url 'accounts:pending_approvals' %}">Back to pending registrations</a>
   </form>
   <details class="mt-4"><summary>Programme missing? Verified offerings needing academic assignment</summary>
-    <p>These published titles need their faculty/department confirmed before import. Save the registration for programme review. Existing HND/BTech/MTech index rules remain in use; other award index formats need registrar confirmation.</p>
+    <p>These published titles need their faculty/department confirmed before import. Save the registration for programme review. </p>
     <ul>{% for programme in catalogue_review %}<li>{{ programme.name }} · {{ programme.qualification }} — <a href="{{ programme.source_url }}" target="_blank" rel="noopener noreferrer">Official source</a></li>{% endfor %}</ul>
     {% if request.user.is_staff %}<a href="{% url 'admin:academics_programme_add' %}">Add a verified programme in academic administration</a>{% endif %}
   </details>

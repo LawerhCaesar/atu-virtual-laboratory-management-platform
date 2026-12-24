@@ -42,3 +42,29 @@ def test_missing_guide_does_not_block_experiment(page,demo_records,live_server):
  open_lab(page,demo_records,live_server)
  page.get_by_text('Learning guide and reference evidence',exact=True).click();expect(page.locator('#sp-learning-content')).to_contain_text('Guide temporarily unavailable')
  response=page.request.get(live_server.url+'/static/guides/series-parallel-learning-guide.pdf');assert response.status==200;assert response.body().startswith(b'%PDF')
+
+def test_charge_limits(page,demo_records,live_server):
+ import csv
+ open_lab(page,demo_records,live_server)
+ dest=Path('review-evidence/hev-followups/after')
+ dest.mkdir(parents=True,exist_ok=True)
+ page.locator('#sp-scenario').select_option('4')
+ for soc in ('0.8','0.7999'):
+  cfg=json.loads(Path('tests/series-parallel/braking.json').read_text())
+  cfg['initialSoc']=float(soc)
+  for key,val in cfg.items():
+   if key=='scenarioCode':continue
+   field=page.locator('#sp-input-'+key)
+   if field.get_attribute('type')=='checkbox':field.set_checked(bool(val),force=True) if field.is_checked()!=bool(val) else None
+   else:field.evaluate("(el,value)=>{el.value=value;el.dispatchEvent(new Event('input',{bubbles:true}))}",val)
+  run(page)
+  for ext in ['csv','json']:
+   with page.expect_download() as dl:page.locator('#sp-'+ext).click()
+   dl.value.save_as(dest/f'4-{soc}.{ext}')
+  data=json.loads((dest/f'4-{soc}.json').read_text())
+  assert data['config']==cfg
+  for rows in [data['frames'],list(csv.DictReader((dest/f'4-{soc}.csv').read_text().splitlines()))]:
+   assert len(rows)==31 and float(rows[0]['recoveredEnergyKWh'])==0
+   assert float(rows[-1]['recoveredEnergyKWh'])==pytest.approx((.8-float(soc))*2,abs=1e-8)
+   assert float(rows[-1]['batteryPowerKw'])==0
+  page.locator('#sp-analytics').screenshot(path=str(dest/f'4-{soc}.png'))

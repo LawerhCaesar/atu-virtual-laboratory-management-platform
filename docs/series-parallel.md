@@ -1,5 +1,9 @@
 # Series–Parallel Hybrid supervisory control
 
+See the [current web corrections and results](hev-registration-followups.md) for the revised behaviour and checks.
+
+## Historical baseline before the corrections
+
 Route `/virtual-lab/hev/series-parallel-hybrid/`, under HEV. Existing active-role authentication applies. Source specifications are preserved in `docs/reference/series-parallel/`; the document titled AGENTS.md was treated as an uploaded module specification, not installed as repository-wide instructions.
 
 The deterministic core, `static/js/series-parallel/engine.mjs`, implements the supplied road loads, PI driver, exact scenario profiles, priority selector, dwell/transition timers, eight mode allocations and fuel/SOC/motion updates. Configuration is centralized in DEFAULTS and validated before running. It exposes createSimulation, reset, step, current frame, serialized state, runScenario and CSV. The browser adapter computes the short run locally and replays fixed-grid frames; presentation time never integrates physics. Maximum workload is bounded to 30000 updates. UI parameter edits apply atomically; a failed validation retains the prior completed run. No database migration, backend request per step or dependency was added.

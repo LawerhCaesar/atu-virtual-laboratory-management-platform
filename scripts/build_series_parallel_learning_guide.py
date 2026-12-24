@@ -12,7 +12,7 @@ styles=getSampleStyleSheet();styles.add(ParagraphStyle('Lead',fontName='Helvetic
 styles.add(ParagraphStyle('GlossaryName',fontName='Helvetica-Bold',fontSize=10,leading=14,spaceBefore=5,spaceAfter=3))
 safe=lambda s:html.escape(s.replace('•','|').replace('→','to').replace('’',"'").replace('–','-').replace('—','-').replace('≥','>=').replace('Ω','ohm'))
 p=lambda s,style='BodyText':Paragraph(safe(s),styles[style])
-story=[p('ATU VIRTUAL LABORATORY','Heading2'),p(data['title'],'Heading1'),p('Demand-driven modes, clutch operation, fuel inventory and research experiments','Lead'),p('Local review | 2 November 2026'),p('A practical guide from first use to test design. The system is a browser-based educational simulation; physical powertrain and vehicle validation are separate activities.')]
+story=[p('ATU VIRTUAL LABORATORY','Heading2'),p(data['title'],'Heading1'),p('Demand-driven modes, clutch operation, fuel inventory and research experiments','Lead'),p('Web revision | 23 December 2026'),p('A practical guide from first use to test design. The system is a browser-based educational simulation; physical powertrain and vehicle validation are separate activities.')]
 for title,paragraphs in data['sections']:
  story.append(p(title,'Heading2'))
  for text in paragraphs:story.append(p(text))

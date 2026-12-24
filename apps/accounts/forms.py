@@ -3,7 +3,7 @@ from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
 
 from .models import User
 from .identifiers import normalise_index, validate_student_index
-from apps.academics.catalogue import registration_catalogue, selection_snapshot
+from apps.academics.catalogue import available_catalogue, selection_snapshot
 
 
 class AccountAvailabilityForm(forms.Form):
@@ -13,8 +13,9 @@ class AccountAvailabilityForm(forms.Form):
 
 class RegistrationForm(UserCreationForm):
     faculty = forms.ChoiceField(label="Faculty / school", choices=())
-    department = forms.ChoiceField(label="Department", choices=())
-    programme = forms.ChoiceField(label="Programme", choices=(), required=False,
+    department = forms.ChoiceField(label="Department", choices=(), required=False)
+    staff_id = forms.CharField(label="Lecturer staff ID", max_length=50, required=False)
+    programme = forms.ChoiceField(label="Programme", choices=(),
         help_text="Choose your programme. An administrator will confirm your academic details before access.")
     qualification = forms.ChoiceField(label="Course", choices=[("", "Select your course"), *User.Qualification.choices], required=False,
         help_text="Students: HND ends in D, BTECH in B, MTECH in M.")
@@ -35,11 +36,15 @@ class RegistrationForm(UserCreationForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        catalogue = registration_catalogue()
+        from django.db import DatabaseError
+        try:
+            catalogue = self.catalogue = available_catalogue()
+        except DatabaseError:
+            catalogue = self.catalogue = dict(faculties=[], departments=[], programmes=[])
         self.fields["faculty"].choices = [("", "Select your faculty or school")] + [(f["id"], f["name"]) for f in catalogue["faculties"]]
         self.fields["department"].choices = [("", "Select your department")] + [(d["id"], d["name"]) for d in catalogue["departments"]]
         self.fields["programme"].choices = [("", "Select your programme")] + [(p["id"], p["name"]) for p in catalogue["programmes"]]
-        self.order_fields(["full_name", "role", "qualification", "faculty", "department", "programme", "index_number", "email", "password1", "password2"])
+        self.order_fields(["full_name", "role", "faculty", "department", "programme", "qualification", "index_number", "staff_id", "email", "password1", "password2"])
 
     def clean_index_number(self):
         return normalise_index(self.cleaned_data.get("index_number"))
@@ -53,7 +58,7 @@ class RegistrationForm(UserCreationForm):
 
     def clean(self):
         cleaned = super().clean()
-        catalogue = registration_catalogue()
+        catalogue = self.catalogue
         department = next((d for d in catalogue["departments"] if d["id"] == cleaned.get("department")), None)
         programme = next((p for p in catalogue["programmes"] if p["id"] == cleaned.get("programme")), None)
         if department and department["faculty"] != cleaned.get("faculty"):
@@ -64,7 +69,7 @@ class RegistrationForm(UserCreationForm):
             if programme and programme["qualification"] != cleaned.get("qualification"):
                 self.add_error("programme", "Choose a programme at your selected course level.")
             if not cleaned.get("qualification"):
-                self.add_error("qualification", "Select your course: HND, BTECH or MTECH.")
+                self.add_error("qualification", "Select your programme award.")
             if "index_number" not in self.errors:
                 try:
                     validate_student_index(cleaned.get("index_number"), cleaned.get("qualification"))
@@ -73,11 +78,13 @@ class RegistrationForm(UserCreationForm):
         elif cleaned.get("role") == User.Role.LECTURER:
             cleaned["index_number"] = None
             cleaned["qualification"] = ""
-            cleaned["programme"] = ""
-            programme = None
-        if programme and department:
-            if (programme["department"] and programme["department"] != department["id"]) or (programme["faculty"] and programme["faculty"] != department["faculty"]):
-                self.add_error("programme", "Choose a programme in your selected department.")
+            staff_id = cleaned.get("staff_id","").strip()
+            if not staff_id:
+                self.add_error("staff_id","Enter your staff ID.")
+        if programme and (programme["faculty"] != cleaned.get("faculty") or programme["department"] != cleaned.get("department")):
+            self.add_error("programme", "Select a programme belonging to this faculty and department.")
+        if not department and any(d["faculty"] == cleaned.get("faculty") for d in catalogue["departments"]):
+            self.add_error("department","Select a department.")
         return cleaned
 
     def clean_role(self):
@@ -92,8 +99,10 @@ class RegistrationForm(UserCreationForm):
     def save(self, commit=True):
         user = super().save(commit=False)
         user.registration_academics = selection_snapshot(
-            self.cleaned_data["faculty"], self.cleaned_data["department"], self.cleaned_data.get("programme"),
+            self.cleaned_data["faculty"], self.cleaned_data["department"], self.cleaned_data.get("programme"), self.catalogue,
         )
+        if user.role == User.Role.LECTURER:
+            user.registration_academics["staff_id"] = self.cleaned_data["staff_id"]
         user.approval_status = User.ApprovalStatus.PENDING
         user.is_staff = False
         user.is_superuser = False

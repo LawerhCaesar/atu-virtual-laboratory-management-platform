@@ -2,7 +2,15 @@
   "title": "12 V Micro-Hybrid Stop-Start",
   "sections": [
     [
-      "Start here",
+      "Event control and the original comparison",
+      [
+        "The original equal-stop calculation checks once. Event control checks each forecast against the charge needed for the wait and one restart. The actual wait can differ. At 60% with a 60% reserve and positive loads, no shutdown is permitted.",
+        "Try the mixed schedule at 85% charge, 500 W and a 6 s minimum. The 3 s stop is rejected. The next three allow 52 s off in total. Change the load above its limit after 4 s to see an early restart. A fault prevents cranking and stops the trace.",
+        "Read codes 1 to 4 as moving, brake released, accelerator pressed and insufficient time. Codes 5 to 9 mean low reserve, low crank voltage, excessive load, loss of readiness and fault. Code 10 marks a protective restart. Zero means no inhibit. The trace records simultaneous causes."
+      ]
+    ],
+    [
+      "Original comparison mode",
       [
         "Set traffic and battery inputs, then read the stop permission before pressing Play. Results recalculate as soon as you edit a number. Use Next stage to inspect one event at a time. Save scenario keeps up to four comparisons in this page; Export JSON saves the inputs and outputs. Reloading clears unsaved comparisons.",
         "Try the default case first. It allows automatic stopping: approximately 5.82 seconds break-even, 1.46 grams fuel saved, 79.31% final battery charge and 9.76 V predicted crank voltage. Change only one setting at a time so you can explain the difference."
@@ -12,7 +20,7 @@
       "Timing in everyday language",
       [
         "Stop duration means how many seconds the vehicle waits at each traffic stop. Minimum stop time is the shortest wait the controller will consider. Break-even time is the wait needed for avoided idling fuel to pay back the extra restart and battery-recharge fuel. For example, a three-second wait is too short with the default settings.",
-        "There is no solver step-time setting here. Playback speed only changes how quickly the teaching stages appear on your screen; it never changes a result. Each stage normally appears after 1.5 real seconds. Stop duration is simulated waiting time, not how long you must watch."
+        "Event mode checks at one-second intervals and at the specified change. In comparison mode there is no solver step-time setting. Playback speed only changes how quickly the teaching stages appear on your screen; it never changes a result. Each stage normally appears after 1.5 real seconds. Stop duration is simulated waiting time, not how long you must watch."
       ]
     ],
     [

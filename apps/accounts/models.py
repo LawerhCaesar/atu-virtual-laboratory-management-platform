@@ -61,6 +61,9 @@ class User(AbstractUser):
         SUSPENDED = "SUSPENDED", "Suspended"
 
     class Qualification(models.TextChoices):
+        MSC = "MSC", "MSc"
+        DIP = "DIP", "Diploma"
+        TECH = "TECH", "Technician"
         HND = "HND", "HND"
         BTECH = "BTECH", "BTECH"
         MTECH = "MTECH", "MTECH"
@@ -102,7 +105,8 @@ class User(AbstractUser):
                 models.Q(index_number__isnull=True, qualification="")
                 | (models.Q(index_number__isnull=False, role="STUDENT")
                    & Exact(Length("index_number"), 9)
-                   & (models.Q(qualification="HND", index_number__regex=r"^[0-9]{8}D$")
+                   & (models.Q(qualification__in=["DIP", "TECH", "MSC"], index_number__regex=r"^[A-Z0-9]{9}$")
+                      | models.Q(qualification="HND", index_number__regex=r"^[0-9]{8}D$")
                       | models.Q(qualification="BTECH", index_number__regex=r"^[0-9]{8}B$")
                       | models.Q(qualification="MTECH", index_number__regex=r"^[0-9]{8}M$")))
             ), name="valid_student_index_course",

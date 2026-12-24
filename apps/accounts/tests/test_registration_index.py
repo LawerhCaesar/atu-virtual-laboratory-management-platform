@@ -9,14 +9,14 @@ from apps.accounts.models import User
 from apps.academics.forms import AcademicSetupForm
 from apps.academics.models import AcademicProfile,Faculty,Department,Programme
 
-pytestmark=pytest.mark.django_db
+pytestmark = [pytest.mark.django_db,pytest.mark.usefixtures("catalogue")]
 
 def payload(**changes):
     data=dict(full_name='Index Student',email='index@example.edu',role='STUDENT',qualification='MTECH',index_number='01181429M',password1='SafeExample!482',password2='SafeExample!482')
     data.update(changes)
     data.setdefault('faculty','engineering');data.setdefault('department','mechanical')
     level=data.get('qualification') or 'MTECH'
-    data.setdefault('programme',{'HND':'hnd-automobile-engineering','BTECH':'btech-automotive-engineering','MTECH':'mtech-automotive-engineering'}.get(level,'mtech-automotive-engineering'))
+    data.setdefault('programme',{'HND':'hnd-automobile-engineering','BTECH':'btech-automotive-engineering','MTECH':'mtech-food-and-bioprocess-engineering'}.get(level,'mtech-food-and-bioprocess-engineering'))
     return data
 
 @pytest.mark.parametrize('course,suffix',[('HND','D'),('BTECH','B'),('MTECH','M')])
@@ -47,7 +47,7 @@ def test_course_required_and_duplicate_index_rejected(client):
     assert not form.is_valid();assert 'email' in form.errors
 
 def test_lecturers_and_legacy_accounts_keep_email_access(client):
-    form=RegistrationForm(payload(role='LECTURER',qualification='',index_number=''))
+    form=RegistrationForm(payload(role='LECTURER',qualification='',index_number='',staff_id='STAFF-34'))
     assert form.is_valid(),form.errors
     lecturer=form.save();assert lecturer.index_number is None and lecturer.qualification==''
     legacy=User.objects.create_user('legacy@example.edu',password='LegacySafe!492',full_name='Legacy',approval_status='ACTIVE')
@@ -64,7 +64,9 @@ def test_database_rejects_invalid_paired_identity(changes):
 
 def test_approval_setup_prefills_and_preserves_registered_index():
     student=User.objects.create_user('setup@example.edu',full_name='QA',index_number='01181429M',qualification='MTECH',role='STUDENT')
-    faculty=Faculty.objects.create(name='Engineering',code='ENG');department=Department.objects.create(name='Auto',code='AUTO',faculty=faculty);programme=Programme.objects.create(name='MTech Automotive',code='MTECH',department=department)
+    programme=Programme.objects.get(catalogue_id="mtech-food-and-bioprocess-engineering")
+    department=programme.department
+    faculty=department.faculty
     assert AcademicSetupForm(user=student).initial['student_or_staff_id']==student.index_number
     data=dict(faculty=faculty.pk,department=department.pk,programme=programme.pk,student_or_staff_id='wrong')
     form=AcademicSetupForm(data,user=student);assert not form.is_valid();assert 'student_or_staff_id' in form.errors
