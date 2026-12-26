@@ -68,3 +68,72 @@ def test_charge_limits(page,demo_records,live_server):
    assert float(rows[-1]['recoveredEnergyKWh'])==pytest.approx((.8-float(soc))*2,abs=1e-8)
    assert float(rows[-1]['batteryPowerKw'])==0
   page.locator('#sp-analytics').screenshot(path=str(dest/f'4-{soc}.png'))
+
+@pytest.mark.parametrize('code,name,end,width', [('5','UDDS',1369,1440),('6','HWFET',765,390)])
+def test_complete_standard_cycle(page,demo_records,live_server,code,name,end,width):
+    import csv
+    errors=[]
+    page.on('pageerror',lambda e:errors.append(str(e)))
+    page.set_viewport_size({'width':width,'height':1000})
+    open_lab(page,demo_records,live_server)
+    dest=Path('review-evidence/desmond-cycles')
+    dest.mkdir(parents=True,exist_ok=True)
+    selector=page.locator('#sp-scenario')
+    duration=page.locator('#sp-input-durationS')
+    duration.fill('20')
+    # Replace an in-flight calculation before the worker can return.
+    page.evaluate("""code => {
+        const select = document.querySelector('#sp-scenario');
+        select.value = code === '5' ? '6' : '5';
+        select.dispatchEvent(new Event('change'));
+        document.querySelector('#sp-run').click();
+        select.value = code;
+        select.dispatchEvent(new Event('change'));
+    }""",code)
+    expect(page.locator('#sp-stage')).to_be_hidden()
+    expect(duration).to_have_value(str(end))
+    for key in ['durationS','stepS','repeatCycle']:
+        expect(page.locator('#sp-input-'+key)).to_be_disabled()
+    page.locator('#sp-cycle').scroll_into_view_if_needed()
+    page.screenshot(path=dest/f'{name}-selector.png')
+    run(page)
+    expect(page.locator('#sp-analytics')).to_contain_text(name+' · Reference')
+    cursor=page.locator('#sp-cursor')
+    expect(cursor).to_have_value('0')
+    page.locator('#sp-speed').select_option('60')
+    page.locator('#sp-play').click()
+    expect(cursor).not_to_have_value('0')
+    page.locator('#sp-stop').click()
+    for value in (end*5,end*10):
+        cursor.fill(str(value))
+        assert page.evaluate('SeriesParallelLab.frame.timeSeconds')==pytest.approx(value/10)
+    page.locator('#sp-compare').click()
+    expect(page.locator('#sp-comparison table')).to_be_visible(timeout=30000)
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    page.locator('#sp-results').screenshot(path=dest/f'{name}-results.png')
+    for ext in ['json','csv']:
+        with page.expect_download() as dl:
+            page.locator('#sp-'+ext).click()
+        dl.value.save_as(dest/f'{name}.{ext}')
+    data=json.loads((dest/f'{name}.json').read_text())
+    assert len(data['frames'])==end*10+1==data['cycle']['sampleCount']
+    assert data['referenceComparison']['summary']==data['summary']
+    with (dest/f'{name}.csv').open() as file:
+        for i,row in enumerate(csv.DictReader(file)):
+            assert float(row['timeSeconds'])==data['frames'][i]['timeSeconds']
+        assert i==end*10 and float(row['timeSeconds'])==end
+    selector.select_option('2')
+    expect(duration).to_be_enabled()
+    expect(duration).to_have_value('20')
+    selector.select_option(code)
+    page.locator('#sp-input-initialSoc').fill('0.55')
+    run(page)
+    expect(page.locator('#sp-analytics')).to_contain_text('Modified')
+    page.locator('#sp-reference').click()
+    expect(page.locator('#sp-status')).to_contain_text('Experiment ready',timeout=30000)
+    assert page.evaluate('SeriesParallelLab.run.summary')==data['summary']
+    page.locator('#sp-reset').click()
+    expect(selector).to_have_value('1')
+    expect(duration).to_have_value('30')
+    expect(cursor).to_have_attribute('max','300')
+    assert not errors,errors

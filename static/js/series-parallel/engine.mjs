@@ -1,3 +1,4 @@
+import {cycles, cycleSpeed} from './cycles.mjs';
 import { EXTRA_DEFAULTS, PARAMETERS, FLAGS } from './parameters.mjs';
 export const DEFAULTS = Object.freeze({
   scenarioCode: 1,
@@ -43,15 +44,18 @@ export const REASONS = [
 ];
 export const clamp = (v, a, b) => Math.max(a, Math.min(v, b));
 export function validateConfig(input = {}) {
-  const c = { ...DEFAULTS, ...input };
+  const cycle = cycles[input.scenarioCode];
+  const c = { ...DEFAULTS, ...(cycle ? {durationS:cycle.durationS} : {}), ...input };
+  if (cycle && (c.durationS !== cycle.durationS || c.stepS !== 0.1 || c.repeatCycle !== 0))
+    throw Error('Standard cycles require their full duration, 0.1 s steps and no repeat.');
   for (const [k, v] of Object.entries(c))
     if (!(k in DEFAULTS) || typeof v !== 'number' || !Number.isFinite(v))
       throw Error(k + ': enter a finite number');
   for (const f of PARAMETERS) {
-    if (f.key === 'initialSoc') continue;
+    if ((cycle && f.key === 'durationS') || f.key === 'initialSoc') continue;
     if (c[f.key] < f.min || c[f.key] > f.max) throw Error(f.title + ': use ' + f.min + ' to ' + f.max);
   }
-  if (!Number.isInteger(c.scenarioCode) || c.scenarioCode < 1 || c.scenarioCode > 4)
+  if (!Number.isInteger(c.scenarioCode) || c.scenarioCode < 1 || c.scenarioCode > 6)
     throw Error('Choose a valid scenario');
   for (const k of FLAGS) if (c[k] !== 0 && c[k] !== 1) throw Error(k + ': choose on or off');
   if (!(
@@ -89,6 +93,7 @@ export function roadLoads(c, v) {
   };
 }
 export function target(s, t, v, c = DEFAULTS) {
+  if (cycles[s]) return cycleSpeed(s,t);
   if (s === 4) return c.manualTargetSpeedKmh;
   if (s === 1)
     return t < 3
@@ -167,7 +172,9 @@ export function allocate(c, mode, p, soc = c.initialSoc, dt = c.stepS, engineLim
     rejected = (potential - generated) * ce;
     mg2 = -generated / motor;
     regenWheel = -mg2 / fd;
-    terminal = Math.min(discharge, aux - generated);
+    // Standard schedules use charge-only regeneration. Weak generation
+    // leaves auxiliary demand unserved, reported separately below.
+    terminal = Math.min(cycles[c.scenarioCode] ? 0 : discharge, aux - generated);
   } else {
     if (clutch)
       engine = Math.min(
@@ -401,38 +408,46 @@ export function createSimulation(input = {}) {
     serializeState: () => ({ ...state }),
   };
 }
-export function runScenario(config = {}, duration = config.durationS ?? 30, dt = config.stepS ?? 0.1) {
+export function runScenario(config = {}, duration = config.durationS ?? cycles[config.scenarioCode]?.durationS ?? 30, dt = config.stepS ?? 0.1) {
   if (
     !Number.isFinite(duration) ||
     duration <= 0 ||
-    duration > 300 ||
+    duration > (cycles[config.scenarioCode]?.durationS ?? 300) ||
     !Number.isFinite(dt) ||
     dt <= 0 ||
     dt > 1 ||
     Math.abs(duration / dt - Math.round(duration / dt)) > 1e-6 ||
     duration / dt > 30000
   )
-    throw Error('Use a whole number of steps, duration up to 300 s, and at most 30000 steps.');
+    throw Error('Use a whole number of steps, the selected profile duration, and at most 30000 steps.');
   const sim = createSimulation({ ...config, durationS: duration, stepS: dt }),
     frames = [];
   for (let i = 0; i <= Math.round(duration / dt); i++) frames.push(sim.step(i * dt));
-  const transitions = frames
-    .filter((r, i) => i && r.modeCode !== frames[i - 1].modeCode)
-    .map((r) => ({
-      time: r.timeSeconds,
-      from: frames[frames.indexOf(r) - 1].modeLabel,
-      to: r.modeLabel,
-      reason: r.reasonLabel,
-    }));
+  const transitions = [];
+  for (let i = 1; i < frames.length; i++) {
+    const prev = frames[i-1], r = frames[i];
+    if (prev.modeCode !== r.modeCode)
+      transitions.push({time:r.timeSeconds, from:prev.modeLabel, to:r.modeLabel, reason:r.reasonLabel});
+  }
   const modeTime = MODES.map((label, code) => ({
     label,
     seconds: frames.slice(1).filter((r) => r.modeCode === code).length * dt,
     percent: ((frames.slice(1).filter((r) => r.modeCode === code).length * dt) / duration) * 100,
   }));
   const final = frames.at(-1);
+  const cycle = cycles[config.scenarioCode];
+  const distance = key => frames.slice(1).reduce((km,f,i)=>km+(frames[i][key]+f[key])*dt/7200,0);
+  const peak = frames.reduce((best,f)=>Math.abs(f.targetSpeedKmh-f.actualSpeedKmh)>Math.abs(best.targetSpeedKmh-best.actualSpeedKmh)?f:best);
+
   return {
     modelId: 'sphev-supervisory-control',
-    modelVersion: '2.1.0-storage-limits',
+    modelVersion: '2.2.0-epa',
+    ...(cycle && {cycle: {
+      name:cycle.name, nativeProfile:cycle.nativeProfile, source:cycle.source, version:cycle.version,
+      durationS:duration, intervalS:dt, sampleCount:frames.length, sourceRows:cycle.samples.length,
+      units:{time:'s',speed:'km/h',energy:'kWh',distance:'km',power:'kW',fuel:'L',soc:'fraction'},
+      reference:Object.keys(DEFAULTS).every(k=>['durationS','scenarioCode'].includes(k)||sim.config[k]===DEFAULTS[k]),
+    }}),
     contractVersion: '1.0',
     config: sim.config,
     dt,
@@ -456,7 +471,11 @@ export function runScenario(config = {}, duration = config.durationS ?? 30, dt =
       rejectedEnergyKWh: final.rejectedEnergyKWh,
       brakingRecoveryKWh: final.brakingRecoveryKWh,
       engineChargingKWh: final.engineChargingKWh,
-      distanceKm: frames.slice(1).reduce((a, r) => a + (r.actualSpeedKmh * dt) / 3600, 0),
+      referenceDistanceKm: distance('targetSpeedKmh'),
+      maxErrorTimeS:peak.timeSeconds,
+      unservedAuxiliaryKWh: frames.slice(1).reduce((sum,f)=>sum+f.unservedAuxiliaryKw*dt/3600,0),
+      unmetBrakingKWh:frames.slice(1).reduce((sum,f)=>sum+f.unmetBrakingKw*dt/3600,0),
+      distanceKm: cycle ? distance('actualSpeedKmh') : frames.slice(1).reduce((a, r) => a + (r.actualSpeedKmh * dt) / 3600, 0),
       rmsSpeedErrorKmh: Math.sqrt(
         frames.reduce((a, r) => a + (r.targetSpeedKmh - r.actualSpeedKmh) ** 2, 0) / frames.length,
       ),
