@@ -10,6 +10,15 @@
       ]
     ],
     [
+      "How to run UDDS and HWFET",
+      [
+        "Choose UDDS for city stops (1,369 s) or HWFET for a single highway trip (765 s). Select Restore cycle reference to start from rest with 60% battery charge on level ground. Run calculates the whole trip. Play at 60× to watch one minute per second, or use the slider and arrow keys to inspect individual steps.",
+        "Each step is a tenth of a second. Between the one-second EPA readings the target changes at a steady rate. Actual speed follows the simulated wheel power. RMS measures the typical size of the speed error. A larger peak shows where the car struggled most.",
+        "Try increasing mass and compare the same trip. Watch how often the controller changes mode. Series operation can charge the battery using fuel. Braking recovery comes from the wheels after auxiliary loads. In these cycles any auxiliary shortfall during regeneration is recorded separately. Unmet braking shows how much slowing the motor could not provide. No friction brake fills that gap.",
+        "These are classroom simulations. They do not certify a vehicle or measure road economy. JSON includes inputs, schedule source and every sample. CSV keeps one row per sample."
+      ]
+    ],
+    [
       "Follow the actual drivetrain paths",
       [
         "Electric drive: battery to inverter/DC bus to MG2 to final drive and wheels. The engine-to-wheel clutch stays open.",
@@ -330,7 +339,7 @@
       "min": 1,
       "max": 300,
       "group": "Experiment",
-      "help": "Length of the calculated run. Built-in profiles last 30 s; enable repeat to cycle them.",
+      "help": "Length of the calculated run. Profiles 1 to 3 last 30 s by default. UDDS and HWFET lock the full trip duration.",
       "default": 30
     },
     {
@@ -350,7 +359,7 @@
       "min": 0,
       "max": 1,
       "group": "Experiment",
-      "help": "Repeat the selected built-in target-speed profile. Manual demand is controlled separately.",
+      "help": "Repeat a 30-second target in profiles 1 to 3. UDDS and HWFET always run once.",
       "default": 0
     },
     {
