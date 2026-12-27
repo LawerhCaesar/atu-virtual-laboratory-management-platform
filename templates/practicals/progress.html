@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Class progress · {{ task.title }}{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/class-progress.css' %}">
+<a href="{% url 'practicals:lecturer_task_list' %}">← Practical tasks</a>
+<div class="page-heading mt-4">
+  <div><p class="eyebrow">{{ task.offering.course.code }} · Class progress</p>
+  <h1 class="h2">{{ task.title }}</h1>Due {{ task.due_at|date:"j M Y, H:i T" }}</div>
+  <a class="btn btn-primary" href="?format=csv">Download class CSV</a>
+</div>
+{% include "practicals/materials.html" %}
+<div class="d-flex flex-wrap gap-2 mb-3">
+  <a class="btn btn-sm {% if request.GET.outstanding %}btn-outline-primary{% else %}btn-primary{% endif %}" href="{{ request.path }}">Entire class</a>
+  <a class="btn btn-sm {% if request.GET.outstanding %}btn-primary{% else %}btn-outline-primary{% endif %}" href="?outstanding=1">Outstanding only</a>
+  <span id="refresh-status" class="ms-auto small text-secondary" role="status">Refreshes every 20 seconds</span>
+</div>
+<div id="class-progress">{% include "practicals/progress_table.html" %}</div>
+<script src="{% static 'js/class-progress.js' %}" defer></script>
+{% endblock %}

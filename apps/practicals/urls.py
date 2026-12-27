@@ -1,11 +1,14 @@
 from django.urls import path
 
-from . import views
+from . import capture, progress, views
 
 
 app_name = "practicals"
 
 urlpatterns = [
+    path("submissions/<int:submission_id>/snapshot/", capture.save_snapshot, name="snapshot"),
+    path("tasks/<int:task_id>/progress/", progress.progress, name="progress"),
+    path("materials/<int:pk>/", progress.material_download, name="material"),
     path("resources/", views.resource_list, name="resource_list"),
     path("resources/new/", views.resource_create, name="resource_create"),
     path("resources/<int:resource_id>/edit/", views.resource_edit, name="resource_edit"),

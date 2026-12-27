@@ -704,3 +704,117 @@ def test_integration_callback_enforces_payload_limit(client):
             content_type="application/json",
         )
     assert response.status_code == 413
+
+
+def test_private_task_files_and_draft_removal(client, workflow, settings, tmp_path):
+    settings.MEDIA_ROOT = tmp_path
+    client.force_login(workflow["lecturer"])
+    url = reverse("practicals:task_create")
+    bad = SimpleUploadedFile("renamed.docx", b"invalid")
+    assert client.post(url, task_payload(workflow, files=[
+        bad, SimpleUploadedFile("valid.csv", b"a,b")
+    ])).context["form"].has_error("files")
+    assert not PracticalTask.objects.exists()
+    assert client.post(url, task_payload(workflow, files=[
+        SimpleUploadedFile("guide.pdf", b"%PDF-1.7"), SimpleUploadedFile("data.csv", b"a,b")
+    ])).status_code == 302
+    task = PracticalTask.objects.get()
+    material = task.materials.get(original_name="guide.pdf")
+    link = reverse("practicals:material", args=[material.pk])
+    client.force_login(workflow["student"])
+    assert client.get(link).status_code == 403
+    client.force_login(workflow["lecturer"])
+    response = client.post(reverse("practicals:task_edit", args=[task.pk]),
+                           task_payload(workflow, remove_materials=[task.materials.get(original_name="data.csv").pk]))
+    assert response.status_code == 302
+    assert task.materials.count() == 1
+    publish_task(task=task, lecturer=workflow["lecturer"])
+    for who in ("other_student", "other_lecturer"):
+        client.force_login(workflow[who])
+        assert client.get(link).status_code == 403
+    client.force_login(workflow["student"])
+    assert b"".join(client.get(link).streaming_content) == b"%PDF-1.7"
+
+
+def test_progress_and_capture_bound_to_latest_active_attempt(client, workflow, settings, tmp_path):
+    settings.MEDIA_ROOT = tmp_path
+    lecturer, student = workflow["lecturer"], workflow["student"]
+    client.force_login(lecturer)
+    client.post(reverse("practicals:task_create"), task_payload(workflow, lab_route="core:brakelab"))
+    task = PracticalTask.objects.get()
+    publish_task(task=task, lecturer=lecturer)
+    report = reverse("practicals:progress", args=[task.pk])
+    assert client.get(report).context["rows"][0]["stage"] == "Not started"
+    draft = start_submission(task=task, student=student)
+    assert client.get(report).context["rows"][0]["stage"] == "In progress"
+    capture = reverse("practicals:snapshot", args=[draft.pk])
+    payload = dict(module=task.lab_route, inputs={"speed": 25}, results={"force": 50}, traces={"force": [30, 50]})
+    client.force_login(workflow["other_lecturer"])
+    assert client.get(report + "?format=csv").status_code == 404
+    client.force_login(workflow["other_student"])
+    assert client.post(capture, payload, content_type="application/json").status_code == 404
+    client.force_login(student)
+    assert client.get(report).status_code == 403
+    for invalid in ({"module": "core:ect"}, {"traces": {"force": ["bad", 2]}}, {"inputs": {}}):
+        assert client.post(capture, payload | invalid, content_type="application/json").status_code == 400
+    for speed in (25, 30):
+        payload["inputs"]["speed"] = speed
+        assert client.post(capture, payload, content_type="application/json").status_code == 200
+    assert lecturer.notifications.count() == 1
+    client.force_login(lecturer)
+    assert client.get(report+"?fragment=1").context["rows"][0]["stage"] == "Completed"
+    review = reverse("practicals:submission_review", args=[draft.pk])
+    assert client.get(review).status_code == 404
+    draft.response_text = "Attempt"
+    draft.save(update_fields=["response_text"])
+    add_evidence(submission=draft, student=student, uploaded_file=SimpleUploadedFile("data.txt", b"results"))
+    first = formally_submit(submission=draft, student=student)
+    assert lecturer.notifications.filter(link=review).count() == 1
+    assert client.get(report).context["submitted_rate"] == 100
+    assert not client.get(report+"?outstanding=1").context["rows"]
+    client.force_login(student)
+    assert client.post(capture, payload, content_type="application/json").status_code == 404
+    assert first.snapshot.inputs["speed"] == 30
+    return_for_resubmission(submission=first, lecturer=lecturer, feedback="Repeat")
+    second = start_submission(task=task, student=student)
+    add_evidence(submission=second, student=student, uploaded_file=SimpleUploadedFile("retry.txt", b"retry"))
+    formally_submit(submission=second, student=student)
+    assert lecturer.notifications.filter(title__startswith="Resubmitted").count() == 1
+    client.force_login(lecturer)
+    data = client.get(report).context
+    assert data["submitted"] == data["total"] == 1
+    assert data["rows"][0]["attempt"] == second
+    task.offering.teaching_assignments.update(is_active=False)
+    assert client.get(report).status_code == client.get(review).status_code == 404
+
+
+def test_overdue_and_csv_safety(client, workflow):
+    client.force_login(workflow["lecturer"])
+    client.post(reverse("practicals:task_create"), task_payload(workflow, title="=test"))
+    task = PracticalTask.objects.get()
+    publish_task(task=task, lecturer=workflow["lecturer"])
+    PracticalTask.objects.update(due_at=timezone.now()-timedelta(hours=1))
+    url = reverse("practicals:progress", args=[task.pk])
+    assert client.get(url).context["overdue"] == 1
+    assert b"'=test" in client.get(url+"?format=csv").content
+
+
+@pytest.mark.parametrize("suffix,part", [("docx", "word/document.xml"), ("xlsx", "xl/workbook.xml")])
+def test_task_office_files(workflow, suffix, part):
+    from io import BytesIO
+    from zipfile import ZipFile
+    from django.utils.datastructures import MultiValueDict
+
+    for macro in [False, True]:
+        buffer = BytesIO()
+        with ZipFile(buffer, "w") as archive:
+            archive.writestr("[Content_Types].xml", "<Types/>")
+            archive.writestr(part, "<Test/>")
+            if macro:
+                archive.writestr("word/vbaProject.bin", "invalid")
+        file = SimpleUploadedFile(f"task.{suffix}", buffer.getvalue())
+        form = PracticalTaskForm(task_payload(workflow), MultiValueDict({"files": [file]}),
+                                 lecturer=workflow["lecturer"])
+        assert form.is_valid() == (not macro)
+        if macro:
+            assert form.has_error("files")

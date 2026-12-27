@@ -1,0 +1,28 @@
+{% load lab_evidence %}
+{% with run=submission.snapshot %}
+{% if run %}
+<section class="card card-body shadow-sm mb-4">
+  <p class="eyebrow">Student browser evidence · {{ run.captured_at|date:"j M Y, H:i:s T" }}</p>
+  <h2 class="h5">{{ run.module|lab_name }}</h2>
+  <p class="small text-secondary">Latest snapshot received from the student’s browser. These values are unverified. Charts show sampled readings in order from first to last.</p>
+  <div class="row g-3">
+  {% for key,values in run.traces.items %}
+    <figure class="col-md-6"><figcaption class="fw-bold text-break">{{ key }}</figcaption>
+      <svg viewBox="0 0 300 60" role="img" aria-label="{{ key }} from {{ values.0 }} to {{ values.last }}" width="100%">
+        <path d="M0 5H300M0 30H300M0 55H300" stroke="#dae2ed"/>
+        <polyline points="{{ values|chart_points }}" fill="none" stroke="#147469" stroke-width="2"/>
+      </svg>
+      <small>First {{ values.0|floatformat:"-4" }} · Last {{ values.last|floatformat:"-4" }}</small>
+      <details><summary>Sample values</summary>{{ values|join:", " }}</details>
+    </figure>
+  {% endfor %}
+  </div>
+  <details><summary>Input parameters and final readings</summary>
+    <h3 class="h6 mt-3">Inputs</h3>
+    {% for key,value in run.inputs.items %}<div class="text-break">{{ key }} · <strong>{{ value }}</strong></div>{% endfor %}
+    <h3 class="h6 mt-3">Final readings</h3>
+    {% for key,value in run.results.items %}<div class="text-break">{{ key }} · <strong>{{ value }}</strong></div>{% endfor %}
+  </details>
+</section>
+{% endif %}
+{% endwith %}

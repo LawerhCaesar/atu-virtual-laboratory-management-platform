@@ -5,6 +5,7 @@
 <h1 class="h2">{{ task.title }}</h1>
 <p class="text-secondary">Due {{ task.due_at|date:"j M Y, H:i" }} · Maximum {{ task.max_score }} marks · {{ task.max_resubmissions }} resubmission{{ task.max_resubmissions|pluralize }}</p>
 <div class="content-panel">
+  {% include "practicals/materials.html" %}
   <h2 class="h5">Instructions</h2>{{ task.instructions|linebreaks }}
   <h2 class="h5 mt-4">Question</h2>{{ task.question|linebreaks }}
   <h2 class="h5 mt-4">Required evidence</h2>{{ task.evidence_requirements|linebreaks }}

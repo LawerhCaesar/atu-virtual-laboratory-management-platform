@@ -86,7 +86,9 @@ function initialise() {
     }
     render();
   }
-  byId("brake-run").addEventListener("click",()=>{ if(valid)guarded(()=>{sim.run(draft,motion.checked,calibration,powerProfile);dirty=false;lastNow=0;render();}); });
+  byId("brake-run").addEventListener("click",()=>{ if(valid)guarded(()=>{sim.run(draft,motion.checked,calibration,powerProfile);
+    window.atuCapture?.({inputs:sim.inputs,calibration:sim.calibration,profile:sim.profile},[sim.result]);
+    dirty=false;lastNow=0;render();}); });
   byId("brake-reset").addEventListener("click",()=>{calibration={...profileDefaults().calibration};syncCalibration();draft={...profileDefaults().inputs};sim.calculate(draft,calibration,powerProfile);syncInputs();changed();dirty=false;render();});
   byId("brake-pause").addEventListener("click",()=>{sim.pause();render();});
   byId("brake-resume").addEventListener("click",()=>{if(valid&&!dirty&&motion.checked){sim.resume();lastNow=0;render();}});

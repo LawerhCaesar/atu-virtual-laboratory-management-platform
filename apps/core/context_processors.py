@@ -21,7 +21,8 @@ def simulation_walkthrough(request):
     for models in SYSTEM_MODELS.values():
         for model in models:
             if model["route_name"] == route:
-                return {"walkthrough_module": {"route": route, "name": model["title"], "user_id": str(request.user.pk)},
+                from apps.practicals.capture import linked_draft
+                return {"lab_attempt": linked_draft(request, route), "walkthrough_module": {"route": route, "name": model["title"], "user_id": str(request.user.pk)},
                         "vehicle_baseline": VEHICLE_BASELINE,
                         "module_student": student_profile(route, model["title"]),
                         "platform_deployment": deployment_metadata()}

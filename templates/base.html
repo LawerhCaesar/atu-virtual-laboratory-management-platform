@@ -47,6 +47,13 @@
       </div>
     {% endif %}
     {% if walkthrough_module %}{% include "includes/simulation_walkthrough.html" %}{% endif %}
+    {% if lab_attempt %}
+    <aside id="task-capture" class="alert alert-info" data-module="{{ lab_attempt.task.lab_route }}" data-url="{% url 'practicals:snapshot' lab_attempt.pk %}">
+      {% csrf_token %}<a href="{% url 'practicals:submission_workspace' lab_attempt.pk %}">Return to draft · {{ lab_attempt.task.title }}</a>
+      <div role="status">Complete a run to save its readings to this draft. Each new run replaces the previous snapshot.</div>
+    </aside>
+    <script src="{% static 'js/task-evidence.js' %}"></script>
+    {% endif %}
     {% if walkthrough_module %}<div class="content-panel py-3 mb-3 d-flex flex-wrap align-items-center gap-3"><button id="lab-master-reset" type="button" class="btn btn-outline-secondary">Master reset to defaults</button><span class="small text-secondary">Restore this module’s inputs and calibration defaults and clear its current run. Export results first.</span></div><script src="{% static 'js/lab-defaults.js' %}" defer></script>{% endif %}
     {% block content %}{% endblock %}
     {% if module_student %}{% include "includes/module_student.html" %}{% endif %}

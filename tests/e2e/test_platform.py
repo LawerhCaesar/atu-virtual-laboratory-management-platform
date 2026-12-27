@@ -117,7 +117,7 @@ def test_admin_reports_and_one_time_password_reset(page, demo_records, live_serv
     ("administrator", "/dashboard/"), ("administrator", "/reports/"),
     ("administrator", "/reports/audit/"), ("administrator", "/accounts/manage/"),
     ("lecturer", "/dashboard/"), ("lecturer", "/practicals/tasks/new/"),
-    ("lecturer", "review"),
+    ("lecturer", "review"), ("lecturer", "progress"),
     ("student", "/dashboard/"), ("student", "draft"),
     (None, "/help/"), ("student", "/help/"),
     ("administrator", "/management/settings/"),
@@ -139,6 +139,8 @@ def test_accessibility_and_responsive_layout(page, demo_records, live_server, ro
         sign_in(page, base, demo_records[role].email)
     if path == "draft":
         path = reverse("practicals:submission_workspace", args=[demo_records["draft"].pk])
+    elif path == "progress":
+        path = reverse("practicals:progress", args=[demo_records["draft"].task_id])
     elif path == "review":
         path = reverse("practicals:submission_review", args=[demo_records["review"].pk])
     elif path == "notice-preview":
@@ -238,3 +240,124 @@ def test_support_response_is_visible_to_request_owner(page, demo_records, live_s
     sign_in(page, base, demo_records["student"].email)
     page.goto(base + "/help/")
     expect(page.get_by_text("Synthetic answer: open the assigned task.", exact=True)).to_be_visible()
+
+
+def test_lecturer_material_to_live_lab_and_review(page, demo_records, live_server):
+    from datetime import timedelta
+    from django.utils import timezone
+    from apps.practicals.models import PracticalTask
+
+    base = live_server.url
+    lecturer, student = demo_records["lecturer"], demo_records["student"]
+    sign_in(page, base, lecturer.email)
+    page.goto(base + reverse("practicals:task_create"))
+    page.locator("#id_offering").select_option(str(demo_records["draft"].task.offering_id))
+    for name, text in {
+        "title": "Measured steering", "instructions": "Run the steering model.",
+        "question": "Explain yaw.", "evidence_requirements": "Attach a CSV.",
+        "due_at": (timezone.localtime() + timedelta(days=1)).strftime("%Y-%m-%dT%H:%M"),
+        "max_score": "100",
+    }.items():
+        page.locator("#id_" + name).fill(text)
+    page.locator("#id_lab_route").select_option("core:steering_response")
+    page.locator("#id_files").set_input_files({"name": "angles.csv", "mimeType": "text/csv", "buffer": b"angle\n10\n"})
+    page.get_by_role("button", name="Save draft task").click()
+    expect(page).to_have_url(base + reverse("practicals:lecturer_task_list"))
+    row = page.locator("tr").filter(has_text="Measured steering")
+    row.get_by_text("Publish", exact=True).click()
+    row.get_by_text("Class progress").click()
+    expect(page.get_by_text("Not started").first).to_be_visible()
+    task = PracticalTask.objects.get(title="Measured steering")
+    sign_out(page)
+    sign_in(page, base, student.email)
+    page.goto(base + reverse("practicals:student_task_detail", args=[task.pk]))
+    with page.expect_download() as download:
+        page.get_by_text("angles.csv").click()
+    assert download.value.path().read_bytes() == b"angle\n10\n"
+    page.get_by_role("button", name="Start submission").click()
+    page.get_by_text("Launch Vehicle Steering Response").click()
+    page.locator("#tour-close").click()
+    page.locator("#steering-run").click()
+    expect(page.locator("#task-capture")).to_contain_text("Run saved", timeout=15000)
+    page.get_by_text("Return to draft").click()
+    expect(page.locator("figure svg").first).to_be_visible()
+    page.locator("#id_response_text").fill("Recorded yaw response.")
+    page.get_by_role("button", name="Save draft", exact=True).click()
+    page.locator("#id_file").set_input_files({"name": "result.csv", "mimeType": "text/csv", "buffer": b"yaw\n1\n"})
+    page.get_by_role("button", name="Add evidence file").click()
+    page.get_by_role("button", name="Submit attempt").click()
+    sign_out(page)
+    sign_in(page, base, lecturer.email)
+    page.goto(base + reverse("core:notification_list"))
+    page.get_by_text("Submitted · Measured steering").click()
+    expect(page.locator("figure svg").first).to_be_visible()
+    page.locator("#id_score").fill("84")
+    page.locator("#id_feedback").fill("Good work")
+    page.get_by_role("button", name="Save assessment").click()
+    page.get_by_text("Release to student").click()
+    page.goto(base + reverse("practicals:progress", args=[task.pk]))
+    expect(page.get_by_text("Graded", exact=True)).to_be_visible()
+    with page.expect_download() as report:
+        page.get_by_text("Download class CSV").click()
+    assert b"84.00,100.00,Released" in report.value.path().read_bytes()
+
+
+@pytest.mark.parametrize("module,control", [
+    ("brakelab", "#brake-run"), ("wheel_slip", "#ws-run"), ("bless", "#bless-run"),
+    ("engine_live_data", "#engine-run"), ("battery_energy", "#battery-run"),
+    ("fuel_delivery", "#fuel-run"), ("ect", "#timeline"), ("series_parallel", "#sp-run"),
+    ("p2_hybrid", "#p2-run"), ("micro_hybrid", "#micro-save"), ("micro_hybrid", "#ev-cursor"),
+    ("engine_generator", "#eg-run"), ("edward", "[data-run]"), ("yankson", "#ys-long"),
+])
+def test_student_lab_capture(page, demo_records, live_server, module, control):
+    from apps.practicals.models import LabSnapshot
+
+    draft = demo_records["draft"]
+    task = draft.task
+    task.lab_route = "core:" + module
+    task.save(update_fields=["lab_route"])
+    page.emulate_media(reduced_motion="reduce")
+    sign_in(page, live_server.url, demo_records["student"].email)
+    page.goto(live_server.url + reverse(task.lab_route) + f"?attempt={draft.pk}")
+    page.locator("#tour-close").click()
+    page.set_default_timeout(10000)
+    if control == "#micro-save":
+        page.locator("#ev-mode").select_option("comparison")
+    if module == "battery_energy":
+        page.locator("#battery-input-durationS").fill("3")
+    if module == "fuel_delivery":
+        page.get_by_label("Simulation duration (s)", exact=True).fill("5")
+    if module == "edward":
+        expect(page.locator(".status")).to_contain_text("Ready", timeout=60000)
+    if module == "yankson":
+        page.locator("#ye-record").wait_for(state="attached")
+        page.locator("#ys-workbench details.ys-input-group").evaluate_all("items=>items.forEach(el=>el.open=true)")
+    assert not LabSnapshot.objects.filter(submission=draft).exists()
+    if control == "#ev-cursor":
+        page.locator(control).press("End")
+    elif module == "ect":
+        page.locator(control).fill("12000")
+    else:
+        page.locator(control).click()
+    if module == "engine_live_data":
+        page.wait_for_function("document.querySelector('#engine-export').disabled === false")
+        page.locator("#engine-pause").click()
+    expect(page.locator("#task-capture")).to_contain_text("Run saved", timeout=30000)
+    run = LabSnapshot.objects.get(submission=draft)
+    assert run.module == task.lab_route and run.inputs and run.results
+    assert demo_records["lecturer"].notifications.filter(title__startswith="Run completed").count() == 1
+
+
+def test_progress_refresh_shows_deadline_change(page, demo_records, live_server):
+    from django.utils import timezone
+
+    task = demo_records["draft"].task
+    sign_in(page, live_server.url, demo_records["lecturer"].email)
+    page.clock.install()
+    page.goto(live_server.url + reverse("practicals:progress", args=[task.pk]) + "?outstanding=1")
+    expect(page.get_by_text("0 overdue")).to_be_visible()
+    task.due_at = timezone.now()
+    task.save(update_fields=["due_at"])
+    page.clock.run_for(20100)
+    expect(page.get_by_text("1 overdue")).to_be_visible()
+    expect(page.locator("tbody tr")).to_have_count(1)
