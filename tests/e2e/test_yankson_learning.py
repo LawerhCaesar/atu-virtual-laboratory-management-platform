@@ -58,6 +58,7 @@ def test_learning(page,demo_records,live_server,settings):
         assert page.evaluate('YanksonLab.snapshot().rows.every(row=>row.length===28)')
         assert page.evaluate('YanksonLab.snapshot().rows[230][5]')==(0 if mode=='ckp' else 1)
         loc('#replay').dispatch_event('click')
+        expect(loc('#ys-start-monitor')).to_be_hidden()
         loc('#seek').evaluate("el=>{el.value=200;el.dispatchEvent(new Event('input'))}")
         loc('#single').dispatch_event('click')
         expect(loc('#clock')).to_have_text('2.01 s')

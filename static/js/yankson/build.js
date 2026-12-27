@@ -20,7 +20,7 @@ window.YanksonBuild = {
     "engine-stand.bundle.mjs": "92552819274ddfbbbfe1a9a5fa6b1f8677f5381636d49b00d26089239753e8db",
     "learning-guide.json": "fff0c3163b231f173f3bfabec0b65e2b3d7590d9df42ccebdffda76f0671b17e",
     "authenticated-starting-learning-guide.pdf": "525d9ddab6673d1ca9b07a6a42b2ad33519c73059c966914d250e2d64eab200f",
-    "learning.mjs": "a730ba1c2745d9e66f46de005ac9d8c0fc4a144e5e28ffb739d91de11944cdd7",
+    "learning.mjs": "56ce13d15f75b3beecafb73c46c134ec10c5a702281b4a3b0de2ccc6edb4dc17",
     "Engine-1NZ-bare.png": "abaa25c894f6726343a5ca47516e5860e9c2e1d1b3046ef406bb10c28060d55e"
   }
 };

@@ -900,6 +900,9 @@ function advance(now){
 function replay(data){
  if(manual||!data.frames.length)return;
  lab.pause();stopPlayback();play=data;
+ // The live monitor describes the latest controller sample, never the replay cursor.
+ const monitor=get('ys-start-monitor');
+ if(monitor)monitor.hidden=true;
  $('seek').max=play.frames.length-1;q('.playback').hidden=false;
  const box=$('yl-marks');box.replaceChildren();box.hidden=false;
  for(const [i,label] of data.marks){
