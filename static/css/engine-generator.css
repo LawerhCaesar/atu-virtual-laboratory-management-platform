@@ -6,3 +6,30 @@
 #eg-assembly{position:relative;height:490px;overflow:hidden;border-radius:18px;background:#e5edf1;margin:14px 0;touch-action:none}#eg-assembly canvas{display:block;width:100%;height:100%}.eg-part-label{position:absolute;transform:translate(-50%,-50%);font-size:11px;line-height:1.3;max-width:125px;padding:3px 5px;border-bottom:1px solid #456675;background:#fffffff0;color:#15394c;pointer-events:none;text-align:center}.eg-wide{grid-template-columns:1fr}#eg-cluster{background:#050b12;border-radius:20px;overflow:hidden}#eg-cluster .micro-cluster-needle{transition:none}#eg-report-warning{font-weight:600;color:#714111}.eg-output{container-type:inline-size}@media(max-width:600px){#eg-assembly{height:390px}.eg-part-label{font-size:9px;max-width:80px}#eg-secondary{grid-template-columns:1fr 1fr}}@media print{#eg-report-warning{display:block!important}}
 .eg-label-leaders{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.eg-label-leaders line{stroke:#3f617a;stroke-width:1}.eg-part-label{z-index:1}
 @media(max-width:600px){#eg-cluster{overflow-x:auto}#eg-cluster svg{min-width:660px}}
+
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body.eg-page { background: white !important; }
+  body.eg-page > :not(main),
+  .eg-page #main-content > :not(#eg-app),
+  #eg-app > :not(.eg-workbench),
+  #eg-app .eg-output > :not(#eg-evidence),
+  #eg-evidence > :not(#eg-summary, #eg-provenance, #eg-report-warning) {
+    display: none !important;
+  }
+  .eg-page #main-content, #eg-evidence {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none;
+    font-size: 11pt;
+  }
+  #eg-evidence::before {
+    content: "ATU  /  Engine–Generator · Run summary";
+    display: block;
+    font-size: 18pt;
+    font-weight: 700;
+    margin-bottom: 5mm;
+  }
+  #eg-provenance { font-size: 10pt; overflow-wrap: anywhere; }
+  #eg-summary p { margin: 0; padding: 1.4mm 0; border-bottom: 1px solid #ccd5dc; break-inside: avoid; }
+}

@@ -21,6 +21,7 @@ def test_engine_generator_active_roles(client,role):
     r=client.get(reverse('core:engine_generator'))
     assert r.status_code==200
     assert b'eg-app' in r.content and b'simulation-walkthrough' in r.content
+    assert b'id="eg-timing"' in r.content and b'value="elapsed"' in r.content
     assert b'Gyebi Offei Henry' in r.content and b'0125037M' in r.content
     assert b'Portrait coming soon' not in r.content and b'A short student biography will be added' not in r.content
     u.approval_status='PENDING';u.save()

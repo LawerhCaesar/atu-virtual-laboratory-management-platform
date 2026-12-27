@@ -53,11 +53,11 @@
     [
       "Worked tests you can verify",
       [
-        "Baseline: 18 kW gradual load, external SOC 60%, generator rating 30 kW, LHV 43 MJ/kg, 120 s at 0.1 s. Expect 1201 samples, approximately 0.589619 kWh generated, 157.598429 g fuel, 31.32% case fuel-to-electric efficiency and 22.50 kW peak generation. These check the written model, not a measured vehicle.",
-        "At density 0.74 kg/L the baseline uses about 0.212971 L. Starting with 20 L leaves about 19.787029 L. At a price of 10 currency units/L, the cost is about 2.129709. Change density to 0.8: mass and electrical energy stay the same, but consumed litres change.",
+        "Baseline: 18 kW gradual load, external SOC 60%, generator rating 30 kW, LHV 43 MJ/kg, 120 s at 0.1 s. Expect 1201 samples, approximately 0.589089 kWh generated, 157.459383 g fuel, 31.32% case fuel-to-electric efficiency and 22.50 kW peak generation. These check the written model, not a measured vehicle.",
+        "At density 0.74 kg/L the baseline uses about 0.212783 L. Starting with 20 L leaves about 19.787217 L. At a price of 10 currency units/L, the cost is about 2.127830. Change density to 0.8: mass and electrical energy stay the same, but consumed litres change.",
         "Demand exceeds rating: choose that scenario and run. A steady 45 kW demand with a 15 kW rating leaves about 30 kW shortage after settling. The initial delay/ramp can cause a larger initial shortage.",
         "Low SOC support: external SOC 20%, target 60%, gain 0.15 kW per percentage point gives 6 kW support, capped by Maximum SOC support. SOC is fixed, so the set does not simulate the battery becoming full.",
-        "Delay and ramp: choose steady demand, inspect time zero through the first few seconds. Default command waits 1 s and then rises by at most 8 kW each second. Compare 0.1 s and 0.05 s calculation intervals for time-resolution sensitivity.",
+        "In Advanced settings, Generation ramp timing defaults to elapsed time after delay. With a 1 s delay, 0.1 s steps and an 8 kW/s rise, output is zero at 1 s and 0.8 kW at 1.1 s. Choose Legacy replay to reproduce the earlier 0.589619 kWh reference. Older scenarios select it automatically. For a delay experiment, choose steady demand, inspect time zero through the first few seconds. Default command waits 1 s and then rises by at most 8 kW each second. Compare 0.1 s and 0.05 s calculation intervals for time-resolution sensitivity.",
         "Fuel budget: load 0.1 L and run the baseline. Remaining fuel reaches zero and the deficit becomes positive. Explain why the reference generator still produces output: fuel shutdown is outside this study model."
       ]
     ],
