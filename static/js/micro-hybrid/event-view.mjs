@@ -91,10 +91,19 @@ export function eventView(root, reset) {
     rows.append(row);
     legend.textContent = 'Stop ' + rows.children.length;
   }
+  let captured;
+  function captureRun() {
+    if (!result || captured === result || !window.atuCapture) return;
+    captured = result;
+    const stops = Object.fromEntries(result.schedule.map((row, i) => ['stop' + (i + 1), row]));
+    window.atuCapture({...result.settings, ...stops}, result.events.length ? result.events : [result.summary],
+      row => ({...row, summary: result.summary}));
+  }
   function draw() {
     if (!result) return;
     const e = result.events[+cursor.value];
     const empty = !result.events.length;
+    if (!empty && +cursor.value === result.events.length - 1) captureRun();
     $('jump').selectedIndex = e ? e.stop : 0;
     $('prev').disabled = !e;
     $('next').disabled = empty || +cursor.value === result.events.length - 1;
@@ -291,6 +300,7 @@ export function eventView(root, reset) {
   });
   $('export').onclick = () => {
     if (!result) return;
+    captureRun();
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([JSON.stringify(result)], { type: 'application/json' }));
     a.download = 'stop-start-events.json';

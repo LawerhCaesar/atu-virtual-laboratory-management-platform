@@ -120,7 +120,7 @@ def publish_task(*, task, lecturer):
         notify(
             recipient=enrollment.student,
             category=Notification.Category.TASK,
-            title=f"New practical task: {task.title}",
+            title=f"New practical task: {task.title}"[:180],
             message=f"{task.offering.course.code} has a new practical task due {task.due_at:%d %b %Y, %H:%M}.",
             link=reverse("practicals:student_task_detail", args=[task.pk]),
         )
@@ -206,6 +206,26 @@ def remove_evidence(*, evidence, student):
     evidence.delete()
 
 
+def alert_lecturer(submission, event, *, review=False):
+    task = submission.task
+    if not task.offering.teaching_assignments.filter(lecturer=task.created_by, is_active=True).exists():
+        return
+    notify(
+        recipient=task.created_by, category=Notification.Category.TASK,
+        title=f"{event} · {task.title}"[:180],
+        message=f"{submission.student.full_name} · {task.offering.course.code} · Attempt {submission.attempt_number}",
+        link=reverse("practicals:submission_review", args=[submission.pk]) if review else
+             reverse("practicals:progress", args=[task.pk]),
+    )
+
+
+def alert_completion(submission):
+    if PracticalSubmission.objects.filter(pk=submission.pk, completion_notified_at=None).update(
+        completion_notified_at=timezone.now()
+    ):
+        alert_lecturer(submission, "Run completed · awaiting submission")
+
+
 @transaction.atomic
 def formally_submit(*, submission, student):
     submission = PracticalSubmission.objects.select_for_update(of=("self",)).select_related(
@@ -230,6 +250,7 @@ def formally_submit(*, submission, student):
         else PracticalSubmission.Status.RESUBMITTED
     )
     submission.submitted_at = timezone.now()
+    alert_lecturer(submission, submission.get_status_display(), review=True)
     submission.full_clean()
     submission.save(
         update_fields=["status", "submitted_at", "resource_version", "updated_at"]
@@ -283,7 +304,7 @@ def return_for_resubmission(*, submission, lecturer, feedback):
     notify(
         recipient=submission.student,
         category=Notification.Category.RESUBMISSION,
-        title=f"Resubmission requested: {submission.task.title}",
+        title=f"Resubmission requested: {submission.task.title}"[:180],
         message=feedback,
         link=reverse("practicals:student_task_detail", args=[submission.task_id]),
     )
@@ -337,7 +358,7 @@ def release_result(*, assessment, lecturer):
     notify(
         recipient=assessment.submission.student,
         category=Notification.Category.RESULT,
-        title=f"Result released: {assessment.submission.task.title}",
+        title=f"Result released: {assessment.submission.task.title}"[:180],
         message="Your assessment feedback and result are now available.",
         link=reverse("practicals:result_detail", args=[assessment.pk]),
     )
@@ -485,6 +506,8 @@ def accept_integration_return(*, raw_body, payload, signature):
     submission.output_summary = json.dumps(outputs, ensure_ascii=True)[:5000]
     submission.integration_payload = outputs
     submission.run_completed_at = timezone.now()
+    if returned_status == "completed":
+        alert_completion(submission)
     submission.save(
         update_fields=[
             "run_session_id",

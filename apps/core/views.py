@@ -124,9 +124,17 @@ def dashboard(request):
             teaching_assignments__is_active=True,
             is_active=True,
         ).distinct().count()
-        context["task_count"] = PracticalTask.objects.filter(created_by=request.user).count()
+        tasks = PracticalTask.objects.filter(
+            created_by=request.user, offering__is_active=True,
+            offering__teaching_assignments__lecturer=request.user,
+            offering__teaching_assignments__is_active=True,
+        )
+        context["task_count"] = tasks.count()
+        context["recent_tasks"] = tasks.filter(status=PracticalTask.Status.PUBLISHED).select_related(
+            "offering__course"
+        ).order_by("-published_at")[:5]
         context["review_count"] = PracticalSubmission.objects.filter(
-            task__created_by=request.user,
+            task__in=tasks,
             status__in=[
                 PracticalSubmission.Status.SUBMITTED,
                 PracticalSubmission.Status.RESUBMITTED,

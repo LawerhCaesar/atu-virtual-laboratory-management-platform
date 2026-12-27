@@ -4,7 +4,9 @@ from django import forms
 from django.conf import settings
 
 from apps.academics.models import CourseOffering
+from apps.core.laboratory import SYSTEM_MODELS
 
+from .materials import MaterialField
 from .models import ApprovedResource, Assessment, PracticalSubmission, PracticalTask
 
 
@@ -39,7 +41,25 @@ class ResourceAvailabilityForm(forms.Form):
     confirm = forms.BooleanField(label="I understand that disabling blocks future use and pending signed returns, while existing records are retained.")
 
 
+
 class PracticalTaskForm(forms.ModelForm):
+    lab_route = forms.ChoiceField(
+        label="Built-in simulation", required=False,
+        choices=[("", "No linked simulation")] + [
+            (m["route_name"], m["title"]) for group in SYSTEM_MODELS.values() for m in group
+        ],
+        help_text="Students launch from their draft. A new run replaces the previous snapshot until submission.",
+    )
+    files = MaterialField(label="Task materials", required=False,
+                          help_text="Select up to five PDF, DOCX, XLSX, CSV or TXT files. Maximum 20 MB each.")
+
+    def clean(self):
+        data = super().clean()
+        kept = self.instance.materials.count() if self.instance.pk else 0
+        if kept + len(data.get("files", [])) - len(data.get("remove_materials", [])) > 5:
+            self.add_error("files", "A task can have up to five files.")
+        return data
+
     due_at = forms.DateTimeField(
         widget=forms.DateTimeInput(attrs={"type": "datetime-local"}),
         input_formats=["%Y-%m-%dT%H:%M"],
@@ -57,12 +77,19 @@ class PracticalTaskForm(forms.ModelForm):
             "max_score",
             "max_resubmissions",
             "resources",
+            "lab_route",
         )
         widgets = {"resources": forms.CheckboxSelectMultiple}
 
     def __init__(self, *args, lecturer, **kwargs):
         super().__init__(*args, **kwargs)
         self.lecturer = lecturer
+        if self.instance.pk and self.instance.materials.exists():
+            self.fields["remove_materials"] = forms.ModelMultipleChoiceField(
+                queryset=self.instance.materials.all(), required=False, widget=forms.CheckboxSelectMultiple,
+                label="Select files to remove on save",
+            )
+            self.fields["remove_materials"].label_from_instance = lambda obj: obj.original_name
         self.fields["offering"].queryset = CourseOffering.objects.filter(
             is_active=True,
             teaching_assignments__lecturer=lecturer,

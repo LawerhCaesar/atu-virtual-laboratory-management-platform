@@ -13,6 +13,7 @@ from django.views.decorators.http import require_POST
 from apps.accounts.decorators import administrator_required, lecturer_required, student_required
 from apps.auditlog.services import record_event
 
+from .materials import save_materials
 from .forms import (
     ApprovedResourceForm,
     ResourceAvailabilityForm,
@@ -32,6 +33,7 @@ from .models import (
 )
 from .services import (
     add_evidence,
+    alert_completion,
     accept_integration_return,
     approve_resource,
     change_resource_availability,
@@ -145,21 +147,27 @@ def resource_approve(request, resource_id):
 
 @lecturer_required
 def lecturer_task_list(request):
-    tasks = PracticalTask.objects.filter(created_by=request.user).select_related(
+    tasks = PracticalTask.objects.filter(
+        created_by=request.user, offering__is_active=True,
+        offering__teaching_assignments__lecturer=request.user,
+        offering__teaching_assignments__is_active=True,
+    ).select_related(
         "offering__course", "offering__academic_year"
     )
     return render(request, "practicals/lecturer_task_list.html", {"tasks": tasks})
 
 
 @lecturer_required
+@transaction.atomic
 def task_create(request):
-    form = PracticalTaskForm(request.POST or None, lecturer=request.user)
+    form = PracticalTaskForm(request.POST if request.method == "POST" else None, request.FILES or None, lecturer=request.user)
     if request.method == "POST" and form.is_valid():
         task = form.save(commit=False)
         task.created_by = request.user
         task.full_clean()
         task.save()
         form.save_m2m()
+        save_materials(task, form.cleaned_data)
         record_event(actor=request.user, action="PRACTICAL_TASK_CREATED", target=task)
         messages.success(request, "Practical task saved as a draft.")
         return redirect("practicals:lecturer_task_list")
@@ -167,17 +175,19 @@ def task_create(request):
 
 
 @lecturer_required
+@transaction.atomic
 def task_edit(request, task_id):
-    task = get_object_or_404(PracticalTask, pk=task_id, created_by=request.user)
+    task = get_object_or_404(PracticalTask.objects.select_for_update(), pk=task_id, created_by=request.user)
     if task.status != PracticalTask.Status.DRAFT:
         messages.error(request, "Only draft tasks can be edited.")
         return redirect("practicals:lecturer_task_list")
-    form = PracticalTaskForm(request.POST or None, instance=task, lecturer=request.user)
+    form = PracticalTaskForm(request.POST if request.method == "POST" else None, request.FILES or None, instance=task, lecturer=request.user)
     if request.method == "POST" and form.is_valid():
         task = form.save(commit=False)
         task.full_clean()
         task.save()
         form.save_m2m()
+        save_materials(task, form.cleaned_data)
         record_event(actor=request.user, action="PRACTICAL_TASK_UPDATED", target=task)
         messages.success(request, "Draft task updated.")
         return redirect("practicals:lecturer_task_list")
@@ -185,10 +195,11 @@ def task_edit(request, task_id):
 
 
 @lecturer_required
+@transaction.atomic
 def task_publish(request, task_id):
     if request.method != "POST":
         return HttpResponseNotAllowed(["POST"])
-    task = get_object_or_404(PracticalTask, pk=task_id, created_by=request.user)
+    task = get_object_or_404(PracticalTask.objects.select_for_update(), pk=task_id, created_by=request.user)
     try:
         publish_task(task=task, lecturer=request.user)
     except ValueError as exc:
@@ -268,9 +279,10 @@ def submission_start(request, task_id):
 
 
 @student_required
+@transaction.atomic
 def submission_workspace(request, submission_id):
     submission = get_object_or_404(
-        PracticalSubmission.objects.select_related(
+        PracticalSubmission.objects.select_for_update(of=("self",)).select_related(
             "task__offering__course", "resource"
         ).prefetch_related("evidence_files"),
         pk=submission_id,
@@ -281,8 +293,16 @@ def submission_workspace(request, submission_id):
     form = SubmissionForm(request.POST or None, instance=submission, task=submission.task)
     if request.method == "POST" and form.is_valid():
         submission = form.save(commit=False)
+        if not submission.task.offering.enrollments.filter(student=request.user, is_active=True).exists():
+            raise PermissionDenied
+        if (submission.task.status != PracticalTask.Status.PUBLISHED or not submission.task.offering.is_active
+                or timezone.now() > submission.task.due_at):
+            messages.error(request, "This task is closed for editing.")
+            return redirect("practicals:student_task_detail", task_id=submission.task_id)
         submission.full_clean()
         submission.save()
+        if submission.run_status == PracticalSubmission.RunStatus.COMPLETED:
+            alert_completion(submission)
         record_event(actor=request.user, action="SUBMISSION_DRAFT_UPDATED", target=submission)
         messages.success(request, "Draft response saved.")
         return redirect("practicals:submission_workspace", submission_id=submission.pk)
@@ -385,7 +405,9 @@ def evidence_download(request, evidence_id):
 @lecturer_required
 def review_queue(request):
     submissions = PracticalSubmission.objects.filter(
-        task__created_by=request.user,
+        task__created_by=request.user, task__offering__is_active=True,
+        task__offering__teaching_assignments__lecturer=request.user,
+        task__offering__teaching_assignments__is_active=True,
     ).exclude(status=PracticalSubmission.Status.DRAFT).select_related(
         "task__offering__course", "student"
     )
@@ -394,7 +416,11 @@ def review_queue(request):
 
 def _lecturer_submission(request, submission_id):
     return get_object_or_404(
-        PracticalSubmission.objects.filter(task__created_by=request.user).select_related(
+        PracticalSubmission.objects.filter(
+            task__created_by=request.user, task__offering__is_active=True,
+            task__offering__teaching_assignments__lecturer=request.user,
+            task__offering__teaching_assignments__is_active=True,
+        ).exclude(status=PracticalSubmission.Status.DRAFT).select_related(
             "task__offering__course", "student", "resource"
         ).prefetch_related("evidence_files"),
         pk=submission_id,

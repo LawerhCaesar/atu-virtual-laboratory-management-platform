@@ -1,0 +1,6 @@
+{% if task.materials.all %}
+<h2 class="h5">Task materials</h2>
+<ul>{% for item in task.materials.all %}
+<li><a href="{% url 'practicals:material' item.pk %}">{{ item.original_name }}</a> · {{ item.size_bytes|filesizeformat }}</li>
+{% endfor %}</ul>
+{% endif %}

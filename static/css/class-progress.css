@@ -1,0 +1,27 @@
+#class-progress .dashboard-card { height: 100%; overflow-wrap: anywhere; }
+#class-progress th { overflow-wrap: anywhere; }
+#class-progress caption { padding-inline: 1rem; }
+@media (max-width: 767px) {
+  #class-progress .dashboard-card { padding: 1rem; }
+  #class-progress .metric { font-size: 1.7rem; }
+  #class-progress table, #class-progress tbody, #class-progress caption { display: block; }
+  #class-progress thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  #class-progress tbody tr { display: block; padding: 1rem; border-bottom: 1px solid #cdd9e8; }
+  #class-progress tbody th { display: block; padding: 0 0 .5rem; }
+  #class-progress td {
+    display: flex;
+    gap: .5rem;
+    justify-content: flex-end;
+    align-items: center;
+    padding: .35rem 0;
+    border: 0;
+    overflow-wrap: anywhere;
+  }
+  #class-progress td::before { content: attr(data-label); margin-right: auto; color: #4c617a; }
+}

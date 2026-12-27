@@ -1013,7 +1013,10 @@ function initialise() {
       ? "Show input controls"
       : "Hide input controls";
   });
-  byId("engine-pause").addEventListener("click", () => pause("Paused"));
+  byId("engine-pause").addEventListener("click", () => {
+    pause("Paused");
+    if (simulation.history.length) window.atuCapture?.(simulation.result.inputs, simulation.history);
+  });
   byId("engine-reset").addEventListener("click", () => {
     pause();
     simulation.reset();

@@ -16,6 +16,12 @@
   ui.querySelector('.grid').id = 'ect-readings';
   ui.querySelector('.plots').id = 'ect-plots';
   ui.querySelector('.tag').textContent = 'ECT sensor · supplied reference logic';
+  if (window.atuCapture) {
+    lab.host.addEventListener('ect:sample', ({detail}) => {
+      if (detail.timeS >= lab.config.stopTimeS - 1e-9)
+        window.atuCapture(lab.config, window.AmachieECT.simulate(lab.config).samples);
+    });
+  }
   window.enhanceECT(lab,window.ECTLearningGuide);
   // Preserve state on back-forward cache restoration, pause it on any departure.
   window.addEventListener('pagehide', () => lab.pause());

@@ -89,6 +89,7 @@ class PracticalTask(models.Model):
     offering = models.ForeignKey(CourseOffering, on_delete=models.PROTECT, related_name="practical_tasks")
     title = models.CharField(max_length=180)
     instructions = models.TextField()
+    lab_route = models.CharField(max_length=80, blank=True)
     question = models.TextField()
     evidence_requirements = models.TextField(
         help_text="State the plots, metrics, files, screenshots or other evidence students must submit."
@@ -174,6 +175,7 @@ class PracticalSubmission(models.Model):
     )
     output_summary = models.TextField(blank=True)
     integration_payload = models.JSONField(default=dict, blank=True)
+    completion_notified_at = models.DateTimeField(null=True, blank=True)
     submitted_at = models.DateTimeField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -326,3 +328,23 @@ class IntegrationSession(models.Model):
 
     def __str__(self):
         return f"Integration session {self.public_id}"
+
+
+def material_path(instance, filename):
+    return f"task-materials/{instance.task_id}/{uuid.uuid4().hex}{Path(filename).suffix.lower()}"
+
+
+class TaskMaterial(models.Model):
+    task = models.ForeignKey(PracticalTask, related_name="materials", on_delete=models.CASCADE)
+    file = models.FileField(upload_to=material_path)
+    original_name = models.CharField(max_length=255)
+    size_bytes = models.PositiveIntegerField()
+
+
+class LabSnapshot(models.Model):
+    submission = models.OneToOneField(PracticalSubmission, related_name="snapshot", on_delete=models.CASCADE)
+    module = models.CharField(max_length=80)
+    inputs = models.JSONField()
+    results = models.JSONField()
+    traces = models.JSONField()
+    captured_at = models.DateTimeField(auto_now=True)

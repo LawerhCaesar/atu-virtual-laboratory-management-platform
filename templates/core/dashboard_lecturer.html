@@ -5,10 +5,24 @@
 <h1 class="h2 mb-2">Welcome, {{ user.full_name }}</h1>
 <p class="text-secondary mb-4">Create practical tasks, connect approved resources, review evidence and release feedback.</p>
 <div class="row g-4">
-  <div class="col-md-4"><a class="dashboard-card" href="{% url 'practicals:lecturer_task_list' %}"><span class="metric">{{ task_count }}</span><strong>Practical tasks</strong><span>Create, edit and publish practical questions.</span></a></div>
+  <div class="col-md-4"><a class="dashboard-card" href="{% url 'practicals:lecturer_task_list' %}"><span class="metric">{{ task_count }}</span><strong>Practical tasks</strong><span>Publish tasks, track class progress and download reports.</span></a></div>
   <div class="col-md-4"><div class="dashboard-card muted"><span class="metric">{{ assigned_offering_count }}</span><strong>Assigned offerings</strong><span>Your task forms are restricted to these course offerings.</span></div></div>
   <div class="col-md-4"><a class="dashboard-card" href="{% url 'practicals:review_queue' %}"><span class="metric">{{ review_count }}</span><strong>Submissions awaiting review</strong><span>Open evidence, return work or save an assessment.</span></a></div>
   <div class="col-md-4"><a class="dashboard-card" href="{% url 'practicals:review_queue' %}"><strong>Assessment records</strong><span>Manage feedback, scores and controlled result release.</span></a></div>
 </div>
+{% if recent_tasks %}
+<section class="mt-4" aria-labelledby="recent-tasks">
+  <h2 id="recent-tasks" class="h4">Class progress</h2>
+  <p class="text-secondary">Choose a recently published task to see who has started, submitted or needs a reminder.</p>
+  <div class="list-group">
+    {% for task in recent_tasks %}
+    <a class="list-group-item list-group-item-action d-flex flex-wrap justify-content-between p-3" href="{% url 'practicals:progress' task.pk %}">
+      <strong>{{ task.offering.course.code }} · {{ task.title }}</strong>
+      <span>Due {{ task.due_at|date:"j M Y, H:i" }} →</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
 {% include "includes/engine_workspace_card.html" %}
 {% endblock %}

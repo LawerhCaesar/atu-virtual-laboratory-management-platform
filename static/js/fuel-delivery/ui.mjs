@@ -341,7 +341,10 @@ function initialise() {
           showError(new Error(sim.error));
           return;
         }
-        if (!sim.running) pause();
+        if (!sim.running) {
+          pause();
+          if (sim.history.length) window.atuCapture?.(sim.history.at(-1).inputs, sim.history, row => row.outputs);
+        }
         if (!sim.running || performance.now() - lastRender >= 100) {
           render();
           lastRender = performance.now();
