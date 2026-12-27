@@ -106,6 +106,7 @@
     // Presets and live inputs are assembled first. Every route crosses these constraints.
     window.YanksonPractical?.mapInputs(u);
     window.YanksonCircuit?.mapInputs(u);
+    window.YanksonLearning?.restrict(u, rows.at(-1));
     const newFrame = before - lastCANAttempt >= parameters[8] - 1e-9;
     if (newFrame) lastCANAttempt = before;
     inputs.push([before, ...u]);

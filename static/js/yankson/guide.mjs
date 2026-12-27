@@ -29,6 +29,12 @@ export async function mountGuide(help) {
     const intro = document.createElement("p");
     intro.textContent =
       "Start with the simple walkthrough, then use the circuit equations, test cases and complete signal glossary. The downloadable guide contains the same material.";
+    if (window.YanksonLearning) {
+      intro.textContent = "Choose a practice match or verify your device. Test spoken command checks the words only. For a voice start, release after half a second, press Enable mic and say Hey Start after Ready. A continuous 1.50 s hold requests a direct start. Use Advanced inputs for the worksheets and sensor faults. Save each trial before resetting. The original PDF describes the standard layout.";
+      data.sections = data.sections.map(([title,paragraphs])=>[title, paragraphs.filter(text=>
+        !text.startsWith("From 22 November") && !text.startsWith("Simulation and device controls") && !text.startsWith("Use Collapse inputs")
+      ).map(text=>text.replace("initially Start","initially Hey Start").replace("Keep Start as","Keep Hey Start as"))]);
+    }
     const link = document.createElement("a");
     link.className = "btn btn-outline-primary";
     link.textContent = "Download complete learning guide (PDF)";

@@ -336,7 +336,11 @@ def series_parallel(request):
 
 @roles_required(User.Role.ADMINISTRATOR, User.Role.LECTURER, User.Role.STUDENT)
 def yankson(request):
-    return render(request, "core/yankson.html")
+    from django.conf import settings
+    staff = request.user.role in (User.Role.ADMINISTRATOR, User.Role.LECTURER)
+    mode = getattr(settings, "YANKSON_LEARNING_MODE", "preview")
+    enabled = mode == "live" or (mode == "preview" and staff and request.GET.get("learning") == "1")
+    return render(request, "core/yankson.html", {"learning_lab": enabled, "learning_staff": staff})
 
 
 @roles_required(User.Role.ADMINISTRATOR, User.Role.LECTURER, User.Role.STUDENT)
