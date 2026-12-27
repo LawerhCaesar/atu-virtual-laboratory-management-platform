@@ -129,7 +129,8 @@
   let permissionWallEpoch = null;
   let livePermissionInvalid = false;
   let lastDecision = null;
-  let command = "Start",
+  const defaultPhrase = document.getElementById?.("yl-template") ? "Hey Start" : "Start";
+  let command = defaultPhrase,
     active = null,
     contact = null,
     contactRAF = 0,
@@ -211,7 +212,7 @@
       return;
     }
     if (
-      normalize(value) !== "start" &&
+      normalize(value) !== normalize(defaultPhrase) &&
       normalize(value) !== normalize(command) &&
       !(
         testedDraft?.matched &&
@@ -229,7 +230,7 @@
     updateCommand();
   }
   $("#yp-save").onclick = () => save($("#yp-command").value);
-  $("#yp-default").onclick = () => save("Start");
+  $("#yp-default").onclick = () => save(defaultPhrase);
   updateCommand();
   $("#yp-check").onclick = async () => {
     const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -489,6 +490,8 @@
     result(detail) {
       const request = detail.context;
       const matched = detail.matched;
+      const elapsedMs = detail.receivedMonotonicMs - request.wallStart;
+      const capturedAt = request.modelStart + Math.floor(elapsedMs/10)*0.01;
       $("#yp-transcript").textContent =
         "Recognized: " + detail.phrase + " · normalized: " + detail.normalized;
       window.dispatchEvent(
@@ -499,7 +502,7 @@
               detail.mode === "diagnostic"
                 ? (localVoice ? "on-device phrase-only diagnostic" : "browser phrase-only diagnostic")
                 : (localVoice ? "on-device recognition production" : "browser recognition production"),
-            captureModelTime: lab.time,
+            captureModelTime: capturedAt,
           },
         }),
       );
@@ -542,7 +545,14 @@
       lab.syncClock();
       const current = lab.row;
       const wallElapsed = (performance.now() - request.wallStart) / 1000;
+      // Anchor the final callback to the original request. Processing or manual
+      // finish delays must never make an old final result fresh again.
+
       const valid =
+        detail.receivedMonotonicMs >= request.wallStart &&
+        detail.receivedMonotonicMs <= performance.now() &&
+        performance.now()-detail.receivedMonotonicMs <= lab.parameters[20]*1000 &&
+        capturedAt <= lab.time + 1e-9 && lab.time - capturedAt <= lab.parameters[20]+1e-9 &&
         request.runId === lab.runId &&
         request.generation === lab.generation &&
         request.epoch === current[24] &&
@@ -564,7 +574,7 @@
         return;
       }
       liveVoiceRequest = true;
-      try { lab.voice(lab.time, localVoice ? "on-device recognition production" : "browser recognition production"); } finally { liveVoiceRequest = false; }
+      try { lab.voice(capturedAt, localVoice ? "on-device recognition production" : "browser recognition production"); } finally { liveVoiceRequest = false; }
       const decision = {
         source: localVoice ? "on-device recognition production" : "browser recognition production",
         accepted: !!lab.row[14],
@@ -662,7 +672,7 @@
       await YanksonLocalSpeech.prepare(host.dataset.voiceLibrary,host.dataset.voiceModel);
       localVoice=true;rememberVoice("local");
       $("#yp-language").value="en-US";$("#yp-language").disabled=true;
-      $("#yp-local-status").textContent="On-device voice ready. Select Test spoken command and say Start. For an engine start, first make a valid short contact, then select Listen. Audio stays on this device.";
+      $("#yp-local-status").textContent="On-device voice ready. Select Test spoken command and say "+command+". For an engine start, first make a valid short contact, then select Listen. Audio stays on this device.";
       $("#yp-local-prepare").textContent="On-device voice ready";$("#yp-browser-voice").hidden=false;
     }catch(error){
       localVoice=false;rememberVoice("browser");
@@ -944,6 +954,11 @@
     }
     if (active?.mode === "production" && !r[2])
       invalidate("Permission expired or consumed.");
+    if (previousAuthorization && !r[2]) {
+      const ended = r[1] === 0 && !r[27] ? "Permission expired. Press again. 0.0 s remaining." : "Permission closed. 0.0 s remaining.";
+      $("#yp-contact-classification").textContent = ended;
+      $("#yp-contact-result").textContent = ended;
+    }
     if (previousAuthorization && !r[2] && r[1] < 2) {
       reasonPinned = false;
       if (lastSpeechFailure?.epoch === r[24]) {
@@ -1007,7 +1022,12 @@
   });
   for (const name of ["pause", "reset", "stop"])
     window.addEventListener("yankson:" + name, () => {
-      if (lab.row[2]) livePermissionInvalid = true;
+      if (lab.row[2]) {
+        livePermissionInvalid = true;
+        $("#yp-contact-classification").textContent = "Permission closed. Press again. 0.0 s remaining.";
+        $("#yp-contact-result").textContent = $("#yp-contact-classification").textContent;
+        note("Permission closed. Press again.");
+      }
       invalidate("Experiment " + name + ".");
       cancelContact(name);
       $("#yp-listen-help").textContent = "Unavailable: the experiment stopped or paused. Make a fresh matched short contact before listening.";

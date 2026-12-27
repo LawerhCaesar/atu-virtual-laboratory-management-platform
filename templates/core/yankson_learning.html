@@ -1,0 +1,75 @@
+{% load static %}<a href="?learning=0">Standard experiment</a>
+<template id="yl-template">
+<div id="yl">
+<div class="heading">
+  <h2>Authenticated engine starting</h2>
+  <div class="tabs" aria-label="Display">
+   <button id="showEngine" aria-pressed="true"><i data-icon="engine"></i>Engine</button>
+   <button id="showCircuit" aria-pressed="false"><i data-icon="circuit"></i>Technical circuit</button>
+  </div>
+</div>
+<div class="workspace">
+<section id="lab">
+ <div class="display" id="display">
+ <div class="stage">
+   <section id="motor">
+    <div class="dialColumn">
+     <div class="eyebrow">Engine speed</div>
+     <svg id="dial" aria-label="Simulated tachometer" viewBox="0 0 264 223"></svg>
+    </div>
+    <div class="machine">
+     <div class="floor"></div>
+     <div class="driveFrame"><div id="drive"><img src="{% static 'js/yankson/Engine-1NZ-bare.png' %}" alt="Toyota 1NZ-style engine with a simulated four-pulley accessory drive" draggable="false"/><canvas id="pulleys" width="830" height="986" aria-label="Crankshaft, water pump, alternator and air conditioning pulleys"></canvas></div></div><button id="inspect" aria-pressed="false" aria-label="Toggle close view of the drive belt" title="View the accessory drive"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22M6 10h8" /><path class="plus" d="M10 6v8"/></svg><span id="inspectLabel">Inspect drive</span></button>
+     <div class="tag">Toyota 1NZ <em></em> 1.5 L <em></em> Inline four</div>
+    </div>
+    <div class="readings">
+     <div class="eyebrow">Live readings</div>
+     <div><i data-icon="battery"></i>Battery<b id="vb"></b></div>
+     <div><i data-icon="bolt"></i>Starter relay<b id="relay"></b></div>
+     <div><i data-icon="power"></i>Run supply<b id="supply"></b></div>
+     <div><i data-icon="wave"></i>CAN speed<b id="can"></b></div>
+    </div>
+   </section>
+   <section id="circuit" hidden>
+    <div class="schematic"><svg id="wires" viewBox="0 0 1200 360" role="group" aria-label="Interactive starting circuit"></svg><svg id="scopeSVG" viewBox="0 0 1200 360" role="img" aria-label="Crank and cam position feedback over 720 degrees"></svg></div>
+    <div class="legend"><span style="--c:#ffb84c">Battery</span><span style="--c:#52d8ff">Inputs</span><span style="--c:#43e2b4">Relay control</span><span style="--c:#bf9aff">CAN feedback</span><span style="--c:#92a3b5">Inactive</span><span style="--c:#ff737a">Fault</span><span style="--c:#e5acff">CMP</span><span id="scopeCaption" hidden>Illustrative signals by shaft angle · use replay to pause and inspect</span><button id="scopeButton" type="button">CKP + CMP scope</button><button id="helpCircuit"><i data-icon="info"></i>Signal guide</button></div>
+   </section>
+ </div>
+ <div class="status"><div class="state" id="state"></div><div id="why" role="status" aria-live="polite"></div><div class="spacer"></div><button id="stop"><i data-icon="stop"></i>Stop</button><button id="replay" title="Inspect this recording"><i data-icon="replay"></i><span id="replayLabel">Replay run</span></button></div>
+ <div class="playback" hidden><button id="pause">Pause</button><button id="single">+0.01 s</button><button id="step" title="Advance 0.10 seconds">+0.10 s</button><input type="range" id="seek" aria-label="Replay position" min="0"><output id="clock"></output><select aria-label="Replay speed" id="speed"><option value=".10">0.10×</option><option value=".25" selected>0.25×</option><option value=".5">0.5×</option><option value="1">1×</option></select><button id="exit">Exit</button></div>
+ </div>
+
+<div id="yl-marks" hidden></div><p id="yl-note" hidden role="status"></p>
+<div id="actions"><div class="action" id="yl-touch"></div><div class="action voice" id="yl-speech"></div></div>
+<div class="bottom"><button id="logs">Record and review</button><button id="restore">Restore and retest</button><button id="reset">Reset run</button></div>
+<details id="yl-compare"><summary>Compare baseline, fault and recovery</summary><p>Save each run before resetting. Select a row to inspect its samples.</p><div id="yl-slots"></div></details>
+</section></div></div>
+<div id="yl-tools">
+<div id="studySlot"></div>
+<button id="bench"><i data-icon="circuit"></i>Relay exercise<i data-icon="right"></i></button>
+ <div id="manual" hidden>
+ <p>Operate each coil separately. The engine model stays off during this exercise.</p>
+ <label class="line"><input id="m1" type="checkbox">K1 · Starter relay</label>
+ <label class="line"><input id="m2" type="checkbox">K2 · Run relay</label>
+ <label class="line"><input id="mf" checked type="checkbox">Supply fuse</label>
+ <div class="calcs">Terminal B <output id="terminalB"></output></div>
+ <div class="calcs">Terminal S <output id="terminalS"></output></div>
+ <div class="calcs">Run supply <output id="terminalRun"></output></div>
+ <button id="openRelays">Reset to open</button><button id="exitManual">Return to automatic</button>
+ </div>
+
+<details open><summary>Crank and cam sensors</summary>
+<label>Shaft feedback<select id="shaft"><option value="normal">Both connected</option><option value="ckp">CKP disconnected</option><option value="cmp">CMP disconnected</option></select></label>
+<p id="shaftHelp">Set before starting. This exercise requires both sensors for firing. The crank sensor supplies speed and the cam sensor identifies the cycle.</p>
+<button type="button" id="openScope">View both signals</button></details>
+
+<details><summary>Practical assessment · 10 marks</summary>
+<p>Predict the result. Run a baseline, change one setting, then restore it. Capture the earliest changed signal and time, a second measurement that excludes another cause and the restored reading.</p>
+<p>Two marks each for prediction, controlling one change, measurements with units and time, distinguishing causes, and justified recovery.</p>
+<button id="yl-print">Print worksheet</button></details>
+{% if learning_staff %}<details><summary>Lecturer fault exercise</summary>
+<label>Difficulty<select id="difficulty"><option>Guided</option><option>Independent</option></select></label>
+<label>Single cause<select id="cause"><option value="starter">Starter feed</option><option value="run">Run supply</option><option value="canh">CAN high</option><option value="voice">Command line</option></select></label>
+<button id="assign">Set concealed fault for this bench</button><p id="task"></p>
+<p>Close this drawer before handing over the bench. Review the three saved traces and worksheet against the rubric. Use Lecturer exercises for saved class questions.</p></details>{% endif %}
+</div></template>

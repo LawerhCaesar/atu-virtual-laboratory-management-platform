@@ -352,6 +352,7 @@ window.addEventListener("yankson:telemetry", (e) => {
   const delivered = deliveredRow(lab.row);
   supplementary.push({
     ...telemetry,
+    ...(window.YanksonLearning?.record(lab.row, delivered, telemetry) || {}),
     runId: lab.runId,
     starterRequest: lab.row[3],
     energizedStarter: delivered[3],
@@ -817,6 +818,17 @@ mountWorkbench();
 window.YanksonEvidence?.setInitialConfiguration(configuration());
 const { mountEvidenceControls } = await import(window.YanksonAssetURL("./experiments.mjs", import.meta.url));
 mountEvidenceControls();
+if (document.getElementById('yl-template')) {
+  try {
+    const {mountLearning}=await import(window.YanksonAssetURL('./learning.mjs',import.meta.url));
+    mountLearning();
+  } catch(error) {
+    console.error(error);
+    document.getElementById('ys-layout-loading').textContent='Learning panel unavailable. Return to the standard experiment using the link above.';
+    window.YanksonLab.pause();
+    throw error;
+  }
+}
 document.getElementById('ys-layout-source').hidden=false;
 document.getElementById('ys-layout-source').dataset.ready='true';
 document.getElementById('ys-layout-loading').remove();

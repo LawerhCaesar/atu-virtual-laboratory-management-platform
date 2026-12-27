@@ -135,7 +135,7 @@
             normalized: normalize(transcript),
             matched: normalize(transcript) !== "" && normalize(transcript) === normalize(phrase),
             requestId: request.id, mode, context,
-            receivedMonotonicMs: now(),
+            receivedMonotonicMs: request.finalReceivedAt,
           };
           report(request, "result", detail);
           finish(request, "RESULT", (detail.matched ? "MATCH" : "NO MATCH") + " — recognized “" + transcript + "”.", true);
@@ -155,6 +155,7 @@
           preview(partials.map(item => item[0]?.transcript || "").join(" ").trim());
           request.finalText = finals.length && !request.pendingInterim && finals.every(item => item[0]?.transcript?.trim())
             ? finals.map(item => item[0].transcript.trim()).join(" ") : "";
+          request.finalReceivedAt = request.finalText ? now() : null;
           report(request, "result-callback", { finalCount: finals.length, interimCount: partials.length });
           if (!context.manualFinish && request.finalText) submitFinal();
         };
