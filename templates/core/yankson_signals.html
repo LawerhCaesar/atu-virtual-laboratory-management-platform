@@ -1,0 +1,22 @@
+{% load static %}
+<template id="signal-template">
+<link rel="stylesheet" href="{% static 'css/yankson-signals.css' %}">
+<div id="atu-shaft-lab">
+<div class="shell">
+<div id="tabs" class="tabs" role="group" aria-label="Experiment views">
+<button data-view="engine">Engine</button><button data-view="circuit">Circuit</button><button data-view="wheels">Trigger wheels</button><button data-view="condition">ECU signals</button><button data-view="can">CAN data</button>
+<select id="more" aria-label="More learning views"><option value="">More views</option><option value="scope">Oscilloscope</option><option value="fault">Fault diagnosis</option><option value="components">Components</option></select>
+</div>
+<div class="desk">
+<div class="bar"><strong id="title"></strong><span>Crank <b id="speed"></b> rpm</span><span>Cam <b class="cm" id="camSpeed"></b> rpm</span></div>
+<div class="area">
+<div id="powertrain" class="motorgrid" hidden><canvas id="gauge" class="big" width="490" height="470"></canvas><div id="motor"><div id="driveSlot"></div></div><div class="side" id="engSide"></div></div>
+<div id="network" class="sheet" hidden><div class="fullnet"><svg id="wires" viewBox="0 0 1200 360" role="img" aria-label="Supply, control and feedback paths"></svg></div><div class="mobileCircuit" id="compactNet"></div><div class="path micro"><span class="warn">━ Power</span><span class="ck">━ Input</span><span class="yes">━ Relay</span><span class="cm">━ Feedback</span><span class="no">━ Fault</span><button id="zoomNet" aria-pressed="false">Zoom circuit</button><button data-view="components">Inspect components</button></div></div>
+
+<select hidden id="fault" aria-label="Fault for a fresh run"><option value="normal">No fault</option><option value="mystery">Mystery fault</option><option value="cmp">Cam signal lost</option><option value="ckp">Crank signal lost</option><option value="can">CAN drop</option><option value="bad">Wrong CAN ID</option><option value="ign">No ignition</option><option value="mic">Wrong phrase</option></select><div id="ckContent"></div>
+</div>
+<div class="strip"><strong id="status" role="status" aria-live="polite"></strong><span id="explain"></span><span id="clock"></span></div>
+</div>
+<div class="foot" id="note"></div></div>
+</div>
+</template>

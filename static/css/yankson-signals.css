@@ -1,0 +1,1428 @@
+#atu-shaft-lab {
+  --page: light-dark(#f4f7fb, #101c2a);
+  --bar: light-dark(#fff, #192a3d);
+  --ink: light-dark(#132b45, #e8f3ff);
+  --line: light-dark(#d2dfed, #354b63);
+  --dim: light-dark(#47607b, #b3c7dd);
+  --brand: light-dark(#135587, #92cdfa);
+  font:
+    14px/1.4 "Segoe UI",
+    Arial,
+    sans-serif;
+  color: var(--ink);
+  background: var(--page);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  container-type: inline-size;
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+}
+#atu-shaft-lab * {
+  box-sizing: border-box;
+}
+#atu-shaft-lab [hidden] {
+  display: none !important;
+}
+#atu-shaft-lab :is(button, select, input) {
+  font: inherit;
+  font-weight: 550;
+  min-width: 0;
+  max-width: 100%;
+  accent-color: #2989c3;
+}
+#atu-shaft-lab :is(button, select) {
+  border: 1px solid var(--line);
+  background: var(--bar);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 7px 11px;
+  min-height: 34px;
+}
+#atu-shaft-lab button:hover,
+#atu-shaft-lab select:hover {
+  border-color: #54a3d3;
+}
+#atu-shaft-lab button:focus-visible,
+#atu-shaft-lab select:focus-visible {
+  outline: 3px solid #ffbe47;
+  outline-offset: -3px;
+}
+#atu-shaft-lab .head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  background: var(--bar);
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--line);
+}
+#atu-shaft-lab .head img {
+  width: 36px;
+  height: 42px;
+  object-fit: contain;
+}
+#atu-shaft-lab .head b {
+  font-size: 17px;
+  letter-spacing: -0.45px;
+}
+#atu-shaft-lab .head small {
+  display: block;
+  color: var(--dim);
+  font-size: 12px;
+}
+#atu-shaft-lab .demo {
+  margin-left: auto;
+  margin-right: 65px;
+  font-size: 12px;
+  color: var(--brand);
+  font-weight: 650;
+}
+#atu-shaft-lab .shell {
+  padding: 12px;
+}
+#atu-shaft-lab .tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin: 0 0 12px;
+}
+#atu-shaft-lab .tabs > * {
+  flex: auto;
+  font-size: 13px;
+  padding: 7px 8px;
+}
+#atu-shaft-lab .tabs button {
+  background: transparent;
+  border-color: transparent;
+}
+#atu-shaft-lab .tabs button:hover {
+  border-color: var(--line);
+}
+#atu-shaft-lab .tabs .sel,
+#atu-shaft-lab .primary {
+  background: #124f82;
+  color: #f4fbff;
+  border-color: #124f82;
+}
+#atu-shaft-lab .desk {
+  color-scheme: dark;
+  background-color: #0a2036;
+  background-image:
+    radial-gradient(ellipse at 34% 45%, #173f60aa, transparent 66%),
+    radial-gradient(#5b89b926 0.85px, transparent 0.95px);
+  background-size:
+    auto,
+    17px 17px;
+  color: #f0f7ff;
+  border-radius: 12px;
+  overflow: hidden;
+  --mut: #b2cbe1;
+  --ck: #65dafa;
+  --cm: #e2b0ff;
+  --yes: #5de7bb;
+  --warn: #ffc264;
+  --no: #ff9595;
+}
+#atu-shaft-lab .desk :is(button, select) {
+  color: #deefff;
+  background: #17334d;
+  border-color: #425e77;
+  font-size: 13px;
+}
+#atu-shaft-lab .desk button:hover,
+#atu-shaft-lab .desk button[aria-pressed="true"] {
+  background: #204c65;
+  border-color: #5bcaec;
+  color: #f4fdff;
+}
+#atu-shaft-lab .bar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 11px 16px;
+  background: #0c2136;
+  border-bottom: 1px solid #344d64;
+  font-size: 13px;
+}
+#atu-shaft-lab .bar strong {
+  margin-right: auto;
+  font-size: 15px;
+}
+#atu-shaft-lab .bar b {
+  color: #70e3f8;
+  font-size: 16px;
+  font-weight: 650;
+}
+#atu-shaft-lab .bar span {
+  color: #c3dcf0;
+}
+#atu-shaft-lab .area {
+  min-height: clamp(310px, 39cqw, 378px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+}
+#atu-shaft-lab .split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 30%;
+  gap: 12px;
+  padding: 14px 17px;
+  align-items: center;
+}
+#atu-shaft-lab .side {
+  min-width: 0;
+  display: grid;
+  gap: 9px;
+  align-content: center;
+}
+#atu-shaft-lab .side h3,
+#atu-shaft-lab .detail h3 {
+  font:
+    bold 18px/1.3 "Segoe UI",
+    Arial,
+    sans-serif;
+  color: #f3f9ff;
+  letter-spacing: -0.3px;
+  margin: 0;
+}
+#atu-shaft-lab .side p,
+#atu-shaft-lab .detail p {
+  font-size: 13px;
+  color: #c2d8ed;
+  line-height: 1.55;
+  margin: 0;
+}
+#atu-shaft-lab .sub {
+  font-size: 11px;
+  color: #a6c7e2;
+  text-transform: uppercase;
+  letter-spacing: 1.3px;
+  font-weight: 650;
+}
+#atu-shaft-lab .pair {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #3a5269;
+  padding: 7px 0;
+  font-size: 13px;
+  color: #cadff2;
+}
+#atu-shaft-lab .pair b {
+  color: #f6fbff;
+  font-weight: 600;
+}
+#atu-shaft-lab .ck {
+  color: var(--ck) !important;
+}
+#atu-shaft-lab .cm {
+  color: var(--cm) !important;
+}
+#atu-shaft-lab .yes {
+  color: var(--yes) !important;
+}
+#atu-shaft-lab .no {
+  color: var(--no) !important;
+}
+#atu-shaft-lab .warn {
+  color: var(--warn) !important;
+}
+#atu-shaft-lab canvas {
+  max-width: 100%;
+  display: block;
+}
+#atu-shaft-lab .big {
+  width: 100%;
+  max-height: 360px;
+  object-fit: contain;
+}
+#atu-shaft-lab .strip {
+  display: flex;
+  gap: 9px 14px;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  border-top: 1px solid #38526c;
+  background: #122d48;
+  padding: 11px 16px;
+  font-size: 13px;
+}
+#atu-shaft-lab .strip strong {
+  color: var(--warn);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#atu-shaft-lab .strip strong:before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: currentColor;
+  border-radius: 50%;
+  box-shadow: 0 0 9px currentColor;
+}
+#atu-shaft-lab .strip span {
+  flex: 1 1 160px;
+  color: #d3e4f4;
+}
+#atu-shaft-lab .rack {
+  padding: 10px 1px 1px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+#atu-shaft-lab .rack button,
+#atu-shaft-lab .rack select {
+  font-size: 13px;
+}
+#atu-shaft-lab .stretch {
+  flex: auto;
+}
+#atu-shaft-lab .timeline {
+  width: 100%;
+  margin: 0;
+  min-height: 20px;
+}
+#atu-shaft-lab .slider {
+  flex: 1 1 135px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+#atu-shaft-lab .clock {
+  font-size: 13px;
+  white-space: nowrap;
+  font-weight: 600;
+}
+#atu-shaft-lab .toolbar {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+#atu-shaft-lab .foot {
+  font-size: 12px;
+  color: var(--dim);
+  margin-top: 8px;
+}
+#atu-shaft-lab .motorgrid {
+  display: grid;
+  grid-template-columns: 27% minmax(0, 1fr) 25%;
+  align-items: center;
+  padding: 10px 17px;
+  gap: 7px;
+}
+#atu-shaft-lab #motor {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+}
+#atu-shaft-lab #drive {
+  width: 100%;
+  max-width: 355px;
+  aspect-ratio: 1;
+  margin: auto;
+  position: relative;
+}
+#atu-shaft-lab #drive img {
+  width: 100%;
+  display: block;
+}
+#atu-shaft-lab #pulleys {
+  position: absolute;
+  left: 0;
+  top: 32.29665%;
+  width: 55.18341%;
+  height: 65.55024%;
+  filter: drop-shadow(3px 5px 4px #0d0a0ae0);
+}
+#atu-shaft-lab .sheet {
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+#atu-shaft-lab .grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+#atu-shaft-lab .chips {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+#atu-shaft-lab .chip {
+  font:
+    600 17px/1.3 Consolas,
+    monospace;
+  border-radius: 6px;
+  padding: 7px 10px;
+  background: #1d3c55;
+  color: #a8c1d9;
+}
+#atu-shaft-lab .word {
+  color: var(--ck);
+  background: #14485c;
+}
+#atu-shaft-lab .binary {
+  font:
+    600 clamp(16px, 2.5cqw, 23px)/1.3 Consolas,
+    monospace;
+  letter-spacing: 0.04em;
+}
+#atu-shaft-lab .bigtext {
+  font-weight: 650;
+  letter-spacing: -1px;
+  font-size: clamp(19px, 3cqw, 31px);
+}
+#atu-shaft-lab .route {
+  stroke-width: 2.8;
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+#atu-shaft-lab .march {
+  fill: none;
+  stroke-width: 3;
+  stroke-dasharray: 4 20;
+  stroke: #fff;
+  stroke-linecap: round;
+  stroke-dashoffset: var(--dash, 0);
+}
+#atu-shaft-lab .unit:hover .plate {
+  stroke: #fff;
+}
+#atu-shaft-lab #wires {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+#atu-shaft-lab .senseRow {
+  display: grid;
+  grid-template-columns: 27% minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+}
+#atu-shaft-lab .pulseBox {
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+}
+#atu-shaft-lab .wheel {
+  width: 100%;
+  height: 132px;
+  object-fit: contain;
+}
+#atu-shaft-lab .plot {
+  width: 100%;
+  height: 90px;
+}
+#atu-shaft-lab .board {
+  display: grid;
+  gap: 10px;
+  padding: 10px 20px;
+}
+#atu-shaft-lab .micro {
+  color: var(--mut);
+  font-size: 12px;
+}
+#atu-shaft-lab .convert {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #39536d;
+  padding-bottom: 12px;
+}
+#atu-shaft-lab .convert b {
+  font-size: 14px;
+}
+#atu-shaft-lab .school {
+  display: grid;
+  gap: 5px;
+  flex: 1;
+  min-width: 120px;
+}
+#atu-shaft-lab .quick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#atu-shaft-lab .path {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+#atu-shaft-lab .parts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+#atu-shaft-lab .parts button {
+  min-height: 39px;
+}
+#atu-shaft-lab .scopeTrace {
+  width: 100%;
+  height: 115px;
+}
+#atu-shaft-lab #ckContent {
+  min-width: 0;
+}
+#atu-shaft-lab .mobileCircuit {
+  display: none;
+}
+@container (max-width:700px) {
+  #atu-shaft-lab .split {
+    grid-template-columns: minmax(0, 1fr) 35%;
+    gap: 10px;
+    padding: 12px;
+  }
+  #atu-shaft-lab .tabs > * {
+    flex: 1 1 21%;
+  }
+  #atu-shaft-lab .parts {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  #atu-shaft-lab .motorgrid {
+    grid-template-columns: 36% 1fr;
+  }
+  #atu-shaft-lab .motorgrid .side {
+    grid-column: 1/-1;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  #atu-shaft-lab .grid2 {
+    gap: 12px;
+  }
+  #atu-shaft-lab .sheet {
+    padding: 12px;
+  }
+  #atu-shaft-lab .demo {
+    display: none;
+  }
+  #atu-shaft-lab .board {
+    padding: 9px 12px;
+  }
+  #atu-shaft-lab .strip {
+    padding: 9px 11px;
+  }
+  #atu-shaft-lab .wheel {
+    height: 112px;
+  }
+  #atu-shaft-lab .fullnet {
+    display: none;
+  }
+  #atu-shaft-lab .mobileCircuit {
+    display: block;
+  }
+}
+@container (max-width:540px) {
+  #atu-shaft-lab .shell {
+    padding: 7px;
+  }
+  #atu-shaft-lab .head {
+    padding: 10px 12px;
+  }
+  #atu-shaft-lab .head b {
+    font-size: 15px;
+  }
+  #atu-shaft-lab .tabs > * {
+    flex: 1 1 28%;
+    font-size: 12px;
+    padding: 6px 5px;
+  }
+  #atu-shaft-lab .split,
+  #atu-shaft-lab .grid2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #atu-shaft-lab .tabs select {
+    flex-basis: 100%;
+  }
+  #atu-shaft-lab .bar {
+    padding: 9px 11px;
+    gap: 5px 10px;
+    font-size: 12px;
+  }
+  #atu-shaft-lab .bar strong {
+    width: 100%;
+    font-size: 14px;
+  }
+  #atu-shaft-lab .strip span {
+    order: 3;
+    flex-basis: 100%;
+  }
+  #atu-shaft-lab .side {
+    gap: 6px;
+  }
+  #atu-shaft-lab .rack .slider {
+    order: 4;
+    flex-basis: 100%;
+  }
+  #atu-shaft-lab .rack select {
+    flex: 1 1 35%;
+  }
+  #atu-shaft-lab .rack .primary {
+    flex: auto;
+  }
+  #atu-shaft-lab .motorgrid {
+    padding: 6px 10px;
+  }
+  #atu-shaft-lab .pair {
+    padding: 5px 0;
+  }
+  #atu-shaft-lab .board {
+    padding: 8px;
+  }
+  #atu-shaft-lab .senseRow {
+    grid-template-columns: 32% minmax(0, 1fr);
+    gap: 7px;
+  }
+  #atu-shaft-lab .chip {
+    font-size: 14px;
+    padding: 5px 7px;
+  }
+  #atu-shaft-lab .wheel {
+    height: 100px;
+  }
+  #atu-shaft-lab .plot {
+    height: 78px;
+  }
+  #atu-shaft-lab .parts {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (pointer: coarse) {
+  #atu-shaft-lab button,
+  #atu-shaft-lab select {
+    min-height: 44px;
+  }
+}
+
+#atu-shaft-lab .board,
+#atu-shaft-lab .traces {
+  background: radial-gradient(ellipse at 5% 25%, #13374f, #0a2036 58%);
+  gap: 12px;
+}
+#atu-shaft-lab .board {
+  padding: 13px 18px;
+}
+#atu-shaft-lab .senseRow {
+  grid-template-columns: 23% minmax(0, 1fr);
+  gap: 12px;
+}
+#atu-shaft-lab .sensorHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px 12px;
+  flex-wrap: wrap;
+}
+#atu-shaft-lab .sensorHead b {
+  font-size: 15px;
+}
+#atu-shaft-lab .senseRow + .senseRow {
+  border-top: 1px solid #355067;
+  padding-top: 12px;
+}
+#atu-shaft-lab .pulseBox {
+  gap: 5px;
+}
+#atu-shaft-lab .wheel {
+  height: 150px;
+}
+#atu-shaft-lab .plot {
+  height: 107px;
+}
+#atu-shaft-lab .pickups {
+  display: inline-flex;
+  gap: 0;
+  border-radius: 8px;
+  background: #081a2b;
+  min-width: 0;
+  align-items: stretch;
+}
+#atu-shaft-lab .pickups button {
+  font-size: 12px;
+  line-height: 1.3;
+  padding: 6px 11px;
+  background: none;
+  border-radius: 8px 0 0 8px;
+  color: #bdd4e7;
+  min-height: 31px;
+}
+#atu-shaft-lab .pickups button + button {
+  border-radius: 0 8px 8px 0;
+}
+#atu-shaft-lab .pickups button[aria-pressed="true"] {
+  background: #14475d;
+  border-color: #54cde9;
+  color: #eefaff;
+}
+#atu-shaft-lab .pickups[data-channel="cmp"] button[aria-pressed="true"] {
+  background: #483b64;
+  border-color: #d6a0ff;
+  color: #f5edff;
+}
+#atu-shaft-lab .senseFoot {
+  display: flex;
+  gap: 6px 14px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: #aecae2;
+}
+#atu-shaft-lab .axisBar {
+  justify-content: center;
+  border-top: 1px solid #355067;
+  padding-top: 10px;
+  gap: 9px 15px;
+}
+#atu-shaft-lab .traceSettings {
+  display: flex;
+  align-items: center;
+  gap: 7px 15px;
+  flex-wrap: wrap;
+}
+#atu-shaft-lab .scopeChannel {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+#atu-shaft-lab .scopeChannel > select {
+  font-size: 13px;
+  padding: 6px;
+}
+#atu-shaft-lab .traces {
+  gap: 10px;
+}
+#atu-shaft-lab .scopeTrace {
+  height: 104px;
+}
+@container (max-width:700px) {
+  #atu-shaft-lab .board {
+    padding: 11px 12px;
+  }
+  #atu-shaft-lab .senseRow {
+    grid-template-columns: 25% minmax(0, 1fr);
+    gap: 6px;
+  }
+  #atu-shaft-lab .wheel {
+    height: auto;
+  }
+  #atu-shaft-lab .pickups button {
+    padding: 5px 8px;
+  }
+  #atu-shaft-lab .senseFoot {
+    font-size: 11.5px;
+  }
+}
+@container (max-width:525px) {
+  #atu-shaft-lab .board {
+    padding: 10px 9px;
+    gap: 10px;
+  }
+  #atu-shaft-lab .senseRow,
+  #atu-shaft-lab .senseRow.single {
+    display: grid;
+    grid-template-columns: 30% minmax(0, 1fr);
+    gap: 5px 8px;
+  }
+  #atu-shaft-lab .senseRow .pulseBox {
+    display: contents;
+  }
+  #atu-shaft-lab .senseRow .wheel {
+    grid-row: 1;
+    grid-column: 1;
+    align-self: center;
+    width: 100%;
+    max-height: 106px;
+  }
+  #atu-shaft-lab .sensorHead {
+    grid-column: 2;
+    grid-row: 1;
+    align-content: center;
+  }
+  #atu-shaft-lab .senseRow .plot {
+    grid-column: 1/-1;
+    grid-row: 2;
+    height: 97px;
+  }
+  #atu-shaft-lab .senseRow .senseFoot {
+    grid-column: 1/-1;
+    grid-row: 3;
+  }
+  #atu-shaft-lab .sensorHead b {
+    font-size: 14px;
+  }
+  #atu-shaft-lab .pickups button {
+    padding: 6px 8px;
+  }
+  #atu-shaft-lab .board .toolbar {
+    gap: 4px;
+  }
+  #atu-shaft-lab .board .toolbar button {
+    font-size: 12px;
+    padding-inline: 7px;
+  }
+  #atu-shaft-lab .board .sensorTop {
+    gap: 8px 3px;
+  }
+  #atu-shaft-lab .scopeChannel > b {
+    min-width: 22px;
+  }
+  #atu-shaft-lab .scopeChannel .micro {
+    width: 100%;
+  }
+  #atu-shaft-lab .senseRow.single {
+    grid-template-columns: 1fr;
+  }
+  #atu-shaft-lab .senseRow.single .wheel {
+    grid-row: 2;
+    max-height: 174px;
+  }
+  #atu-shaft-lab .senseRow.single .sensorHead {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  #atu-shaft-lab .senseRow.single .plot {
+    grid-row: 3;
+  }
+  #atu-shaft-lab .senseRow.single .senseFoot {
+    grid-row: 4;
+  }
+}
+@container (min-width:526px) {
+  #atu-shaft-lab .senseRow.single {
+    grid-template-columns: 35% minmax(0, 1fr);
+  }
+  #atu-shaft-lab .senseRow.single .plot {
+    height: 156px;
+  }
+  #atu-shaft-lab .senseRow.single .wheel {
+    height: auto;
+    max-height: 238px;
+  }
+}
+@media (pointer: coarse) {
+  #atu-shaft-lab .desk .pickups button {
+    min-height: 44px;
+  }
+}
+#atu-shaft-lab .chain {
+  background: linear-gradient(112deg, #112f49, #0c233a 58%, #0b2135);
+  --rule: #34506a;
+  --base: #102b44;
+  --code: Consolas, monospace;
+  padding: 10px 16px 0;
+}
+#atu-shaft-lab .chain .toolbar {
+  gap: 5px;
+}
+#atu-shaft-lab .chain .chainTop {
+  justify-content: space-between;
+  gap: 6px 14px;
+  padding-bottom: 9px;
+}
+#atu-shaft-lab .chain .chainTop button {
+  font-size: 12px;
+  padding: 4px 10px;
+  min-height: 30px;
+}
+#atu-shaft-lab .chain .chainTop .micro {
+  margin-right: 4px;
+}
+#atu-shaft-lab .chan {
+  --tone: var(--ck);
+  display: grid;
+  grid-template-columns: 17% minmax(0, 1fr) minmax(151px, 19%);
+  gap: 12px;
+  align-items: center;
+  padding: 10px 0;
+  border-top: 1px solid var(--rule);
+}
+#atu-shaft-lab .chan.cam {
+  --tone: var(--cm);
+}
+#atu-shaft-lab .headWheel {
+  text-align: center;
+  min-width: 0;
+}
+#atu-shaft-lab .headWheel strong {
+  display: block;
+  font-size: 14px;
+  color: var(--tone);
+}
+#atu-shaft-lab .headWheel .wheel {
+  height: auto;
+  max-height: 124px;
+  width: 100%;
+  margin: auto;
+  object-fit: contain;
+}
+#atu-shaft-lab .edgeBody {
+  min-width: 0;
+}
+#atu-shaft-lab .edgeTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 9px;
+  flex-wrap: wrap;
+}
+#atu-shaft-lab .edgeTop .micro {
+  font-size: 12px;
+}
+#atu-shaft-lab .edgePlot {
+  width: 100%;
+  height: 112px;
+  touch-action: pan-y;
+}
+#atu-shaft-lab .timing {
+  display: grid;
+  gap: 4px;
+  justify-items: start;
+  align-content: center;
+  border-left: 1px solid var(--rule);
+  padding-left: 16px;
+}
+#atu-shaft-lab .timing b {
+  font-size: 23px;
+  line-height: 1.2;
+  letter-spacing: -0.6px;
+  color: var(--tone);
+}
+#atu-shaft-lab .timing .micro {
+  color: #c4d7ea;
+}
+#atu-shaft-lab .timing span {
+  font-size: 13px;
+}
+#atu-shaft-lab .timing button,
+#atu-shaft-lab .transport button {
+  min-height: 30px;
+  padding: 5px 9px;
+  font-size: 12px;
+  margin-top: 4px;
+}
+#atu-shaft-lab .chain button:disabled {
+  opacity: 0.55;
+}
+#atu-shaft-lab .transport {
+  margin: 0 -16px;
+  border-top: 1px solid #42617e;
+  background: #091e32;
+  padding: 9px 16px 11px;
+}
+#atu-shaft-lab .busTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px 12px;
+  flex-wrap: wrap;
+  margin-bottom: 7px;
+}
+#atu-shaft-lab .busTitle strong {
+  font-size: 13px;
+}
+#atu-shaft-lab .busTitle button {
+  margin: 0;
+}
+#atu-shaft-lab .busTitle .arrange {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+#atu-shaft-lab .canRoute {
+  display: grid;
+  grid-template-columns: minmax(105px, 17%) minmax(0, 1fr) minmax(105px, 17%);
+  align-items: center;
+  gap: 8px;
+}
+#atu-shaft-lab .node {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+#atu-shaft-lab .node.rx {
+  flex-direction: row-reverse;
+}
+#atu-shaft-lab .node > div {
+  min-width: 60px;
+  text-align: center;
+  color: #d0e3f8;
+  font-size: 12px;
+  font-weight: 600;
+}
+#atu-shaft-lab .node svg {
+  display: block;
+  width: 65px;
+  margin: auto;
+}
+#atu-shaft-lab .node .bridge {
+  width: 100%;
+  flex: 1;
+  min-width: 12px;
+  display: block;
+  height: 26px;
+}
+#atu-shaft-lab .words {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+#atu-shaft-lab .words button {
+  border-color: #30516a;
+  padding: 5px 3px;
+  background: #102c45;
+  color: #c4dae8;
+  font-size: 12px;
+  min-height: 54px;
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  margin: 0;
+}
+#atu-shaft-lab .words button[aria-pressed="true"] {
+  border-color: var(--warn);
+  background: #233849;
+}
+#atu-shaft-lab .words strong {
+  font: 600 17px/1.2 var(--code, Consolas, monospace);
+  white-space: pre;
+}
+#atu-shaft-lab .words i {
+  font:
+    600 13px/1.4 "Segoe UI",
+    Arial,
+    sans-serif;
+  color: #f4f8ff;
+}
+#atu-shaft-lab .words .off i {
+  color: var(--no);
+}
+#atu-shaft-lab .packetInfo {
+  font:
+    550 13px/1.5 Consolas,
+    monospace;
+}
+#atu-shaft-lab .decode {
+  display: grid;
+  gap: 15px;
+  background: #0e263c;
+  align-content: center;
+  min-height: 370px;
+}
+#atu-shaft-lab .decode .sub {
+  color: #bcd8ee;
+  letter-spacing: 1px;
+}
+#atu-shaft-lab .decode .words button {
+  padding-block: 10px;
+}
+#atu-shaft-lab .decode .words strong {
+  font-size: 20px;
+}
+#atu-shaft-lab .decode .grid2 > div {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+}
+#atu-shaft-lab .decode .quick {
+  justify-content: space-between;
+  border-top: 1px solid #35536b;
+  padding-top: 9px;
+}
+#atu-shaft-lab .frameMode {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+  padding: 12px 16px 0;
+}
+#atu-shaft-lab .frameMode button {
+  font-size: 12px;
+}
+#atu-shaft-lab .timing .compact {
+  font-size: 17px;
+  letter-spacing: -0.25px;
+}
+#atu-shaft-lab .rack .clock {
+  min-width: 54px;
+}
+#atu-shaft-lab .tabs .sel {
+  font-weight: 650;
+}
+@container (max-width:800px) {
+  #atu-shaft-lab .tabs > * {
+    font-size: 12px;
+    padding-inline: 5px;
+  }
+  #atu-shaft-lab .chain {
+    padding: 9px 11px 0;
+  }
+  #atu-shaft-lab .transport {
+    margin: 0 -11px;
+    padding: 9px 11px;
+  }
+  #atu-shaft-lab .chan {
+    grid-template-columns: 16% minmax(0, 1fr) 140px;
+    gap: 6px;
+  }
+  #atu-shaft-lab .timing {
+    padding-left: 10px;
+  }
+  #atu-shaft-lab .timing b {
+    font-size: 21px;
+  }
+  #atu-shaft-lab .headWheel strong {
+    font-size: 13px;
+  }
+  #atu-shaft-lab .node > div {
+    min-width: 50px;
+  }
+  #atu-shaft-lab .node svg {
+    width: 55px;
+  }
+  #atu-shaft-lab .edgeTop .micro {
+    font-size: 11.5px;
+  }
+  #atu-shaft-lab .canRoute {
+    grid-template-columns: 95px minmax(0, 1fr) 95px;
+    gap: 5px;
+  }
+  #atu-shaft-lab .words {
+    gap: 4px;
+  }
+  #atu-shaft-lab .words strong {
+    font-size: 16px;
+  }
+}
+@container (max-width:690px) {
+  #atu-shaft-lab .tabs > * {
+    flex: 1 1 23%;
+  }
+  #atu-shaft-lab .chan {
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 7px 12px;
+  }
+  #atu-shaft-lab .chan .timing {
+    grid-column: 1/-1;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px 12px;
+    border-left: none;
+    padding: 0 0 1px;
+    justify-content: space-between;
+  }
+  #atu-shaft-lab .timing button {
+    margin-top: 0;
+  }
+  #atu-shaft-lab .timing b {
+    font-size: 18px;
+  }
+  #atu-shaft-lab .canRoute {
+    grid-template-columns: 65px minmax(0, 1fr) 65px;
+  }
+  #atu-shaft-lab .node .bridge {
+    display: none;
+  }
+  #atu-shaft-lab .node {
+    justify-content: center;
+  }
+  #atu-shaft-lab .chain .chainTop button {
+    padding-inline: 8px;
+  }
+  #atu-shaft-lab .chain .chainTop .micro {
+    margin-right: 1px;
+  }
+  #atu-shaft-lab .busTitle {
+    gap: 5px;
+  }
+  #atu-shaft-lab .busTitle .arrange {
+    gap: 4px 10px;
+  }
+}
+@container (max-width:535px) {
+  #atu-shaft-lab .tabs > * {
+    flex-basis: 30%;
+  }
+  #atu-shaft-lab .tabs select {
+    flex-basis: 100%;
+  }
+  #atu-shaft-lab .edgeBody {
+    display: contents;
+  }
+  #atu-shaft-lab .chan {
+    grid-template-columns: 32% minmax(0, 1fr);
+    gap: 4px 8px;
+    padding-top: 9px;
+  }
+  #atu-shaft-lab .chan .edgePlot {
+    grid-column: 1/-1;
+    height: 108px;
+  }
+  #atu-shaft-lab .chan .headWheel strong {
+    font-size: 12px;
+  }
+  #atu-shaft-lab .chan .headWheel .wheel {
+    max-height: 86px;
+  }
+  #atu-shaft-lab .chan .timing {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px 6px;
+    align-items: center;
+  }
+  #atu-shaft-lab .timing b {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 17px;
+  }
+  #atu-shaft-lab .timing .micro {
+    grid-row: 2;
+    line-height: 1.25;
+  }
+  #atu-shaft-lab .timing button {
+    grid-column: 2;
+    grid-row: 2;
+    padding-inline: 5px;
+  }
+  #atu-shaft-lab .timing span {
+    font-size: 12px;
+  }
+  #atu-shaft-lab .canRoute {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  #atu-shaft-lab .canRoute .node {
+    width: 48%;
+    justify-content: start;
+  }
+  #atu-shaft-lab .canRoute .node > div {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  #atu-shaft-lab .canRoute .node svg {
+    width: 38px;
+  }
+  #atu-shaft-lab .canRoute .node .bridge {
+    display: block;
+  }
+  #atu-shaft-lab .canRoute .words {
+    order: 3;
+    width: 100%;
+    grid-template-columns: 1fr 1fr;
+  }
+  #atu-shaft-lab .words {
+    grid-template-columns: 1fr 1fr;
+  }
+  #atu-shaft-lab .words button {
+    padding: 5px 4px;
+  }
+  #atu-shaft-lab .transport .busTitle {
+    margin-bottom: 4px;
+  }
+  #atu-shaft-lab .busTitle .arrange {
+    justify-content: space-between;
+    flex: auto;
+  }
+  #atu-shaft-lab .chain .chainTop button {
+    padding-inline: 8px;
+  }
+  #atu-shaft-lab .chain .chainTop {
+    justify-content: center;
+  }
+  #atu-shaft-lab .chain .edgeTop {
+    justify-content: center;
+    text-align: center;
+  }
+  #atu-shaft-lab .chain .edgeTop button {
+    padding-inline: 6px;
+  }
+  #atu-shaft-lab .chain .toolbar {
+    gap: 4px;
+  }
+  #atu-shaft-lab .chain .edgeTop .micro {
+    font-size: 11.5px;
+  }
+  #atu-shaft-lab .frameMode {
+    padding: 9px 10px 0;
+  }
+  #atu-shaft-lab .decode .binary {
+    font-size: 16px;
+  }
+}
+@media (pointer: coarse) {
+  #atu-shaft-lab .desk .chain :is(button, select) {
+    min-height: 44px;
+  }
+}
+#atu-shaft-lab .headWheel .wheel {
+  max-height: 112px;
+}
+#atu-shaft-lab .headWheel .micro {
+  font-size: 11.5px;
+}
+#atu-shaft-lab .chain .history {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  align-items: center;
+  justify-content: space-between;
+  grid-column: 1/-1;
+  background: #0c2136;
+  border-radius: 8px;
+  padding: 9px 12px;
+}
+#atu-shaft-lab .history span {
+  display: grid;
+  gap: 2px;
+  color: var(--mut);
+  font-size: 11.5px;
+}
+#atu-shaft-lab .history b {
+  color: var(--tone);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+#atu-shaft-lab .history button {
+  font-size: 12px;
+}
+#atu-shaft-lab .desk .history button:disabled {
+  opacity: 0.55;
+}
+#atu-shaft-lab .chain .headWheel {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+}
+#atu-shaft-lab .chain .chainTop [data-details] {
+  min-width: 103px;
+}
+@container (max-width:700px) {
+  #atu-shaft-lab .chain .history {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #atu-shaft-lab .history button {
+    grid-column: 1/-1;
+    justify-self: start;
+  }
+  #atu-shaft-lab .chain .chainTop {
+    justify-content: center;
+    gap: 6px 9px;
+  }
+  #atu-shaft-lab .chain .chainTop [data-details] {
+    order: 3;
+  }
+}
+@container (max-width:535px) {
+  #atu-shaft-lab .chan .headWheel .micro {
+    font-size: 11px;
+  }
+  #atu-shaft-lab .chan .headWheel .wheel {
+    max-height: 84px;
+  }
+  #atu-shaft-lab .chain .chainTop {
+    justify-content: space-between;
+  }
+  #atu-shaft-lab .chain .chainTop [data-details] {
+    min-width: 89px;
+  }
+  #atu-shaft-lab .chain .chainTop button {
+    padding-inline: 6px;
+  }
+  #atu-shaft-lab .chain .history {
+    padding: 8px;
+  }
+  #atu-shaft-lab .chain .history b {
+    font-size: 12px;
+  }
+  #atu-shaft-lab .chain .history span:first-child {
+    grid-column: 1/-1;
+  }
+  #atu-shaft-lab .chain .history button {
+    grid-column: 2;
+    grid-row: 3;
+    min-width: 0;
+    padding: 4px 5px;
+  }
+  #atu-shaft-lab .chain .chainTop .toolbar {
+    justify-content: space-between;
+  }
+}
+@container (max-width:313px) {
+  #atu-shaft-lab .chain .chainTop {
+    justify-content: center;
+  }
+  #atu-shaft-lab .headWheel strong {
+    font-size: 11.5px;
+  }
+  #atu-shaft-lab .headWheel .micro {
+    line-height: 1.16;
+  }
+}
+@container (max-width:700px) {
+  #atu-shaft-lab .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #atu-shaft-lab .tabs > * {
+    width: 100%;
+    min-width: 0;
+  }
+}
+@container (max-width:424px) {
+  #atu-shaft-lab .tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+#atu-shaft-lab .fullnet {
+  display: block;
+  overflow: auto;
+}
+#atu-shaft-lab .fullnet #wires {
+  min-width: 680px;
+}
+#atu-shaft-lab #motor.inspect #drive {
+  transform: scale(1.45);
+  transform-origin: 30% 65%;
+}
+#atu-shaft-lab #network {
+  min-width: 0;
+}
+#atu-shaft-lab .unit {
+  cursor: pointer;
+}
+#atu-shaft-lab .unit:focus {
+  outline: 2px solid gold;
+}
+#atu-shaft-lab .strip {
+  flex-wrap: wrap;
+}
+#atu-shaft-lab #fault {
+  max-width: 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  #atu-shaft-lab * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

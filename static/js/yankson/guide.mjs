@@ -35,6 +35,15 @@ export async function mountGuide(help) {
         !text.startsWith("From 22 November") && !text.startsWith("Simulation and device controls") && !text.startsWith("Use Collapse inputs")
       ).map(text=>text.replace("initially Start","initially Hey Start").replace("Keep Start as","Keep Hey Start as"))]);
     }
+    if (document.getElementById('signal-template')) {
+      data.sections.unshift(['Follow the signals', [
+        'Start on Engine. Switch to Circuit to follow K1 and K2. Changing views keeps the same model clock. Each control step is 0.01 seconds.',
+        'In Trigger wheels choose the pickup on each shaft. Hall switches high or low. An inductive pickup produces a wave. ECU signals marks each timed edge in gold. The wide cam tooth identifies the cycle.',
+        'Choose Replay, then Timing details in ECU signals. Step to a gap, a wide tooth or the next edge. A normal crank pitch spans 30 degrees. The gap spans 60 degrees. Changing a pickup in replay leaves your recorded readings unchanged.',
+        'Select a byte pair to pause and inspect CAN data. The teaching frame 0x180 carries estimated speeds and angles every 20 ms. FF FF means unavailable. The separate control frame 0x100 is used for starting.',
+        'Use More views to open the oscilloscope, components or fault diagnosis. Save your baseline, pause, choose a fault and repeat the start. Select No fault for recovery. Previous recordings without the new profile retain their original data.'
+      ]]);
+    }
     const link = document.createElement("a");
     link.className = "btn btn-outline-primary";
     link.textContent = "Download complete learning guide (PDF)";
