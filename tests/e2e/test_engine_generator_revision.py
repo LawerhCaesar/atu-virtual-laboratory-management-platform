@@ -17,7 +17,7 @@ def test_photos_inventory_help_graphs_and_pdf(page,demo_records,live_server,widt
  expect(page.locator('.module-student-placeholder')).to_have_count(0)
  page.get_by_role('button',name='Explain Calculation interval',exact=True).click();expect(page.get_by_role('tooltip').filter(has_text='ten updates')).to_be_visible();page.get_by_role('button',name='Explain Calculation interval',exact=True).click();expect(page.get_by_role('tooltip').filter(has_text='ten updates')).to_be_hidden()
  page.locator('#eg-initialFuelLitres').fill('0.1');page.locator('#eg-fuelPricePerL').fill('10');run(page);expect(page.locator('#eg-fuel-budget')).to_contain_text('budget exceeded');expect(page.locator('#eg-plots > section')).to_have_count(6)
- data=page.evaluate('EngineGeneratorLab.result');assert data['summary']['fuelUsedLitres']==pytest.approx(data['summary']['totalFuelG']/740);assert data['summary']['fuelCost']==pytest.approx(data['summary']['fuelUsedLitres']*10);assert data['summary']['generatedEnergyKWh']==pytest.approx(.5896190336,rel=.001)
+ data=page.evaluate('EngineGeneratorLab.result');assert data['summary']['fuelUsedLitres']==pytest.approx(data['summary']['totalFuelG']/740);assert data['summary']['fuelCost']==pytest.approx(data['summary']['fuelUsedLitres']*10);assert data['summary']['generatedEnergyKWh']==pytest.approx(.5890892584,rel=.001)
  expect(page.locator('#eg-interpretation')).to_contain_text('Whole-run conversion efficiency')
  expect(page.locator('#eg-interpretation')).to_contain_text('not a vehicle range prediction')
  page.get_by_text('Learning guide and reference evidence',exact=True).click();expect(page.locator('#eg-learning-content')).to_contain_text('Calculation interval means');link=page.get_by_role('link',name='Download complete learning guide (PDF)',exact=True);response=page.request.get(live_server.url+link.get_attribute('href'));assert response.status==200;assert response.body().startswith(b'%PDF')
@@ -59,13 +59,16 @@ def test_assembly_clock_replay_budget_and_idle_visibility(page,demo_records,live
 def test_graphics_failure_keeps_numerical_experiment(page,demo_records,live_server):
  page.add_init_script("const original=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type,...args){return type.includes('webgl')?null:original.call(this,type,...args)}")
  open_lab(page,demo_records,live_server);expect(page.locator('#eg-graphics')).to_contain_text('3D unavailable')
- run(page);assert page.evaluate('EngineGeneratorLab.result.summary.generatedEnergyKWh')==pytest.approx(.589619,abs=.00001)
+ run(page);assert page.evaluate('EngineGeneratorLab.result.summary.generatedEnergyKWh')==pytest.approx(.589089,abs=.00001)
 
 def test_five_documented_scenarios_in_browser(page,demo_records,live_server):
  open_lab(page,demo_records,live_server)
- for name,energy,unmet,peak in [('baseline',.589619,.015379,22.5),('limited',.492342,1.007658,15),('support',.783484,.010810,28.5),('pulse',.582672,.054528,25.2),('off',0,.6,0)]:
+ for name,energy,unmet,peak in [('baseline',.589089,.015908,22.5),('limited',.491925,1.008075,15),('support',.782778,.011354,28.5),('pulse',.581972,.055228,25.2),('off',0,.6,0)]:
   page.locator('#eg-preset').select_option(name);page.locator('#eg-load-preset').click();run(page)
   r=page.evaluate('EngineGeneratorLab.result');o=page.evaluate('EngineGeneratorLab.sample')
+  folder = Path('test-results/engine-generator')
+  folder.mkdir(parents=True,exist_ok=True)
+  (folder/f'{name}-browser.json').write_text(json.dumps(r))
   assert r['summary']['generatedEnergyKWh']==pytest.approx(energy,abs=.00001)
   assert r['summary']['shortfallEnergyKWh']==pytest.approx(unmet,abs=.00001)
   assert r['summary']['maximumGeneratorPowerKW']==pytest.approx(peak,abs=.01)

@@ -12,7 +12,7 @@ styles=getSampleStyleSheet();styles.add(ParagraphStyle('Lead',fontName='Helvetic
 styles.add(ParagraphStyle('GlossaryName',fontName='Helvetica-Bold',fontSize=10,leading=14,spaceBefore=5,spaceAfter=3))
 safe=lambda s:html.escape(s.replace('•','|').replace('→','to').replace('’',"'").replace('–','-').replace('—','-').replace('≥','>=').replace('Ω','ohm').replace('−','-').replace('×','x').replace('÷','/'))
 p=lambda s,style='BodyText':Paragraph(safe(s),styles[style])
-story=[p('ATU VIRTUAL LABORATORY','Heading2'),p(data['title'],'Heading1'),p('Interactive test bench, Genesis-reference cluster, fuel inventory and reproducible tests','Lead'),p('Revision | 22 December 2026'),p('A practical guide from first use to test design. The system is a browser-based educational simulation; physical generating-set and vehicle validation are separate activities.')]
+story=[p('ATU VIRTUAL LABORATORY','Heading2'),p(data['title'],'Heading1'),p('Interactive test bench, Genesis-reference cluster, fuel inventory and reproducible tests','Lead'),p('Revision | 24 December 2026'),p('A practical guide from first use to test design. The system is a browser-based educational simulation; physical generating-set and vehicle validation are separate activities.')]
 for title,paragraphs in data['sections']:
  story.append(p(title,'Heading2'))
  for text in paragraphs:story.append(p(text))
