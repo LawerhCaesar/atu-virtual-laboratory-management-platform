@@ -1,4 +1,5 @@
 import pytest
+from django.contrib.staticfiles import finders
 from django.urls import reverse
 from apps.accounts.models import User
 from apps.core.laboratory import SYSTEM_MODELS
@@ -25,7 +26,18 @@ def test_student_profiles_on_every_module(client):
     assert b'0125037M' in r.content
     assert b'Student name to be confirmed' not in r.content
   else:
-   assert b'Portrait coming soon' in r.content
+   portraits = {
+    'core:steering_response': ('David Adadzi', 'david-adadzi.png'),
+    'core:p2_hybrid': ('Lawrence Andoh', 'lawrence-andoh.jpg'),
+   }
+   if route in portraits:
+    name, filename = portraits[route]
+    assert finders.find('images/students/' + filename)
+    assert filename.encode() in r.content
+    assert f'Portrait of {name}'.encode() in r.content
+    assert b'Portrait coming soon' not in r.content
+   else:
+    assert b'Portrait coming soon' in r.content
    if route == 'core:p2_hybrid':
     assert b'torque-split dynamics' in r.content
    elif route == 'core:brakelab':
