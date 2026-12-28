@@ -4,8 +4,8 @@ This patch extends the existing course route. The controller and microphone read
 
 ## Activate or restore
 
-1. Apply the patch to a clean authorised fork based on `d0fe2e42875a8596fd4a415236bf70f677fcfc11` with `git apply --check Follow-Up-02.patch` and then `git apply Follow-Up-02.patch`.
-2. Keep the existing account and course gates. Set `YANKSON_LEARNING_MODE=live` and `YANKSON_SIGNAL_LAB=on` in the isolated test environment. Collect static assets and restart the web process. The default for the new switch is off. Staff can also use the existing preview mode with `?learning=1`.
+1. Deploy the reviewed branch through the existing production pipeline. No schema change is required for this module.
+2. Render defaults to the live learning workspace with the signal lab enabled. Explicit environment values override these defaults. For local testing use `YANKSON_LEARNING_MODE=live` and `YANKSON_SIGNAL_LAB=on`. The local defaults retain staff preview and the signal lab off.
 3. Open `/virtual-lab/ice/authenticated-engine-starting/` as an approved student. Check that Engine opens. Test the spoken phrase with an actual microphone, then the authorised command, wrong words, expired permission and cancellation before release. Record observed decisions separately from simulations. Keep audio and device credentials private.
 4. Roll back with `YANKSON_SIGNAL_LAB=off` and restart. The prior two-view workspace should return. For a full source rollback restore the base revision and its collected assets. No database migration is needed.
 
