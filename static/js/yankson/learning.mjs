@@ -879,7 +879,7 @@ function paint(){
    drive.update(next?rad+(next.rad-rad)*(position%1):rad,r[8]);
  }
  if(signals){
-  signalHost.hidden=manual;
+  displayMode?.(manual,!!play);
   $('state').hidden=$('why').hidden=!manual;
   q('.stage').hidden=!manual;
   if(!manual)panel.render(play?.frames||frames,play?position:frames.length-1,!!play,play?!!raf:lab.playing);
@@ -1011,7 +1011,7 @@ if($('assign'))$('assign').onclick=()=>{
 $('drive').querySelector('img').onerror=()=>note('Engine image unavailable. Reload or use the technical circuit.');
 on(window,'yankson:stop',()=>{clearManual();exit()});
 on(window,'pagehide',event=>{cancelAnimationFrame(pendingDraw);pendingDraw=0;stopPlayback();if(!event.persisted){dispose();controller.abort()}});
-let panel,signalHost;
+let panel,signalHost,displayMode;
 if(signals){
  signalHost=document.createElement('div');
  signalHost.id='yl-signals';
@@ -1033,6 +1033,8 @@ if(signals){
    lab.reset();paint();
   }
  });
+ const {mountWorkspace}=await import(window.YanksonAssetURL('./workspace.mjs',import.meta.url));
+ displayMode=mountWorkspace(signalHost,{paths,legacy,electrical,warning,on});
 }
 fresh();lab.reset();paint();
 }

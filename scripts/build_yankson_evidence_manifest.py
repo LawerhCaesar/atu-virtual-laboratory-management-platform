@@ -3,7 +3,7 @@ from pathlib import Path
 import hashlib
 import json
 root = Path(__file__).resolve().parents[1]
-names = ['boot.mjs','engine.js','ui.js','practical.js','speech.js','local-recognition.js','evidence.js','teaching.mjs','workbench.mjs','microphone.mjs','devices.js','experiments.mjs','layout.mjs','electrical.mjs','guide.mjs','engine-stand.bundle.mjs','learning-guide.json','authenticated-starting-learning-guide.pdf','learning.mjs','signals.mjs','signal-views.mjs','Engine-1NZ-bare.png']
+names = ['boot.mjs','engine.js','ui.js','practical.js','speech.js','local-recognition.js','evidence.js','teaching.mjs','workbench.mjs','microphone.mjs','devices.js','experiments.mjs','layout.mjs','electrical.mjs','guide.mjs','engine-stand.bundle.mjs','learning-guide.json','authenticated-starting-learning-guide.pdf','learning.mjs','signals.mjs','signal-views.mjs','workspace.mjs','Engine-1NZ-bare.png']
 build = {
     'scope': 'Reviewed source assets; runtime deployment commit is reported separately.',
     'baseCommit': 'd0fe2e42875a8596fd4a415236bf70f677fcfc11',

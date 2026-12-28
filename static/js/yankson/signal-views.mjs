@@ -1566,6 +1566,7 @@ export function mountSignals(host, api, hooks) {
       .join("") +
     "</select>";
   function mount() {
+    root.dataset.screen = tab;
     text("title", pageNames[tab]);
     root.querySelectorAll(".tabs button").forEach((b) => {
       const active = tab === b.dataset.view;
@@ -1590,10 +1591,8 @@ export function mountSignals(host, api, hooks) {
         rowVal("Combustion", "burn") +
         rowVal("Cycle angle", "liveCycle") +
         go("ECU signals", "condition") +
-        go("Trigger wheels", "wheels") +
-        '<button id="inspectDrive" aria-pressed="' +
-        $("motor").classList.contains("inspect") +
-        '">Inspect drive</button>';
+        go("Trigger wheels", "wheels");
+    $("inspectDrive").hidden = tab !== "engine";
     if (tab === "wheels") {
       body =
         '<div class="board"><div class="toolbar sensorTop">' +
@@ -2044,6 +2043,7 @@ export function mountSignals(host, api, hooks) {
     }
   });
   root.addEventListener("click", (ev) => {
+    if (ev.target.getRootNode() !== shadow) return;
     const b = ev.target.closest("button");
     if (!b) {
       if (ev.target.dataset.plot) {
@@ -2176,6 +2176,7 @@ export function mountSignals(host, api, hooks) {
     update();
   });
   root.addEventListener("change", (e) => {
+    if (e.target.getRootNode() !== shadow) return;
     const id = e.target.id;
     if (id === "fault") applyFault(e.target.value);
     if (id === "more") {
@@ -2205,6 +2206,7 @@ export function mountSignals(host, api, hooks) {
   mount();
   const observer = new ResizeObserver(() => update());
   observer.observe(root);
+  observer.observe(q(".area"));
   window.addEventListener("pagehide", (ev) => {
     if (!ev.persisted) observer.disconnect();
   });

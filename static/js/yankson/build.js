@@ -11,18 +11,19 @@ window.YanksonBuild = {
     "evidence.js": "81b65a6c0e6fb54f8413eaab55629945a4d3739a2d1fa8e9632df9a6b4f00a9d",
     "teaching.mjs": "3c4c9638fbfba03b9497973e245769ffdf46a9652e2e6051cc2ac98c570603ea",
     "workbench.mjs": "29518a81ded308cc7dd91321b5f849f85f8b97f0fee8eeb2e4e134a88e122631",
-    "microphone.mjs": "4368d970e77d009c2a4b012160a5d97394eb56fd6b4e3bdc1be3b3feb8e99beb",
+    "microphone.mjs": "d8bd1393cf769523b28cab001014e840e709bbe14d8abf2f49b79a36ca5e2d23",
     "devices.js": "b260381f0c850d0b0a9d4c881b957678118b8dc90f32eff518cf141e2812d3df",
     "experiments.mjs": "ffd1b26d2bc86fe3a9680adefc596357452c30da0d2b8ed0782f81661cdde1f1",
-    "layout.mjs": "089e006686dbc16915c622ae99d7156af1151274a32938e1b896270412140c8c",
+    "layout.mjs": "ada47d38063e08b91786fbf1fcc9242d5d2835430af31065829ce5ec6b44e5a5",
     "electrical.mjs": "12b7c5b4a7ba4ae0cd269faa0dbe3890d1733bd261e4d19cdc260619b61c8afd",
     "guide.mjs": "c61e00cd898af01b473b0509d3a7fd883cc9bc927e9aa2836d5adc26ba4228d1",
     "engine-stand.bundle.mjs": "92552819274ddfbbbfe1a9a5fa6b1f8677f5381636d49b00d26089239753e8db",
     "learning-guide.json": "fff0c3163b231f173f3bfabec0b65e2b3d7590d9df42ccebdffda76f0671b17e",
     "authenticated-starting-learning-guide.pdf": "525d9ddab6673d1ca9b07a6a42b2ad33519c73059c966914d250e2d64eab200f",
-    "learning.mjs": "b9da391a9a070e81944c78b8e7fbdd2f93d4c9cca954874e3b110e53b4044d79",
+    "learning.mjs": "0dee0db9e830f566eec59e82b2d67d4a9670ff0910f070bd24350b9894394a29",
     "signals.mjs": "cffb8e78611f255c74c5c52f8d744189ccc04293d57c65830a9dc67e346c6d7a",
-    "signal-views.mjs": "0d59a27eaf18283b3f47226ac83307379ea6548bd8b6aadd450ce3e98a1d903f",
+    "signal-views.mjs": "98d26845dc2a9a60863ccfbf3553b60a36f39de0d48663149623ea2e235ae0b4",
+    "workspace.mjs": "7ac1b9db00fa7a4c5c025567e9367e60c353c28b14c269887f4284b6181848be",
     "Engine-1NZ-bare.png": "abaa25c894f6726343a5ca47516e5860e9c2e1d1b3046ef406bb10c28060d55e"
   }
 };

@@ -1,0 +1,60 @@
+/* The live controls stay in light DOM so authentication and voice listeners survive. */
+.ys-fixed #main-content,.ys-fixed #ys-layout-source,.ys-fixed #ys-workbench,.ys-fixed #ys-output-pane,
+.ys-fixed #yl,.ys-fixed #yl .workspace,.ys-fixed #yl #lab,.ys-fixed #yl #display,.ys-fixed #yl-signals {
+ display:block!important;position:static;width:100%;max-width:none;min-height:0;height:auto;
+ margin:0!important;padding:0!important;border:0;box-shadow:none;overflow:visible;
+}
+.ys-fixed #ys-layout-toolbar,.ys-fixed #ys-input-divider,.ys-fixed #yl>.heading,
+.ys-fixed #yl #display>.status,.ys-fixed #yl #lab>#actions,.ys-fixed #ys-layout-source>:not(#ys-workbench){display:none!important}
+.ys-fixed #ys-guide-overlay{width:min(95vw,900px);max-height:88dvh;border:0;border-radius:16px;padding:22px;overflow:auto;overscroll-behavior:contain}
+.ys-fixed #ys-guide-overlay::backdrop{background:#12284280}
+.ys-fixed #ys-guide-overlay #tour-launch{position:static}
+.ys-fixed #yl #ys-inputs{position:static;padding:0;margin:0;max-height:none;width:100%;overflow:visible;overflow-wrap:anywhere;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.ys-fixed #yl #ys-inputs[hidden],.ys-fixed #yl-signals [hidden]{display:none!important}
+.ys-fixed #ys-inputs .ys-width-control{display:grid;grid-template-columns:1fr auto;gap:5px}
+.ys-fixed #ys-input-width{width:100%;grid-column:1/-1;grid-row:2}
+.ys-fixed #ys-inputs :is(details,fieldset,section,div){min-width:0;max-width:100%}
+.ys-fixed #ys-inputs :is(table,pre){display:block;overflow:auto}
+.ys-fixed #yl #yl-signals>[slot]{font:14px/1.4 "Segoe UI",Arial,sans-serif}
+.ys-fixed #yl #yl-signals>button{min-width:0;min-height:0;margin:0;white-space:normal;cursor:pointer}
+.ys-fixed #yl #yl-signals>button[slot=transport]{padding:4px 10px;min-height:32px;border:1px solid #47657b;background:#17334b;color:white;font-weight:550;border-radius:8px}
+.ys-fixed #yl #yl-signals>button#stop{color:#ffcfcd;border-color:#b66a70}
+.ys-fixed #yl #yl-signals>button#stop:hover{background:#922a38}
+.ys-fixed #yl #yl-signals>button#yp-hold{
+ display:flex;align-items:center;justify-content:flex-start;gap:clamp(12px,1.8cqw,26px);touch-action:none;user-select:none;
+ padding:clamp(9px,1.6vh,20px) clamp(14px,1.75cqw,28px);background:white;border:1px solid #cedfeb;
+ color:#0d355b;border-radius:16px;text-align:left;box-shadow:0 3px 8px #274a7410;width:100%;height:100%;
+}
+.ys-fixed #yl #yl-signals>button#yp-hold:is(:hover,:active){border-color:#4a90c9;background:#fbfdff}
+.ys-fixed #yl #yp-hold>*{pointer-events:none}
+.ys-fixed #yl #yp-hold .padicon{display:grid;place-items:center;flex-shrink:0;width:clamp(66px,10vh,96px);height:auto;aspect-ratio:1;background:#e9f3fb;border:1px solid #c7dfee;border-radius:50%;color:#1b5f9e}
+.ys-fixed #yl #yp-hold:active .padicon{background:#135f9e;color:white}
+.ys-fixed #yl #yp-hold svg{width:66%;height:66%}
+.ys-fixed #yl #yp-hold .padmain{flex:1;min-width:0}
+.ys-fixed #yl #yp-hold :is(.padtitle,.tips){display:flex;justify-content:space-between;align-items:center;gap:6px}
+.ys-fixed #yl #yp-hold strong{font-size:clamp(18px,1.66cqw,23px);letter-spacing:-.5px}
+.ys-fixed #yl #yp-contact-timer{font-size:clamp(17px,1.5cqw,22px);font-weight:600;color:#105ca4}
+.ys-fixed #yl #yp-hold :is(.identity,.tips){font-size:clamp(12px,1.05cqw,14px);color:#516982;line-height:1.45}
+.ys-fixed #yl #yp-progress{display:block;appearance:none;margin:clamp(5px,1.1vh,12px) 0 5px;width:100%;height:6px;accent-color:#1178b7;border:none}
+.ys-fixed #yp-progress::-webkit-progress-bar{background:#e1eaf2;border-radius:10px}
+.ys-fixed #yp-progress::-webkit-progress-value{background:#1178b7;border-radius:10px}
+.ys-fixed #yl #yl-signals>button#yp-listen{display:flex;align-items:center;gap:9px;font-size:16px;padding:9px 20px;background:#125697;color:white;border-radius:10px;font-weight:600;border:none;min-height:39px}
+.ys-fixed #yl #yp-listen svg{width:18px;height:18px}
+.ys-fixed #yl #yl-signals>button#yp-listen:hover{background:#093d74}
+.ys-fixed #yl #yl-signals>button#yp-listen:disabled{background:#087d6a}
+.ys-fixed #yl #yl-signals>button[slot=test]{background:transparent;color:#105ca4;padding:0;border:0;min-height:24px;font-weight:550}
+.ys-fixed #yl #yl-signals>button[slot=speech]{padding:3px 6px;font-size:13px}
+.ys-fixed #yl #ya-mic-wave{width:100%;height:100%;background:radial-gradient(circle,#87b5dd 2px,transparent 3px) left center/10px 6px repeat-x}
+.ys-fixed #yl #yl-signals:has(#ya-mic-start:disabled) #ya-mic-wave{background:#142c41}
+.ys-fixed #yl #yl-signals>.playback{margin:0;display:flex;flex-wrap:wrap;background:#123455;padding:8px;border-radius:12px}
+@container(max-width:1020px){
+ .ys-fixed #yl #yl-signals>button#yp-listen{font-size:14px;padding-inline:13px}
+}
+@media(max-width:440px){
+ .ys-fixed #yl #yp-hold .padicon{width:43px}
+ .ys-fixed #yl #yl-signals>button#yp-hold{padding:11px;gap:9px}
+ .ys-fixed #yl #yp-hold strong,.ys-fixed #yl #yp-contact-timer{font-size:15px}
+ .ys-fixed #yl #yp-hold .tips{font-size:11px}
+}
+.ys-fixed #tour-panel {position:fixed;z-index:1080;inset:5vh auto auto 50%;transform:translateX(-50%);width:min(94vw,740px);max-height:90dvh;overflow:auto;overscroll-behavior:contain}
+.ys-fixed #ys-inputs #ys-start-monitor {position:static!important;margin-block:8px}

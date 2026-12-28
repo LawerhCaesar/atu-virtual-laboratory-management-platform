@@ -11,6 +11,8 @@ This patch extends the existing course route. The controller and microphone read
 
 ## Student walkthrough
 
+Display Review 03 opens on Engine. Select **Advanced inputs** for device verification, practice identity, voice testing, calibration, relay tools, lecturer exercises, records and exports. The width slider is inside the panel. Use **Lab guide** for navigation, credits and the walkthrough. **Emergency stop** interrupts the simulation. **Reset** returns it to the initial state.
+
 Use a practice match for simulated identity. To test recognition, select Test spoken command. To request a start, hold for about half a second, release, enable the microphone and speak the displayed phrase after Ready. A continuous hold of at least 1.50 seconds gives a separate direct request with default settings. A control step is 10 ms. The permission window lasts ten seconds.
 
 Use Circuit to check the starter and run relays. Trigger wheels lets you select the crank and cam pickups separately. The crank wheel has one missing position in twelve. Over two turns it produces 22 pulses. The cam turns once and its wider tooth identifies the cycle. The default is four teeth. Select three, six or eight to compare.

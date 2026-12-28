@@ -128,6 +128,19 @@ export const GUIDES = {
 };
 
 export function guideFor(route,name) {
+  if (route === "core:yankson" && globalThis.document?.getElementById("signal-template")) {
+    const [, mic, contact, speech, diagnostics, finish] = GUIDES[route];
+    return [
+      welcome(name, "#yl-signals >>> #tabs"),
+      {...mic, description:"Select Test mic and allow access. Speak and watch the level, then select Stop test. Test spoken command in Advanced inputs checks recognition without starting the engine."},
+      {...contact, target:"#yl-signals >>> #advanced", description:"Open Advanced inputs and verify your device or choose practice identity. Hold the fingerprint pad for half a second, then release. Check the permission countdown."},
+      {...speech, stage:"3 · Enable mic", title:"Say the displayed command",
+        description:"Select Enable mic. Wait for Ready, then say the phrase beside the button. The default is Hey Start. Check the words and remaining permission below the reader.",
+        tip:"Set a different command in Advanced inputs. If permission expires, make another short contact."},
+      {...diagnostics, target:"#yl-signals >>> #advanced", description:"Open Advanced inputs for circuit changes, experiments, records and diagnostics. Use the width slider inside the panel. To compare views at the same instant, choose Replay, pause and switch tabs."},
+      {...finish, target:"#yl-signals >>> #guide", tip:"Lab guide contains the walkthrough, credits and navigation. Find exports in Advanced inputs."}
+    ];
+  }
   return GUIDES[route] || [
     welcome(name,"main h1"),
     {stage:"Explore",title:"Find the inputs and controls",target:"main input:not([type=hidden]), main select",description:"Review the labels, units and guidance beside the controls. If the module offers a preset, use it as a starting point.",tip:"Change one input at a time so you can see which response it affects.",check:"Note the baseline settings before making a change; use Reset only after saving anything you need."},
