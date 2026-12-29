@@ -6,6 +6,7 @@ pytestmark=[pytest.mark.e2e,pytest.mark.django_db(transaction=True)]
  ('/virtual-lab/vehicle-dynamics/steering-response/','David Adadzi'),
  ('/virtual-lab/hev/series-parallel-hybrid/','Adjei Desmond Usinkobo Kwasi'),
  ('/virtual-lab/bev/electric-motor-drive/','Edward Selorm'),
+ ('/virtual-lab/ice/coolant-temperature/','David Kweku Amachie'),
  ('/virtual-lab/brakelab/','Ebenezer Wilson'),
  ('/virtual-lab/ice/authenticated-engine-starting/','Emmanuel Yankson Sackey'),
  ('/virtual-lab/hev/p2-full-parallel-hybrid/','Lawrence Andoh'),
@@ -26,7 +27,7 @@ def test_student_profile_layout(page,demo_records,live_server,width,path,name):
   expect(card.get_by_role('heading',name='About the student')).to_have_count(0)
  if name.startswith('Lawrence'):expect(card).to_contain_text('torque-split dynamics')
  Path('test-results/module-students').mkdir(parents=True,exist_ok=True)
- page.screenshot(path=f'test-results/module-students/profile-{name.split()[0]}-{width}.png')
+ page.screenshot(path=f'test-results/module-students/profile-{name.replace(" ", "-")}-{width}.png')
  assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
  page.add_script_tag(path='node_modules/axe-core/axe.min.js')
  issues=page.evaluate("async()=> (await axe.run(document.querySelector('.module-student'),{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}})).violations")

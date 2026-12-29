@@ -12,6 +12,7 @@ MODULE_STUDENTS = {
     "core:yankson": {"name": "Emmanuel Yankson Sackey", "show_bio": False, "portrait": "images/students/emmanuel-yankson-sackey.png"},
     "core:ect": {
         "name": "David Kweku Amachie",
+        "portrait": "images/students/david-kweku-amachie.png",
         "bio": (
             "David Kweku Amachie is a results-driven Ghanaian Engineer with extensive academic training and multi-sectoral practical experience in Automobile, Mechanical and Materials Engineering.\n\n"
             "He holds a Master’s Degree in Automobile Engineering, a Bachelor’s Degree in Mechanical Engineering, a Higher National Diploma (HND) in Mechanical Engineering (Plant Option), and Motor Vehicle Engineering (MVM) Part I & II. Complementing his academic background are professional certifications obtained from recognized engineering and technical institutions in automotive diagnostics, plant maintenance, occupational health and safety, and quality assurance, which have broadened his technical competence and professional outlook.\n\n"
