@@ -6,12 +6,13 @@ Partial source names remain partial until the student confirms their full name.
 import json
 from pathlib import Path
 
-from .student_biographies import ADJEI_DESMOND_USINKOBO_KWASI, AZIZ_ALLOTEY
+from .student_biographies import ADJEI_DESMOND_USINKOBO_KWASI, AZIZ_ALLOTEY, EDWARD_SELORM_AKORTSU
 
 MODULE_STUDENTS = {
     "core:yankson": {"name": "Emmanuel Yankson Sackey", "show_bio": False, "portrait": "images/students/emmanuel-yankson-sackey.png"},
     "core:ect": {
         "name": "David Kweku Amachie",
+        "portrait": "images/students/david-kweku-amachie.png",
         "bio": (
             "David Kweku Amachie is a results-driven Ghanaian Engineer with extensive academic training and multi-sectoral practical experience in Automobile, Mechanical and Materials Engineering.\n\n"
             "He holds a Master’s Degree in Automobile Engineering, a Bachelor’s Degree in Mechanical Engineering, a Higher National Diploma (HND) in Mechanical Engineering (Plant Option), and Motor Vehicle Engineering (MVM) Part I & II. Complementing his academic background are professional certifications obtained from recognized engineering and technical institutions in automotive diagnostics, plant maintenance, occupational health and safety, and quality assurance, which have broadened his technical competence and professional outlook.\n\n"
@@ -22,7 +23,7 @@ MODULE_STUDENTS = {
             "David is passionate about engineering innovation, sustainable automotive technologies, materials quality and industrial advancement. He is committed to continuous learning and aims to leverage his expertise to contribute to quality infrastructure development, automotive engineering excellence and technological innovation in Ghana and beyond."
         ),
     },
-    "core:edward": {"name": "Edward Selorm", "portrait": "images/students/edward-selorm.png"},
+    "core:edward": EDWARD_SELORM_AKORTSU,
     "core:p2_hybrid": {"name": "Lawrence Andoh", "portrait": "images/students/lawrence-andoh.jpg", "bio": "Lawrence Andoh, Master of Automotive Engineering researcher at Accra Technical University specializing in hybrid electric powertrain modeling and battery energy management. Focuses on optimizing energy consumption, torque-split dynamics, and battery storage efficiency across varying load profiles in full parallel hybrid architectures."},
     "core:micro_hybrid": {"name": "Abass Moro"},
     "core:bless": {"name": "Bless Atisu"},
@@ -44,7 +45,16 @@ MODULE_STUDENTS = {
             "He considers postgraduate education an important step towards achieving his long-term professional goals of becoming a highly skilled engineering professional and contributing meaningfully to the development of the automobile engineering sector in Ghana and beyond."
         ),
     },
-    "core:steering_response": {"name": "David Adadzi", "portrait": "images/students/david-adadzi.png"},
+    "core:steering_response": {
+        "name": "David Adadzi",
+        "portrait": "images/students/david-adadzi.png",
+        "bio": "\n\n".join((
+            "David Adadzi is a Ghanaian automotive engineering and transport management professional with over 20 years of experience in fleet management, vehicle maintenance, transport operations and road safety.",
+            "He holds a BTech in Automobile Engineering and an HND in Mechanical Engineering from Accra Technical University, where he is currently pursuing an MTech in Automotive Engineering.",
+            "As Head of Transport at Agate Mabot Co. Ltd., he oversees fleet operations, maintenance planning, budgeting and personnel management. He previously served as Transport Officer at Metro TV, earning the Overall Best Worker Award in 2010.",
+            "His professional interests include vehicle reliability, fleet optimisation, automotive innovation and sustainable transport management.",
+        )),
+    },
     "core:engine_generator": json.loads((Path(__file__).resolve().parents[2] / 'static/js/engine-generator/project.json').read_text()),
 }
 
