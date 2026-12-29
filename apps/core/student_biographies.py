@@ -27,3 +27,13 @@ AZIZ_ALLOTEY = {
         "His long-term professional aspiration is to become a highly competent automotive engineering professional, contribute to research and technological innovation, and play an active role in advancing the automotive engineering industry in Ghana and beyond.",
     )),
 }
+
+EDWARD_SELORM_AKORTSU = {
+    "name": "Edward Selorm Akortsu",
+    "name_note": "Mechanical Engineer",
+    "portrait": "images/students/edward-selorm.png",
+    "bio": "\n\n".join((
+        "Edward Selorm Akortsu is a Mechanical Engineer with a BTech and MTech in Mechanical Engineering from Accra Technical University. He has over 10 years of professional experience in mechanical engineering, equipment maintenance, automotive engineering, vehicle diagnostics and fleet management.",
+        "He is passionate about engineering innovation, sustainable technology and developing practical engineering solutions that promote industrial growth, efficiency and technological advancement. His professional ambition is to contribute meaningfully to engineering development and apply his knowledge and expertise to solving real-world challenges meaningful to industrial development, particularly within the energy, manufacturing, mining and automotive sectors.",
+    )),
+}

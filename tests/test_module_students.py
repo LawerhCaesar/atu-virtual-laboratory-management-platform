@@ -30,7 +30,7 @@ def test_student_profiles_on_every_module(client):
     'core:yankson': ('Emmanuel Yankson Sackey', 'emmanuel-yankson-sackey.png'),
     'core:brakelab': ('Ebenezer Wilson', 'ebenezer-wilson.png'),
     'core:series_parallel': ('Adjei Desmond Usinkobo Kwasi', 'desmond-kwasi.png'),
-    'core:edward': ('Edward Selorm', 'edward-selorm.png'),
+    'core:edward': ('Edward Selorm Akortsu', 'edward-selorm.png'),
     'core:steering_response': ('David Adadzi', 'david-adadzi.png'),
     'core:p2_hybrid': ('Lawrence Andoh', 'lawrence-andoh.jpg'),
    }
@@ -44,6 +44,12 @@ def test_student_profiles_on_every_module(client):
     assert b'Portrait coming soon' in r.content
    if route == 'core:p2_hybrid':
     assert b'torque-split dynamics' in r.content
+   elif route == 'core:edward':
+    assert b'>Mechanical Engineer<' in r.content
+    assert b'BTech and MTech in Mechanical Engineering' in r.content
+    assert b'over 10 years' in r.content
+    assert b'energy, manufacturing, mining and automotive sectors' in r.content
+    assert b'A short student biography' not in r.content
    elif route == 'core:brakelab':
     assert b'Ebenezer Wilson' in r.content
     assert b'Hajime Shokai' in r.content
