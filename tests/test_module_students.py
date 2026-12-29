@@ -69,8 +69,10 @@ def test_student_profiles_on_every_module(client):
     assert b'Adjei Desmond Usinkobo Kwasi' in r.content
     assert b'Ghana Immigration Service' in r.content
     assert b'Full name to be confirmed' not in r.content
+   elif route == 'core:steering_response':
+    assert b'David Adadzi' in r.content
+    assert b'Agate Mabot Co. Ltd.' in r.content
+    assert b'A short student biography' not in r.content
    elif route != 'core:yankson':
     assert b'A short student biography' in r.content
-   if route == 'core:steering_response':
-    assert b'David Adadzi' in r.content
  assert b'The student behind this module' not in client.get(reverse('core:laboratory')).content

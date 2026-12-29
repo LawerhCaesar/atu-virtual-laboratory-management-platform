@@ -5,7 +5,7 @@ pytestmark=[pytest.mark.e2e,pytest.mark.django_db(transaction=True)]
 @pytest.mark.parametrize('path,name',[
  ('/virtual-lab/vehicle-dynamics/steering-response/','David Adadzi'),
  ('/virtual-lab/hev/series-parallel-hybrid/','Adjei Desmond Usinkobo Kwasi'),
- ('/virtual-lab/bev/electric-motor-drive/','Edward Selorm'),
+ ('/virtual-lab/bev/electric-motor-drive/','Edward Selorm Akortsu'),
  ('/virtual-lab/ice/coolant-temperature/','David Kweku Amachie'),
  ('/virtual-lab/brakelab/','Ebenezer Wilson'),
  ('/virtual-lab/ice/authenticated-engine-starting/','Emmanuel Yankson Sackey'),
@@ -25,6 +25,9 @@ def test_student_profile_layout(page,demo_records,live_server,width,path,name):
  expect(portrait).to_have_css('background-color','rgb(255, 255, 255)')
  if name.startswith('Emmanuel'):
   expect(card.get_by_role('heading',name='About the student')).to_have_count(0)
+ if name == 'David Adadzi':expect(card).to_contain_text('Agate Mabot Co. Ltd.')
+ if name == 'David Kweku Amachie':expect(card).to_contain_text('Scientific Officer')
+ if name == 'Edward Selorm Akortsu':expect(card).to_contain_text('over 10 years')
  if name.startswith('Lawrence'):expect(card).to_contain_text('torque-split dynamics')
  Path('test-results/module-students').mkdir(parents=True,exist_ok=True)
  page.screenshot(path=f'test-results/module-students/profile-{name.replace(" ", "-")}-{width}.png')
