@@ -402,8 +402,8 @@
   reset();
   window.YanksonLab = {
     get duration(){return duration},
-    get durationLocked(){return engine.locked},
-    setDuration(seconds){engine.setDuration(seconds);duration=seconds},
+    get durationLocked(){return engine.locked||row?.[1]===2},
+    setDuration(seconds){if(this.durationLocked)throw Error("Reset before changing duration");engine.setDuration(seconds);duration=seconds},
     get telemetry() {
       return latestTelemetry && structuredClone(latestTelemetry);
     },

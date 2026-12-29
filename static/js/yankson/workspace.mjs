@@ -18,7 +18,9 @@ export function mountWorkspace(host, {paths, legacy, electrical, warning, on}) {
     const s=model.duration, locked=model.durationLocked;
     range.value=s;
     ui('runValue').textContent=[Math.floor(s/60),s%60].map(n=>String(n).padStart(2,'0')).join(':');
-    range.setAttribute('aria-valuetext',Math.floor(s/60)+' min '+s%60+' sec');
+    const m=Math.floor(s/60), sec=s%60;
+    range.setAttribute('aria-valuetext',[m?m+' minute'+(m===1?'':'s'):'',sec?sec+' second'+(sec===1?'':'s'):''].filter(Boolean).join(' '));
+    ui('runHint').textContent=locked?'Reset to choose a new duration.':'Timing starts when the engine reaches Running.';
     range.disabled=locked;
     ui('runMinus').disabled=locked||s===1;
     ui('runPlus').disabled=locked||s===1800;
@@ -78,9 +80,9 @@ export function mountWorkspace(host, {paths, legacy, electrical, warning, on}) {
   const notice=document.createElement('p');
   notice.textContent='Browser speech may send audio to the provider. Choose on-device voice for local processing. Testing or listening shares the transcript and timing with this experiment. No audio is saved.';
   group.querySelector('h3').textContent='Personal command · draft';
-  const meter=document.createElement('label');
-  meter.innerHTML='<input type="checkbox" id="yp-meter"> Measure microphone level and clipping during browser phrase tests (optional, no recording)';
-  group.append(meter);
+  const levelOption=document.createElement('label');
+  levelOption.innerHTML='<input type="checkbox" id="yp-meter"> Measure microphone level and clipping during browser phrase tests (optional, no recording)';
+  group.append(levelOption);
   group.append(get('yp-active-command'),get('yp-local-controls'),notice,options,get('yp-test-phrase'),get('ys-test-finish'),get('ys-test-reader'),match,save);
   get('ys-microphone-step').append(get('ys-personalisation'));
   slot('drawer',drawer);

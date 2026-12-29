@@ -840,7 +840,7 @@ window.YanksonLearning={
    u[14]=gated[14];u[9]=gated[9];
  },record
 };
-function displayed(){return play?play.frames[Math.floor(position)]:frames.at(-1)}
+function displayed(){return play?play.frames[Math.floor(position)]:frames?.at(-1)}
 function paint(){
  const x=displayed();if(!x)return;
  const {r,c,rad,extra}=x;
@@ -854,7 +854,7 @@ function paint(){
   r[27]?'Start inhibited. Check power and interlock.':'Crank timeout. Check feedback and ignition before resetting.'
  ][n];
  set('state',manual?'Relay exercise':(play?'Replay · ':'')+state);
- set('why',manual?'Engine isolated. Compare B, S and run voltage.':play?'Recorded sample · '+r[0].toFixed(2)+' s · '+(x.permitted?x.left.toFixed(2)+' s permission remaining':'No active permission'):instruction);
+ set('why',r[6]===40?'Scheduled stop · run relay open. Use fresh contact after coast-down.':manual?'Engine isolated. Compare B, S and run voltage.':play?'Recorded sample · '+r[0].toFixed(2)+' s · '+(x.permitted?x.left.toFixed(2)+' s permission remaining':'No active permission'):instruction);
  $('state').style.setProperty('--tone',['#d6e5f8','#70ddff','#ffce65','#55e8c4','#ff878a'][n]);
  $('motor').dataset.state=n;
  $('shaft').disabled=!!play||manual||n!==0||x.pressed||lab.playing;

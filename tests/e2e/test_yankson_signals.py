@@ -134,11 +134,11 @@ def test_signal_workspace(page, demo_records, live_server, settings):
 
 
 def test_live_view_changes_preserve_voice_window(page, demo_records, live_server, settings):
-    from test_yankson_practical import contact, open_lab, result
+    from test_yankson_practical import contact, result
 
     settings.YANKSON_LEARNING_MODE = 'live'
     settings.YANKSON_SIGNAL_LAB = True
-    open_lab(page, demo_records, live_server)
+    open_signals(page, demo_records, live_server)
     host = page.locator('#yl-signals')
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
@@ -300,13 +300,13 @@ def test_review_display(page, demo_records, live_server, settings):
 
 
 def test_followup04_duration_and_draft(page, demo_records, live_server, settings):
-    from test_yankson_practical import contact, open_lab, result
+    from test_yankson_practical import contact, result
 
     settings.YANKSON_LEARNING_MODE = 'live'
     settings.YANKSON_SIGNAL_LAB = True
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
-    open_lab(page, demo_records, live_server)
+    open_signals(page, demo_records, live_server)
     host = page.locator('#yl-signals')
     loc = page.locator
     expect(host.locator('#more option')).to_have_text(['Oscilloscope','Fault diagnosis','Components'])
@@ -350,3 +350,18 @@ def test_followup04_duration_and_draft(page, demo_records, live_server, settings
     expect(host.locator('.strip #status')).to_contain_text('Run complete')
     assert page.evaluate('YanksonLab.duration') == 1
     assert not errors, errors
+
+
+def open_signals(page, demo_records, live_server):
+    from test_yankson_practical import MOCK, freeze_lab_clock
+
+    page.add_init_script(MOCK)
+    page.goto(live_server.url + '/accounts/login/')
+    page.get_by_label('Email address or index number', exact=True).fill(demo_records['student'].email)
+    page.get_by_label('Password', exact=True).fill('DemoPass!742')
+    page.get_by_role('button', name='Sign in', exact=True).click()
+    page.goto(live_server.url + URL)
+    page.locator('#tour-close').click()
+    page.locator('#yl-signals #powertrain').wait_for()
+    page.locator('#ys-personalisation').evaluate('el=>el.open=true')
+    freeze_lab_clock(page)
