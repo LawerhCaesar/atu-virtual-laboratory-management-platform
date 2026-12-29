@@ -4,6 +4,8 @@ from playwright.sync_api import expect
 pytestmark=[pytest.mark.e2e,pytest.mark.django_db(transaction=True)]
 @pytest.mark.parametrize('path,name',[
  ('/virtual-lab/vehicle-dynamics/steering-response/','David Adadzi'),
+ ('/virtual-lab/hev/series-parallel-hybrid/','Adjei Desmond Usinkobo Kwasi'),
+ ('/virtual-lab/bev/electric-motor-drive/','Edward Selorm'),
  ('/virtual-lab/brakelab/','Ebenezer Wilson'),
  ('/virtual-lab/ice/authenticated-engine-starting/','Emmanuel Yankson Sackey'),
  ('/virtual-lab/hev/p2-full-parallel-hybrid/','Lawrence Andoh'),
@@ -15,13 +17,12 @@ def test_student_profile_layout(page,demo_records,live_server,width,path,name):
  page.goto(live_server.url+path)
  page.locator('#tour-close').click()
  card=page.locator('.module-student');expect(card).to_contain_text(name);card.scroll_into_view_if_needed()
- if name in ('David Adadzi','Lawrence Andoh'):
-  portrait=card.get_by_alt_text('Portrait of '+name,exact=True)
-  expect(portrait).to_be_visible()
-  portrait.evaluate('image => image.decode()')
-  assert portrait.evaluate('image => image.naturalWidth > 0')
+ portrait=card.get_by_alt_text('Portrait of '+name,exact=True)
+ expect(portrait).to_be_visible()
+ portrait.evaluate('image => image.decode()')
+ assert portrait.evaluate('image => image.naturalWidth > 0')
+ expect(portrait).to_have_css('background-color','rgb(255, 255, 255)')
  if name.startswith('Emmanuel'):
-  expect(card.locator('.module-student-portrait')).to_have_count(0)
   expect(card.get_by_role('heading',name='About the student')).to_have_count(0)
  if name.startswith('Lawrence'):expect(card).to_contain_text('torque-split dynamics')
  Path('test-results/module-students').mkdir(parents=True,exist_ok=True)

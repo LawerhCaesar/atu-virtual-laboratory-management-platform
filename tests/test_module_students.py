@@ -15,18 +15,19 @@ def test_student_profiles_on_every_module(client):
   r=client.get(reverse(route))
   assert r.status_code==200
   assert b'The student behind this module' in r.content
-  if route in {'core:yankson', 'core:engine_generator'}:
+  if route == 'core:engine_generator':
    assert b'Portrait coming soon' not in r.content
    assert b'About the student' not in r.content
    assert b'module-student-portrait' not in r.content
-   if route == 'core:yankson':
-    assert b'Emmanuel Yankson Sackey' in r.content
-   else:
-    assert b'Gyebi Offei Henry' in r.content
-    assert b'0125037M' in r.content
-    assert b'Student name to be confirmed' not in r.content
+   assert b'Gyebi Offei Henry' in r.content
+   assert b'0125037M' in r.content
+   assert b'Student name to be confirmed' not in r.content
   else:
+   if route == 'core:yankson':
+    assert b'About the student' not in r.content
    portraits = {
+    'core:yankson': ('Emmanuel Yankson Sackey', 'emmanuel-yankson-sackey.png'),
+    'core:brakelab': ('Ebenezer Wilson', 'ebenezer-wilson.png'),
     'core:series_parallel': ('Adjei Desmond Usinkobo Kwasi', 'desmond-kwasi.png'),
     'core:edward': ('Edward Selorm', 'edward-selorm.png'),
     'core:steering_response': ('David Adadzi', 'david-adadzi.png'),
@@ -61,7 +62,7 @@ def test_student_profiles_on_every_module(client):
     assert b'Adjei Desmond Usinkobo Kwasi' in r.content
     assert b'Ghana Immigration Service' in r.content
     assert b'Full name to be confirmed' not in r.content
-   else:
+   elif route != 'core:yankson':
     assert b'A short student biography' in r.content
    if route == 'core:steering_response':
     assert b'David Adadzi' in r.content
