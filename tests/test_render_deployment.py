@@ -113,6 +113,29 @@ print(json.dumps({
     }
 
 
+@pytest.mark.parametrize("overrides,expected", [
+    ({}, ["live", True]),
+    ({"YANKSON_LEARNING_MODE": "preview", "YANKSON_SIGNAL_LAB": "off"}, ["preview", False]),
+])
+def test_render_yankson_workspace_and_rollback(overrides, expected):
+    environment = {k: v for k, v in os.environ.items()
+                   if not k.startswith(("DJANGO_", "POSTGRES_", "RENDER_", "YANKSON_"))}
+    environment.update(
+        DJANGO_SECRET_KEY=base64.b64encode(bytes(range(32))).decode(),
+        RENDER_EXTERNAL_HOSTNAME="atu-qa.onrender.com",
+        POSTGRES_HOST="example.invalid", POSTGRES_USER="test", POSTGRES_DB="test",
+        POSTGRES_PASSWORD="synthetic-test-password", POSTGRES_SCHEMA="atu_staging",
+        **overrides,
+    )
+    code = """
+import json
+from config import render_settings as settings
+print(json.dumps([settings.YANKSON_LEARNING_MODE, settings.YANKSON_SIGNAL_LAB]))
+"""
+    result = subprocess.run([sys.executable, "-c", code], env=environment, capture_output=True, text=True, check=True)
+    assert json.loads(result.stdout) == expected
+
+
 def test_render_generated_key_derivation_is_stable_and_preserves_validation():
     generated = base64.b64encode(bytes(range(32))).decode()
     assert len(render_signing_key(generated)) == 128

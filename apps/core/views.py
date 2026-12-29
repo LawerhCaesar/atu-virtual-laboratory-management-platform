@@ -348,7 +348,11 @@ def yankson(request):
     staff = request.user.role in (User.Role.ADMINISTRATOR, User.Role.LECTURER)
     mode = getattr(settings, "YANKSON_LEARNING_MODE", "preview")
     enabled = mode == "live" or (mode == "preview" and staff and request.GET.get("learning") == "1")
-    return render(request, "core/yankson.html", {"learning_lab": enabled, "learning_staff": staff})
+    return render(request, "core/yankson.html", {
+        "learning_lab": enabled and request.GET.get("learning") != "0",
+        "learning_staff": staff,
+        "signal_lab": enabled and settings.YANKSON_SIGNAL_LAB,
+    })
 
 
 @roles_required(User.Role.ADMINISTRATOR, User.Role.LECTURER, User.Role.STUDENT)

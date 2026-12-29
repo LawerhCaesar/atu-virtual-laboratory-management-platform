@@ -22,3 +22,7 @@ from .settings import *  # noqa: E402,F403
 # The internal health probe must query the database instead of returning an
 # HTTPS redirect. All ordinary application routes still require HTTPS.
 SECURE_REDIRECT_EXEMPT = [r"^health/ready/$"]
+
+# Make Follow-Up 02 the student workspace on Render. Keep explicit rollback switches.
+YANKSON_LEARNING_MODE = os.getenv("YANKSON_LEARNING_MODE", "live")
+YANKSON_SIGNAL_LAB = os.getenv("YANKSON_SIGNAL_LAB", "on") == "on"

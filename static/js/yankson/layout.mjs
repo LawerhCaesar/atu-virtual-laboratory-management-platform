@@ -1,7 +1,7 @@
 /* Only presentation preferences survive a reload. No identity, input or permission state. */
 export function mountInputLayout(bench, inputs, toolbar) {
   const key = `atu:yankson:layout:v1:${document.querySelector('#yp-workbench').dataset.user}`;
-  let preferred = 360, collapsed = false;
+  let preferred = document.getElementById("signal-template") ? 310 : 360, collapsed = false;
   try {
     const saved = JSON.parse(localStorage.getItem(key) || 'null');
     if (Number.isFinite(saved?.width)) preferred = Math.min(600, Math.max(280, Math.round(saved.width/10)*10));

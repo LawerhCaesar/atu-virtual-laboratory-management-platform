@@ -46,7 +46,7 @@ export function mountMicrophone(host) {
   get("ya-mic-stop").onclick = () => stop();
   get("ya-mic-start").onclick = async () => {
     const waveform = get("ya-mic-wave");
-    waveform.closest("details").open = true;
+    const details = waveform.closest("details"); if (details) details.open = true;
     const bounds = waveform.getBoundingClientRect();
     if (bounds.top < 0 || bounds.bottom > window.innerHeight)
       waveform.scrollIntoView({block: "center", behavior: "instant"});
