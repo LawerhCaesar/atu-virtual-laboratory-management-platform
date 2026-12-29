@@ -22,7 +22,7 @@ MODULE_STUDENTS = {
             "David is passionate about engineering innovation, sustainable automotive technologies, materials quality and industrial advancement. He is committed to continuous learning and aims to leverage his expertise to contribute to quality infrastructure development, automotive engineering excellence and technological innovation in Ghana and beyond."
         ),
     },
-    "core:edward": {"name": "Edward Selorm"},
+    "core:edward": {"name": "Edward Selorm", "portrait": "images/students/edward-selorm.png"},
     "core:p2_hybrid": {"name": "Lawrence Andoh", "portrait": "images/students/lawrence-andoh.jpg", "bio": "Lawrence Andoh, Master of Automotive Engineering researcher at Accra Technical University specializing in hybrid electric powertrain modeling and battery energy management. Focuses on optimizing energy consumption, torque-split dynamics, and battery storage efficiency across varying load profiles in full parallel hybrid architectures."},
     "core:micro_hybrid": {"name": "Abass Moro"},
     "core:bless": {"name": "Bless Atisu"},
