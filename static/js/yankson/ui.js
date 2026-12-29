@@ -33,6 +33,18 @@
     "badRange",
     "useRPMoverride",
   ];
+  // Presentation only. State 4 also covers interlocks and crank timeout.
+  const scheduled = Object.freeze({
+    message: "Run complete — Run relay open",
+    compact: "Run complete",
+    detail: "Scheduled stop. Wait for coast-down before a fresh contact.",
+  });
+  const emergency = Object.freeze({
+    message: "Emergency stop activated",
+    compact: "Emergency stop",
+    detail: "Starter off and run relay open. Reset before restarting.",
+  });
+  let stopStatus = null;
   let duration = document.querySelector("#signal-template") ? 300 : null;
   function reset(reason = "Reset experiment") {
     lastVoiceRejection = 0;
@@ -40,6 +52,7 @@
     pause();
     debt = 0;
     generation++;
+    stopStatus = null;
     engine = E.createEngine(parameters,duration);
     u = E.defaultInput();
     rows = [];
@@ -112,6 +125,10 @@
     if (newFrame) lastCANAttempt = before;
     inputs.push([before, ...u]);
     row = engine.step(u);
+    const priorStop = stopStatus;
+    if (u[5] && row[1] === 4) stopStatus = emergency;
+    else if (row[6] === 40 && row[1] === 0) stopStatus = scheduled;
+    else if (row[1] !== 4 || priorStop !== emergency) stopStatus = null;
     rows.push(row);
     if (newFrame && u[9] < 0.5)
       receivedCAN = {
@@ -131,6 +148,7 @@
     latestTelemetry = {
       modelTime: before,
       remainingTicks: engine.remaining,
+      stopMessage: stopStatus?.message,
       expected: { identifier: parameters[21], dlc: 8 },
       received: receivedCAN && { ...receivedCAN },
       frameAttempt: newFrame,
@@ -148,7 +166,7 @@
       new CustomEvent("yankson:tick", { detail: row.slice() }),
     );
     if (
-      rows.length === 1 ||
+      rows.length === 1 || stopStatus !== priorStop ||
       row[1] !== rows.at(-2)[1] ||
       row[14] ||
       row[15] ||
@@ -157,7 +175,7 @@
     )
       events.push({
         time: row[0],
-        state: row[6]===40 ? "Run complete · scheduled stop" : states[row[1]],
+        state: stopStatus?.message ?? states[row[1]],
         event: row[6],
         voiceAccepted: row[14],
         voiceRejection: row[15],
@@ -166,13 +184,18 @@
     u[5] = 0;
     u[6] = 0;
   }
+  function showClockStatus() {
+    const clock = playing ? "SIMULATION PLAYING · fixed 0.01 s calculation step" : "PAUSED · model time frozen";
+    const text = stopStatus ? clock + " · " + stopStatus.message : clock;
+    if ($("#ys-status").textContent !== text) $("#ys-status").textContent = text;
+  }
   function pause() {
     playing = false;
     window.dispatchEvent(new Event("yankson:pause"));
     cancelAnimationFrame(raf);
     last = 0;
     $("#ys-run").textContent = "Run / resume";
-    $("#ys-status").textContent = "PAUSED · model time frozen";
+    showClockStatus();
   }
   function syncClock() {
     if (!playing) return;
@@ -203,8 +226,7 @@
     playing = true;
     last = performance.now();
     $("#ys-run").textContent = "Pause";
-    $("#ys-status").textContent =
-      "SIMULATION PLAYING · fixed 0.01 s calculation step";
+    showClockStatus();
     raf = requestAnimationFrame(tick);
   }
   function contact(duration, match = true) {
@@ -242,7 +264,10 @@
     const r = Object.fromEntries(E.columns.map((k, i) => [k, row[i]]));
     $("#ys-time").textContent = r.time_s.toFixed(2) + " s";
     const left=duration!=null&&window.YanksonPractical?window.YanksonPractical.readiness().permissionSecondsRemaining:null;
-    $("#ys-state").textContent = r.event_code===40?"Run complete":r.state===1&&left===0?"Permission closed":states[r.state] + " (" + r.state + ")";
+    $("#ys-state").textContent = stopStatus
+      ? stopStatus.message + (stopStatus === emergency ? " · FAULT (4)" : "")
+      : r.state===1&&left===0?"Permission closed":states[r.state] + " (" + r.state + ")";
+    showClockStatus();
     $("#ys-auth").textContent = r.authorized && left!==0
       ? "Voice permission · " +
         Math.max(
@@ -401,6 +426,7 @@
   window.addEventListener("pagehide", pause);
   reset();
   window.YanksonLab = {
+    get stopStatus(){return stopStatus},
     get duration(){return duration},
     get durationLocked(){return engine.locked||row?.[1]===2},
     setDuration(seconds){if(this.durationLocked)throw Error("Reset before changing duration");engine.setDuration(seconds);duration=seconds},

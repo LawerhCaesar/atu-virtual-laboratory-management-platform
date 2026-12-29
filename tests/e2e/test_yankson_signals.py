@@ -365,3 +365,61 @@ def open_signals(page, demo_records, live_server):
     page.locator('#yl-signals #powertrain').wait_for()
     page.locator('#ys-personalisation').evaluate('el=>el.open=true')
     freeze_lab_clock(page)
+
+
+def test_stop_status_across_views_and_replay(page, demo_records, live_server, settings):
+    settings.YANKSON_LEARNING_MODE = 'live'
+    settings.YANKSON_SIGNAL_LAB = True
+    errors = []
+    page.on('pageerror', lambda error: errors.append(str(error)))
+    open_signals(page, demo_records, live_server)
+    host = page.locator('#yl-signals')
+    strip = host.locator('.strip #status')
+    complete = 'Run complete — Run relay open'
+    emergency = 'Emergency stop activated'
+
+    def check(message):
+        page.clock.run_for(50)
+        expect(strip).to_have_text(message)
+        for selector in ['#ys-state', '#ys-status', '#yp-engine-state', '#yp-reason',
+                         '#ys-monitor-state', '#ya-chain', '#ya-preflight',
+                         '#ya-stand-status', '#ys-events', '#ys-readiness-strip']:
+            expect(page.locator(selector)).to_contain_text(message)
+        expect(host.locator('#feedback')).to_contain_text(message)
+        assert page.evaluate('!YanksonLab.row[3] && !YanksonLab.row[7]')
+        for view in VIEWS:
+            if view in VIEWS[:5]:
+                host.locator(f'#tabs [data-view="{view}"]').dispatch_event('click')
+            else:
+                host.locator('#more').select_option(view)
+            expect(strip).to_have_text(message)
+            if view == 'circuit':
+                expect(host.locator('#compactNet')).to_contain_text(message)
+
+    page.evaluate('YanksonLab.setDuration(1)')
+    page.evaluate(RUN)
+    check(complete)
+    host.locator('#stop').dispatch_event('click')
+    check(emergency)
+    page.locator('#replay').dispatch_event('click')
+    page.locator('#seek').fill('388')
+    expect(strip).to_contain_text('Running')
+    page.locator('#single').dispatch_event('click')
+    expect(strip).to_have_text('Replay · ' + complete)
+    page.locator('#seek').fill('611')
+    expect(strip).to_have_text('Replay · ' + emergency)
+    host.locator('.head #reset').dispatch_event('click')
+    expect(strip).to_have_text('Locked')
+    page.evaluate('YanksonLab.setDuration(300)')
+    page.evaluate(RUN)
+    page.clock.run_for(50)
+    expect(strip).to_contain_text('Running')
+    page.set_viewport_size({'width':390,'height':844})
+    host.locator('#stop').dispatch_event('click')
+    check(emergency)
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    host.locator('.head #reset').dispatch_event('click')
+    page.evaluate("document.querySelector('#ys-interlockOK').checked=false;YanksonLab.step()")
+    page.clock.run_for(40)
+    expect(strip).to_have_text('Fault')
+    assert not errors, errors

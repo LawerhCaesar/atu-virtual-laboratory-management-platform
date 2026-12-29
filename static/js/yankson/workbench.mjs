@@ -208,9 +208,10 @@ export function mountStartReader({speak,micStep,voiceCheck,listenButtons}) {
     if(timer.textContent!==clock)timer.textContent=clock;
     const next=r[1];
     if((next===2 || next===3) && previous!==2 && previous!==3)popup.hidden=false;
-    if(next===0 || next===1)popup.hidden=true;
-    if(!popup.hidden) {
-      const caption=next===2?'Virtual engine · CRANKING':next===3?'Virtual engine · RUNNING':'Virtual engine · FAULT';
+    const stop=window.YanksonLab.stopStatus;
+    if(!stop && (next===0 || next===1)){popup.hidden=true;state.textContent='';}
+    if(!popup.hidden || stop) {
+      const caption=stop?stop.message:next===2?'Virtual engine · CRANKING':next===3?'Virtual engine · RUNNING':'Virtual engine · FAULT';
       if(state.textContent!==caption)state.textContent=caption;
       state.style.color=next===4?'#ffc98b':'#7de2c4';
       source.textContent='Source · '+info.startSource;

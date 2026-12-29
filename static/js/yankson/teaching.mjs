@@ -168,7 +168,7 @@ function showElectrical() {
       ". Each affected route remains inhibited.";
   $("#ya-preflight").textContent +=
     " Supervisor state: " +
-    ["LOCKED", "AUTHORIZED", "CRANKING", "RUNNING", "FAULT"][lastRow[1]] +
+    (lab.stopStatus?.message ?? ["LOCKED", "AUTHORIZED", "CRANKING", "RUNNING", "FAULT"][lastRow[1]]) +
     ". Identity and current permission are shown above.";
   $("#ya-preflight").dataset.ready = h.ready && !openPaths.length;
   $("#ya-electrical-values").textContent =
@@ -290,7 +290,7 @@ observer.observe($("#ya-stand"));
 function updateStandStatus(row) {
   $("#ya-stand-status").textContent =
     "State " +
-    ["LOCKED", "AUTHORIZED", "CRANKING", "RUNNING", "FAULT"][row[1]] +
+    (lab.stopStatus?.message ?? ["LOCKED", "AUTHORIZED", "CRANKING", "RUNNING", "FAULT"][row[1]]) +
     " · starter " +
     (row[3] ? "REQUESTED" : "not requested") +
     " · delivered coil / pinion " +
@@ -474,7 +474,7 @@ function renderSignals(r) {
     ["Permission", r[2] ? "active" : "not active"],
     [
       "Supervisor",
-      ["LOCKED", "AUTHORIZED", "CRANKING", "RUNNING", "FAULT"][r[1]],
+      (lab.stopStatus?.message ?? ["LOCKED", "AUTHORIZED", "CRANKING", "RUNNING", "FAULT"][r[1]]),
     ],
     ["Relay feedback", "starter " + r[3] + " · run " + r[7]],
     ["CAN RPM", "valid " + r[5] + " · " + r[4] + " rpm"],
@@ -600,15 +600,18 @@ window.addEventListener("yankson:tick", (e) => {
   series.push(lastRow);
   if (series.length > 6000) series.splice(0,1000);
 });
+let displayedStop = null;
 window.addEventListener("yankson:sample", (e) => {
   lastRow = e.detail;
-  if (lastRow[0] - lastDraw >= 0.1 || lastRow[0] < lastDraw) {
+  const stopChanged = displayedStop !== lab.stopStatus;
+  displayedStop = lab.stopStatus;
+  if (stopChanged || lastRow[0] - lastDraw >= 0.1 || lastRow[0] < lastDraw) {
     lastDraw = lastRow[0];
     renderSignals(lastRow);
     showElectrical();
     if (!$("#ya-signals-panel").hidden) draw();
   }
-  if (performance.now() - lastStand > 50) {
+  if (stopChanged || performance.now() - lastStand > 50) {
     lastStand = performance.now();
     stand?.update(
       deliveredRow(lastRow),
@@ -639,7 +642,7 @@ window.YanksonTeaching = {
       matchMedia("(prefers-reduced-motion: reduce)").matches,
     );
     $("#ya-stand-status").textContent =
-      "RECORDED REPLAY · model time " +
+      "RECORDED REPLAY · " + (stored?.stopMessage ? stored.stopMessage + " · " : "") + "model time " +
       row[0].toFixed(2) +
       " s · plant " +
       row[8].toFixed(1) +

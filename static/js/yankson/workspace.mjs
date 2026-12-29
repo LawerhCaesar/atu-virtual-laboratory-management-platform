@@ -124,7 +124,7 @@ export function mountWorkspace(host, {paths, legacy, electrical, warning, on}) {
     const speech=[...reader.children].map(n=>n.textContent).filter(Boolean).join(' · ');
     const fault=get('yp-contact-classification').textContent;
     write(feedback, checking || /ERROR|DENIED|BLOCKED|UNAVAILABLE/.test(status.dataset.state)
-      ? status.textContent : fault.startsWith('Rejected') ? fault : speech);
+      ? status.textContent : fault.startsWith('Rejected') ? fault : model.stopStatus && !listen.disabled ? model.stopStatus.message : speech);
   }
   const observer=new MutationObserver(update);
   for(const id of ['ys-reader','yp-contact-classification','ya-mic-status','yp-identity-source','yp-listen','ya-mic-start']){
