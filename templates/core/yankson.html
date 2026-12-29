@@ -3,6 +3,7 @@
 {% if learning_lab %}
 <link rel="stylesheet" href="{% static 'css/yankson-learning.css' %}">
 {% include 'core/yankson_learning.html' %}
+{% if signal_lab %}{% include 'core/yankson_signals.html' %}{% endif %}
 {% endif %}
 <div class="page-heading"><div><p class="eyebrow">ICE · CONCEPT ONE</p><h1 id="ys-title">Authenticated Engine Starting</h1><p>Emmanuel Yankson Sackey · Supervisor: Dr. Peter Nyanor</p></div><a class="btn btn-outline-secondary" href="{% url 'core:laboratory_system' 'ice' %}">Back to ICE models</a></div>
 <p id="ys-layout-loading" role="status">Loading starting workspace…</p><div id="ys-layout-source" hidden>{% csrf_token %}<section id="yp-workbench" class="content-panel" data-user="{{ request.user.pk }}" data-voice-library="{% static 'vendor/vosk/vosk-0.0.8.js' %}" data-voice-model="{% static 'vendor/vosk/english-small-0.15.tar.gz' %}"><p class="eyebrow">Your practical starting desk</p><h2>Check devices → Authorize → Speak or hold → Observe</h2><p>Microphone words and pointer/keyboard contact can be live. Use the operating system’s verified platform authenticator or select clearly labelled practice identity. Device verification does not reveal the biometric modality or fingerprint hold duration. Voice identifies a command, not a speaker. The engine and circuit are virtual.</p></section>

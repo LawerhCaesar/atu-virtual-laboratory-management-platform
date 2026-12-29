@@ -821,7 +821,7 @@ mountEvidenceControls();
 if (document.getElementById('yl-template')) {
   try {
     const {mountLearning}=await import(window.YanksonAssetURL('./learning.mjs',import.meta.url));
-    mountLearning();
+    await mountLearning();
   } catch(error) {
     console.error(error);
     document.getElementById('ys-layout-loading').textContent='Learning panel unavailable. Return to the standard experiment using the link above.';

@@ -280,7 +280,7 @@ const lessons=[
   [
     "Crank and cam feedback",
     "How does the ECU distinguish the two crank revolutions?",
-    "Open the CKP + CMP scope. Replay a recorded start, pause and move through 720° of crank angle.|Record the crank and cam speeds at the same instant. Count the missing positions and cam pulses on the diagram.|Follow both sensor paths to the ECU and the separate CAN signal back to the ESP32.",
+    "Open Trigger wheels and select Angle, or use the paired scope in the original workspace. Replay a recorded start and inspect 720° of crank angle.|Record the crank and cam speeds at the same instant. Count the missing positions and cam pulses on the diagram.|Follow both sensor paths to the ECU and the separate CAN signal back to the ESP32.",
     "The crankshaft turns twice for one camshaft revolution. The scope shows an idealised pattern by angle, not measured sensor voltage.",
     "If the crankshaft turns at 800 rpm, what is camshaft speed?",
     [
@@ -289,7 +289,7 @@ const lessons=[
       "800 rpm"
     ],
     1,
-    "The camshaft turns at 400 rpm. The illustrative crank pattern repeats every 360°, while the cam index distinguishes the two turns of a 720° cycle.",
+    "The camshaft turns at 400 rpm. The illustrative crank pattern repeats every 360°, while the wide cam reference in the selectable profile distinguishes the two turns of a 720° cycle.",
     "rpm_plant rpm_CAN CAN_valid combustion"
   ],
   [
@@ -340,7 +340,15 @@ const glossary=[
   "Stop, reset, power or interlock inhibit"
 ]
 ;
-export function mountLearning(){
+export async function mountLearning(){
+const followUp=document.getElementById('signal-template');
+let signals,views,exercise='normal',dropAt=null;
+if(followUp){
+ const load=name=>import(window.YanksonAssetURL(name,import.meta.url));
+ const {createSignals}=await load('./signals.mjs');
+ signals=createSignals();
+ views=await load('./signal-views.mjs');
+}
 const get=id=>document.getElementById(id), lab=window.YanksonLab;
 const fragment=get('yl-template').content.cloneNode(true);
 get('ys-output-pane').prepend(fragment);
@@ -779,7 +787,8 @@ for(const unit of root.querySelectorAll('.unit')){
  unit.onclick=show;unit.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();show()}};
 }
 function fresh(){
- trace=createTraceView(columns,shaftSignals,lab.parameters[3]);
+ dropAt=null;
+ trace=createTraceView(columns,signals?.shaftSignals||shaftSignals,lab.parameters[3]);
  hadPermission=false;frames=[];marks=[];stopPlayback();play=null;
  q('.playback').hidden=true;$('yl-marks').hidden=true;
 }
@@ -800,7 +809,13 @@ function record(row,delivered,telemetry){
   terminalV:delivered[3]?c.starterV:0,faults:h.issues,source:telemetry.commandSource,
   time:f.time,runId:lab.runId,can:{expected:telemetry.expected,received:telemetry.received,age:telemetry.age,valid:telemetry.valid}};
  const r=delivered.slice();
- frames.push({...f,c,r,hadPermission,extra,pressed:!!effective[0],kind:row[14]?'Voice':''});
+ frames.push({...f,c,r,hadPermission,extra,pressed:!!effective[0],kind:row[14]?'Voice':'',
+  exercise,lost:!!effective[9],bad:!!effective[10],period:lab.parameters[8]*1000});
+ if(signals){
+  extra.schema=2;
+  extra.exercise=exercise;
+  extra.signals=signals.snapshot(frames);
+ }
  for(const [index,title] of [[2,'Permission'],[14,'Voice accepted'],[15,'Voice rejected'],[13,'Request'],[3,'K1'],[16,'Confirmed']]){
    if(row[index]&&!prev?.row[index])marks.push([frames.length-1,title]);
  }
@@ -812,6 +827,14 @@ function record(row,delivered,telemetry){
 window.YanksonLearning={
  restrict(u,previous){
    if(manual||play){u[7]=0;u[14]=0;return}
+   // Teaching faults may only inhibit a real request or degrade feedback.
+   if(exercise==='ign')u[14]=0;
+   if(exercise==='bad')u[10]=1;
+   if(exercise==='mic'&&u[4]===1)u[4]=2;
+   if(exercise==='can'){
+     if(previous?.[3]&&dropAt===null)dropAt=frames.length-1+20;
+     if(dropAt!==null&&frames.length>=dropAt)u[9]=1;
+   }
    const gated=applyShaftFault(u,$('shaft').value,previous||[]);
    u[14]=gated[14];u[9]=gated[9];
  },record
@@ -851,11 +874,16 @@ function paint(){
  set('vb',c.v.toFixed(1)+' V');set('relay',!c.k1?'Path open':r[3]?'Closed':'Open');
  set('supply',!c.k2?'Path open':r[7]?'On':'Off');set('can',r[5]?r[4]+' rpm':'Invalid');
  $('can').style.color=r[5]?'#55e8c4':'#ff868a';
- if(!reduced.matches||!lab.playing||!rpm){
+ if(!signals&&(!reduced.matches||!lab.playing||!rpm)){
    const next=play?.frames[Math.floor(position)+1];
    drive.update(next?rad+(next.rad-rad)*(position%1):rad,r[8]);
  }
- diagram(x);renderScope(x);
+ if(signals){
+  displayMode?.(manual,!!play);
+  $('state').hidden=$('why').hidden=!manual;
+  q('.stage').hidden=!manual;
+  if(!manual)panel.render(play?.frames||frames,play?position:frames.length-1,!!play,play?!!raf:lab.playing);
+ }else{diagram(x);renderScope(x)}
  set('yl-terminal','B '+(c.fuse?c.v:0).toFixed(2)+' V · S '+(r[3]?c.v:0).toFixed(2)+' V · starter '+extra.terminalV.toFixed(2)+' V · '+extra.currentA.toFixed(1)+' A · drop '+extra.dropV.toFixed(2)+' V · '+(r[21]?'Firing':'No combustion'));
  if(electrical.open){
   const {received:rx,expected,age,valid}=extra.can;
@@ -867,7 +895,7 @@ function paint(){
    rx?'Received ID '+rx.identifier+' · DLC '+rx.dlc+' · bytes '+rx.payload.join(' ')+' · '+rx.decodedRPM+' rpm':'No received frame',
    'Age '+age.toFixed(2)+' s · '+(valid?'valid':'invalid'),...extra.faults].join('\n');
  }
- if(play){$('seek').value=Math.floor(position);set('clock',r[0].toFixed(2)+' s')}
+ if(play){$('seek').value=Math.floor(position);set('clock',signals?(position/100).toFixed(4)+' s':r[0].toFixed(2)+' s')}
  if(manual)relayTest();
 }
 const electrical=document.createElement('details');
@@ -886,8 +914,18 @@ get('ye-play').onclick=()=>{
 };
 get('ye-pause').onclick=stopPlayback;
 
-on(window,'yankson:sample',paint);
-on(window,'yankson:pause',()=>{if(frames?.length)paint();toggleClock.textContent='Run model';root.classList.add('frozen')});
+// Catch-up ticks still record every sample. Submit at most one live draw per
+// display frame, even if several hundred steps complete in the same task.
+let pendingDraw=0;
+function schedulePaint(){
+ if(!signals)return paint();
+ if(!pendingDraw)pendingDraw=requestAnimationFrame(()=>{
+  pendingDraw=0;
+  if(!play)paint();
+ });
+}
+on(window,'yankson:sample',schedulePaint);
+on(window,'yankson:pause',()=>{if(frames?.length)paint();if(signals)queueMicrotask(paint);toggleClock.textContent='Run model';root.classList.add('frozen')});
 function stopPlayback(){root.classList.add('frozen');cancelAnimationFrame(raf);raf=0;previousTime=0;set('pause','Play')}
 function seek(i){position=Math.max(0,Math.min(play.frames.length-1,i));paint()}
 function advance(now){
@@ -923,10 +961,10 @@ function clearManual(){
 }
 $('stop').onclick=()=>{clearManual();exit();get('ys-stop').click();paint()};
 $('reset').onclick=()=>{clearManual();exit();lab.reset();note('');paint()};
-$('restore').onclick=()=>{clearManual();exit();$('shaft').value='normal';get('ya-good').click();
+$('restore').onclick=()=>{exercise='normal';panel?.clearFault();clearManual();exit();$('shaft').value='normal';get('ya-good').click();
  for(const wire of controls.querySelectorAll('[id^="yp-wire-"][type=checkbox]'))if(!wire.checked)wire.click();
  lab.reset();note('Standard wiring restored. Use Master reset for all calibration defaults.');paint()};
-$('shaft').onchange=()=>{lab.reset();paint()};
+$('shaft').onchange=()=>{exercise=$('shaft').value;panel?.clearFault(exercise);lab.reset();paint()};
 function relayTest(){
  const x=frames.at(-1),c={...x.c,fuse:$('mf').checked&&x.c.fuse};
  const v=c.fuse?c.v:0;
@@ -972,6 +1010,31 @@ if($('assign'))$('assign').onclick=()=>{
 };
 $('drive').querySelector('img').onerror=()=>note('Engine image unavailable. Reload or use the technical circuit.');
 on(window,'yankson:stop',()=>{clearManual();exit()});
-on(window,'pagehide',event=>{stopPlayback();if(!event.persisted){dispose();controller.abort()}});
+on(window,'pagehide',event=>{cancelAnimationFrame(pendingDraw);pendingDraw=0;stopPlayback();if(!event.persisted){dispose();controller.abort()}});
+let panel,signalHost,displayMode;
+if(signals){
+ signalHost=document.createElement('div');
+ signalHost.id='yl-signals';
+ q('.stage').before(signalHost);
+ q('.heading .tabs').hidden=true;
+ $('scopeButton').hidden=true;
+ $('scopeCaption').hidden=true;
+ $('shaftHelp').textContent+=' Select Trigger wheels for tooth count and pickup choices. The gold markers on ECU signals show timed edges. Only the 0x100 speed frame reaches the start controller.';
+ $('openScope').onclick=()=>panel.select('scope');
+ warning.textContent='Teaching patterns only. The 12−1 crank wheel produces 22 pulses per cycle. Choose 3, 4, 6 or 8 cam teeth. The first is wider. Pickup changes reanalyse the display. Recorded settings stay in the export. Select a fault to reset the run, then use the normal controls.';
+ panel=views.mountSignals(signalHost,signals,{
+  drive,art:$('drive'),status:()=>$('why').textContent,
+  busy:()=>!!play||manual||lab.playing||!!frames?.at(-1)?.pressed||lab.row?.[1]===1,
+  reduced:()=>reduced.matches,
+  pause:stopPlayback,seek:t=>{stopPlayback();seek(t)},
+  fresh:value=>{
+   exercise=value;
+   $('shaft').value=['cmp','ckp'].includes(value)?value:'normal';
+   lab.reset();paint();
+  }
+ });
+ const {mountWorkspace}=await import(window.YanksonAssetURL('./workspace.mjs',import.meta.url));
+ displayMode=mountWorkspace(signalHost,{paths,legacy,electrical,warning,on});
+}
 fresh();lab.reset();paint();
 }

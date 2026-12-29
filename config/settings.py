@@ -177,4 +177,5 @@ if not DEBUG:
     SECURE_REFERRER_POLICY = "same-origin"
 
 # Opt in for authorised staff until the supervised speech trial is complete.
+YANKSON_SIGNAL_LAB = os.getenv("YANKSON_SIGNAL_LAB", "off") == "on"
 YANKSON_LEARNING_MODE = os.getenv("YANKSON_LEARNING_MODE", "preview")

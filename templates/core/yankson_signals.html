@@ -1,0 +1,42 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/yankson-workspace.css' %}">
+<template id="signal-template">
+<link rel="stylesheet" href="{% static 'css/yankson-signals.css' %}">
+<div id="atu-shaft-lab">
+<div class="head">
+<a href="{% url 'core:laboratory' %}" aria-label="Return to the virtual laboratory"><img src="{% static 'atu-crest.png' %}" alt=""><div><b>ATU Virtual Laboratory</b><small>Authenticated engine starting</small></div></a>
+<span class="demo">Virtual experiment</span>
+<button id="guide" aria-label="Lab guide and navigation"><i data-icon="book"></i><span>Lab guide</span></button>
+<button id="reset" aria-label="Reset"><i data-icon="reset"></i><span>Reset</span></button>
+<button id="advanced" aria-label="Advanced inputs" aria-expanded="false" aria-controls="inputs"><i data-icon="tune"></i><span>Advanced inputs</span><i data-icon="chev"></i></button>
+</div>
+<div id="workspace">
+<aside id="inputs" hidden aria-label="Advanced inputs"><div class="dh"><b>Advanced inputs</b><button id="close" aria-label="Close advanced inputs"><i data-icon="close"></i></button></div><button id="inspectDrive" aria-pressed="false">Inspect drive</button><slot name="drawer"></slot></aside>
+<div class="shell">
+<div id="tabs" class="tabs" role="group" aria-label="Experiment views">
+<button data-view="engine">Engine</button><button data-view="circuit">Circuit</button><button data-view="wheels">Trigger wheels</button><button data-view="condition">ECU signals</button><button data-view="can">CAN data</button>
+<select id="more" aria-label="More learning views"><option value="">More views</option><option value="scope">Oscilloscope</option><option value="fault">Fault diagnosis</option><option value="components">Components</option></select>
+</div>
+<div class="desk">
+<div class="bar"><strong id="title"></strong><span>Crank <b id="speed"></b> rpm</span><span>Cam <b class="cm" id="camSpeed"></b> rpm</span></div>
+<div class="area" tabindex="0" aria-label="Experiment display">
+<div id="powertrain" class="motorgrid" hidden><canvas id="gauge" class="big" width="490" height="470"></canvas><div id="motor"><div id="driveSlot"></div></div><div class="side" id="engSide"></div></div>
+<div id="network" class="sheet" hidden><div class="fullnet"><svg id="wires" viewBox="0 0 1200 360" role="img" aria-label="Supply, control and feedback paths"></svg></div><div class="mobileCircuit" id="compactNet"></div><div class="path micro"><span class="warn">━ Power</span><span class="ck">━ Input</span><span class="yes">━ Relay</span><span class="cm">━ Feedback</span><span class="no">━ Fault</span><button id="zoomNet" aria-pressed="false">Zoom circuit</button><button data-view="components">Inspect components</button></div></div>
+
+<select hidden id="fault" aria-label="Fault for a fresh run"><option value="normal">No fault</option><option value="mystery">Mystery fault</option><option value="cmp">Cam signal lost</option><option value="ckp">Crank signal lost</option><option value="can">CAN drop</option><option value="bad">Wrong CAN ID</option><option value="ign">No ignition</option><option value="mic">Wrong phrase</option></select><div id="ckContent"></div>
+</div>
+<div class="strip"><strong id="status" role="status" aria-live="polite"></strong><span id="explain"></span><span id="clock"></span><slot name="transport"></slot></div>
+</div>
+<slot name="manual"></slot>
+<div id="actions">
+<slot name="pad"></slot>
+<div class="action voice">
+<div class="labelrow"><slot name="listen"></slot><span class="phrase">Say <b id="command"></b></span><slot name="speech"></slot></div>
+<div class="reader"><div id="wave"><slot name="wave"></slot></div><slot name="test"></slot></div>
+<div class="small" tabindex="0" role="status" id="feedback"></div>
+</div></div>
+<slot name="playback"></slot>
+</div></div>
+<div id="note" hidden></div>
+</div>
+</template>
