@@ -410,7 +410,31 @@
     note("Interrupted contact does not authorize a start.");
   }
   const hold = $("#yp-hold");
+  // Touch events stay targeted to the original pad even if the finger drifts.
+  // Use just one event family per contact on phones that also emit pointers.
+  const nativeTouch = "ontouchstart" in window;
+  if (nativeTouch) {
+    hold.addEventListener("touchstart", (e) => {
+      if (e.cancelable) e.preventDefault();
+      if (contact || e.touches.length !== 1) return;
+      beginContact("touchscreen contact", "touch:" + e.changedTouches[0].identifier);
+    }, { passive: false });
+    const ownsTouch = (e) => Array.from(e.changedTouches).some(
+      (finger) => contact?.id === "touch:" + finger.identifier,
+    );
+    hold.addEventListener("touchend", (e) => {
+      if (ownsTouch(e)) endContact();
+    });
+    hold.addEventListener("touchcancel", (e) => {
+      if (ownsTouch(e)) cancelContact("touch cancelled");
+    });
+    hold.addEventListener("contextmenu", (e) => {
+      if (contact?.kind === "touchscreen contact" || e.pointerType === "touch")
+        e.preventDefault();
+    });
+  }
   hold.onpointerdown = (e) => {
+    if (nativeTouch && e.pointerType === "touch") return;
     if (e.button !== 0 || !e.isPrimary) return;
     e.preventDefault();
     hold.setPointerCapture(e.pointerId);
@@ -425,7 +449,9 @@
     if (contact?.id === e.pointerId) endContact();
   };
   hold.onpointercancel = () => cancelContact("pointer cancelled");
-  hold.onlostpointercapture = () => cancelContact("capture lost");
+  hold.onlostpointercapture = (e) => {
+    if (contact?.id === e.pointerId) cancelContact("capture lost");
+  };
   hold.onkeydown = (e) => {
     if ([" ", "Enter"].includes(e.key)) {
       e.preventDefault();

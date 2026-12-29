@@ -69,6 +69,8 @@ details {
   margin-top: 26px;
 }
 .yp-hold {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
   min-height: 155px;
   width: 100%;
   border: 2px solid #267a87;
