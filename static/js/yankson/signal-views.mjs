@@ -339,7 +339,7 @@ export function mountSignals(host, api, hooks) {
       r[1] === 4 ? "fault" : live ? "control" : "input",
       manual
         ? "Relay test"
-        : ["Locked", "Authorised", "Cranking", "Running", "Fault"][r[1]],
+        : x.stopStatus?.compact ?? ["Locked", "Authorised", "Cranking", "Running", "Fault"][r[1]],
     );
     for (let [k, state, ok] of [
       ["K1", on, c.k1],
@@ -1759,7 +1759,7 @@ export function mountSignals(host, api, hooks) {
       mic: "The wrong final phrase never requests a start.",
       normal: "No fault applied. K1 opens after the speed is qualified.",
     }[fault];
-    const state = [
+    const state = z.stopStatus?.message ?? [
       "Locked",
       (reviewing?z.permitted:window.YanksonPractical.readiness().permissionSecondsRemaining>0) ? "Authorised" : "Permission closed",
       "Cranking",
@@ -1776,7 +1776,7 @@ export function mountSignals(host, api, hooks) {
     note(
       "status",
       (reviewing ? "Replay · " : !window.YanksonLab.playing && active===1?"Paused · historical · ":"") +
-        (r[6]===40?"Run complete":state) +
+        state +
         (active===3 && z.extra.remainingTicks!=null ? " · "+formatDuration(Math.ceil(z.extra.remainingTicks/100))+" left":""),
       active === 4 ? "no" : active === 3 ? "yes" : "warn",
     );

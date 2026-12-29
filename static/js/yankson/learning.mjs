@@ -701,7 +701,7 @@ function diagram(x){
  unit('battery','power',c.v.toFixed(1)+' V');unit('fuse',!c.powerOK?'fault':power,c.fuse?c.starterV.toFixed(2)+' V':'Open');
  unit('finger',!c.match?'fault':auth?'input':'idle',c.match?(p?'Reading':auth?'Match':'Ready'):'Rejected');
  unit('voice',spk?'input':'idle',r[2]?'Permitted':kind==='Voice'&&live?'Accepted':'Standby');
- unit('esp',r[1]===4?'fault':live?'control':'input',manual?'Relay test':['Locked','Authorised','Cranking','Running','Fault'][r[1]]);
+ unit('esp',r[1]===4?'fault':live?'control':'input',manual?'Relay test':x.stopStatus?.compact??['Locked','Authorised','Cranking','Running','Fault'][r[1]]);
  for(let [k,state,ok] of [['K1',on,c.k1],['K2',run,c.k2],['sol',on,true]])unit(k,ok?(state?'control':'idle'):'fault',ok?(state?'Closed':'Open'):'Path open',state);
  unit('starter',on?'power':'idle',on?(manual?'Test load':'Engaged'):'Off');unit('engine',r[8]>0?'control':'idle',Math.round(r[8])+' rpm');if(c.shaft==='ckp'||c.shaft==='cmp')unit('ecu','fault',c.shaft==='ckp'?'CKP disconnected':'CMP disconnected');else unit('ecu',c.spark?'input':'fault',!c.spark?'No ignition':run?'Run supply on':'Standby');unit('can',sig,good?r[4]+' rpm':'No valid data');unit('monitor',c.monitor?'input':'fault',c.monitor?'Connected':'Offline')
 }
@@ -809,7 +809,7 @@ function record(row,delivered,telemetry){
   terminalV:delivered[3]?c.starterV:0,faults:h.issues,source:telemetry.commandSource,
   time:f.time,runId:lab.runId,can:{expected:telemetry.expected,received:telemetry.received,age:telemetry.age,valid:telemetry.valid}};
  const r=delivered.slice();
- frames.push({...f,c,r,hadPermission,extra,pressed:!!effective[0],kind:row[14]?'Voice':'',
+ frames.push({...f,c,r,stopStatus:lab.stopStatus,hadPermission,extra,pressed:!!effective[0],kind:row[14]?'Voice':'',
   exercise,lost:!!effective[9],bad:!!effective[10],period:lab.parameters[8]*1000});
  if(signals){
   extra.schema=2;
@@ -819,10 +819,10 @@ function record(row,delivered,telemetry){
  for(const [index,title] of [[2,'Permission'],[14,'Voice accepted'],[15,'Voice rejected'],[13,'Request'],[3,'K1'],[16,'Confirmed']]){
    if(row[index]&&!prev?.row[index])marks.push([frames.length-1,title]);
  }
- if(row[6]===40&&prev?.row[6]!==40)marks.push([frames.length-1,'Run complete · scheduled stop']);
+ if(lab.stopStatus&&prev?.stopStatus!==lab.stopStatus)marks.push([frames.length-1,lab.stopStatus.message]);
  if(prev?.row[3]&&!row[3])marks.push([frames.length-1,'Release']);
  if(row[17]>0&&!prev?.row[17])marks.push([frames.length-1,'Qualifying speed']);
- if(row[1]!==prev?.state)marks.push([frames.length-1,['Locked','Authorised','Crank','Running',row[27]?'Inhibited':'Timeout'][row[1]]]);
+ if(!lab.stopStatus&&row[1]!==prev?.state)marks.push([frames.length-1,['Locked','Authorised','Crank','Running',row[27]?'Inhibited':'Timeout'][row[1]]]);
  return {shaft:extra};
 }
 window.YanksonLearning={
@@ -845,7 +845,7 @@ function paint(){
  const x=displayed();if(!x)return;
  const {r,c,rad,extra}=x;
  const rpm=Math.round(r[8]),n=r[1],permit=play?x.left:window.YanksonPractical.readiness().permissionSecondsRemaining;
- const state=['Locked',permit?'Authorised':'Permission closed','Cranking','Running','Fault'][n];
+ const state=x.stopStatus?.message??['Locked',permit?'Authorised':'Permission closed','Cranking','Running','Fault'][n];
  const instruction=[
   r[27]?'Start inhibited. Check power and interlock.':!r[5]?'CAN invalid. Inspect speed messages.':x.hadPermission&&!permit?'Permission expired. Press again.':'Press briefly for voice or hold for a direct start.',
   permit>0?permit.toFixed(1)+' s remaining · Enable mic and speak the selected phrase.':'Permission closed. Press again.',
@@ -854,7 +854,7 @@ function paint(){
   r[27]?'Start inhibited. Check power and interlock.':'Crank timeout. Check feedback and ignition before resetting.'
  ][n];
  set('state',manual?'Relay exercise':(play?'Replay · ':'')+state);
- set('why',r[6]===40?'Scheduled stop · run relay open. Use fresh contact after coast-down.':manual?'Engine isolated. Compare B, S and run voltage.':play?'Recorded sample · '+r[0].toFixed(2)+' s · '+(x.permitted?x.left.toFixed(2)+' s permission remaining':'No active permission'):instruction);
+ set('why',x.stopStatus?x.stopStatus.detail:manual?'Engine isolated. Compare B, S and run voltage.':play?'Recorded sample · '+r[0].toFixed(2)+' s · '+(x.permitted?x.left.toFixed(2)+' s permission remaining':'No active permission'):instruction);
  $('state').style.setProperty('--tone',['#d6e5f8','#70ddff','#ffce65','#55e8c4','#ff878a'][n]);
  $('motor').dataset.state=n;
  $('shaft').disabled=!!play||manual||n!==0||x.pressed||lab.playing;

@@ -1024,7 +1024,7 @@
     }
     $("#yp-engine-state").textContent =
       "Virtual engine: " +
-      ["LOCKED", "AUTHORIZED", "CRANKING", "RUNNING", "FAULT"][r[1]];
+      (lab.stopStatus?.message ?? ["LOCKED", "AUTHORIZED", "CRANKING", "RUNNING", "FAULT"][r[1]]);
     if (lastAuth !== r[24]) {
       lastAuth = r[24];
       permissionWallEpoch = performance.now();
@@ -1053,7 +1053,8 @@
       } else note("Voice permission expired. Make a new valid contact.");
     }
     previousAuthorization = !!r[2];
-    if (r[1] === 3)
+    if (lab.stopStatus) $("#yp-reason").textContent = lab.stopStatus.message;
+    else if (r[1] === 3)
       $("#yp-reason").textContent =
         "Running speed confirmed—starter released; run supply retained.";
     else if (r[1] === 4)
