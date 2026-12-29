@@ -598,7 +598,7 @@ function draw() {
 window.addEventListener("yankson:tick", (e) => {
   lastRow = e.detail;
   series.push(lastRow);
-  if (series.length > 30001) series.shift();
+  if (series.length > 6000) series.splice(0,1000);
 });
 window.addEventListener("yankson:sample", (e) => {
   lastRow = e.detail;
@@ -630,9 +630,7 @@ window.addEventListener("yankson:run-start", () => {
 });
 window.YanksonTeaching = {
   replay(row) {
-    const stored = supplementary.find(
-      (sample) => Math.abs(sample.modelTime - row[0]) < 1e-9,
-    );
+    const stored = supplementary[Math.round(row[0]*100)];
     const visual = row.slice();
     visual[3] = stored?.energizedStarter || 0;
     visual[7] = stored?.deliveredRunSupply || 0;
@@ -651,7 +649,7 @@ window.YanksonTeaching = {
       visual[3];
   },
   get sampledRows() {
-    return series.length;
+    return supplementary.length;
   },
   trace: () => ({
     voice,

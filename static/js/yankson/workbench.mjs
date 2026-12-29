@@ -99,7 +99,7 @@ export function mountWorkbench() {
     workflow.textContent='1 · Check microphone → 2 · Authorise by contact → 3 · Say “'+metadata.activeCommand+'”';
     latestSpeech.textContent=get('#yp-transcript').textContent+' · '+get('#yp-diagnostic-count').textContent;
   }
-  for(const name of ['sample','microphone','evidence','command','pause','reset','stop','run-start','speech-status'])window.addEventListener('yankson:'+name,event=>refresh(name==='sample'?event.detail:undefined));
+  for(const name of ['permission','sample','microphone','evidence','command','pause','reset','stop','run-start','speech-status'])window.addEventListener('yankson:'+name,event=>refresh(name==='sample'?event.detail:undefined));
   refresh();mountInputLayout(bench,left,toolbar);
   const guideLauncher=get("#tour-launch");if(guideLauncher)toolbar.append(guideLauncher);
   app.hidden=true;app.setAttribute('aria-hidden','true');
@@ -196,6 +196,10 @@ export function mountStartReader({speak,micStep,voiceCheck,listenButtons}) {
   const outputs=el('div','ys-monitor-outputs');
   popup.append(close,state,source,rpm,outputs);
   document.body.append(popup);
+  window.addEventListener('yankson:permission',()=>{
+    timer.textContent='No current voice permission';
+    if(production.panel.dataset.state==='RESULT')production.title.textContent='Last transcript';
+  });
   let previous=0;
   window.addEventListener('yankson:sample',({detail:r})=>{
     const info=window.YanksonPractical.readiness();

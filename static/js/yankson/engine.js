@@ -7,7 +7,14 @@ const columns=['time_s','state','authorized','starter','rpm_CAN','CAN_valid','ev
 const inputNames=['fingerPresent','matchEvent','voiceSequence','voiceCaptureTime','voiceID','emergencyStop','reset','powerGood','interlockOK','CANdrop','badID','badDLC','badRange','monitorConnected','ignitionAllowed','extraLoadNm','overrideRPM','useRPMoverride'];
 function defaultInput(){return [0,0,0,0,0,0,0,1,1,0,0,0,0,1,1,0,0,0];}
 function validateParameters(p){if(!Array.isArray(p)||p.length!==22||!p.every(Number.isFinite))throw Error('22 finite parameters required');if(p[0]!==.01)throw Error('Validated model uses a 0.01 s step');if(!(p[1]>0&&p[2]>p[1]&&p[3]>0&&p[4]>0&&p[5]>p[11]&&p[6]>=p[0]&&p[7]>=p[8]&&p[8]>=p[0]&&p[9]>0&&p[12]>p[5]&&p[13]>0&&p[16]>0&&p[20]>0))throw Error('Invalid thresholds or physical parameters');return p;}
-function createEngine(parameters=defaults){
+function createEngine(parameters=defaults,seconds=null){
+ let began=null,complete=false;
+ function setDuration(value){
+   if(!Number.isInteger(value)||value<1||value>1800)throw Error('Invalid engine duration');
+   if(began!==null)throw Error('Reset before changing duration');
+   seconds=value;
+ }
+ if(seconds!==null)setDuration(seconds);
  const p=validateParameters(parameters.slice());let k=0,previous=[0,0,0,0],cmdPrev=[0,0];
  let present=false,t0=0,matched=false,failed=false,fired=false,armed=false,Q=false,ta=-1e6,lastSeq=0;
  let omega=0,z=false,crankTime=0,lastFrame=-1e6,lastGood=-1e6,rpm=0,raw=0,flags=false,c=0;
@@ -16,7 +23,7 @@ function createEngine(parameters=defaults){
   if(!Array.isArray(u)||u.length!==18||!u.every(Number.isFinite))throw Error('18 finite input values required');
   const t=k*p[0],hard=u[5]>0||u[6]>0||u[7]<.5||u[8]<.5;
   let short=0,long=0,bad=0,duration=0;
-  if(hard){present=false;matched=false;failed=false;fired=false;armed=false;}
+  if(hard||complete){present=false;matched=false;failed=false;fired=false;armed=false;}
   else if(u[0]<.5){if(present){duration=t-t0;if(matched&&!failed&&!fired&&duration>=p[1]-1e-9&&duration<p[2]-1e-9)short=1;}present=false;matched=false;failed=false;fired=false;armed=true;}
   else if(armed){if(!present){present=true;t0=t;matched=false;failed=false;fired=false;}duration=t-t0;if(u[1]<0){failed=true;matched=false;bad=1;}if(u[1]>0&&!failed)matched=true;if(matched&&!failed&&!fired&&duration>=p[2]-1e-9){long=1;fired=true;}}
   let req=0,accepted=0,reason=0,fresh=0;const newVoice=u[2]>lastSeq;if(newVoice)lastSeq=u[2];
@@ -41,15 +48,29 @@ function createEngine(parameters=defaults){
    if(q===4){if(reset){q=0;event=30;}}
    else if(hardChart){q=4;event=20;}
    else if(q!==0&&reset){q=0;event=30;}
-   else if(q===0||q===1){if(qualified&&u[6]<.5){q=3;event=11;}else if(req>0&&valid&&rpm<=p[11]&&u[6]<.5){q=2;tStart=t;event=10;}else if(q===0&&Q&&u[6]<.5){q=1;event=1;}else if(q===1&&!Q){q=0;event=2;}}
+   else if(q===0||q===1){if(!complete&&qualified&&u[6]<.5){q=3;event=11;}else if(req>0&&valid&&rpm<=p[11]&&u[6]<.5){q=2;tStart=t;event=10;}else if(q===0&&Q&&u[6]<.5){q=1;event=1;}else if(q===1&&!Q){q=0;event=2;}}
    else if(q===2){if(qualified){q=3;event=11;}else if(t-tStart>=p[4]-1e-9){q=4;event=21;}}
    else if(q===3&&valid&&rpm<=p[11]){q=0;event=3;}
+  }
+  // Count fixed-step intervals only after the supervisor confirms Running.
+  if(seconds!==null){
+   if(q===3 && began===null)began=k;
+   if(q===3 && k-began>=seconds*100){
+    q=0;event=40;complete=true;Q=false;armed=false;present=false;
+    req=short=long=accepted=0;
+   }
+   if(q!==3&&!complete)began=null;
+   if(complete&&valid&&rpm<=p[11]&&plantRPM<=p[11]){
+     complete=false;began=null;
+   }
   }
   runSupply=+(q===2||q===3);const starter=+(q===2&&!hard&&t-tStart<p[4]-1e-9&&!qualified),run=+(runSupply>.5&&!hard);
   const row=[t,q,+Q,starter,rpm,+valid,event,run,plantRPM,short,long,bad,duration,req,accepted,reason,+qualified,c,Math.min(age,1e6),raw,frameAccepted,+z,u[13],tStart,ta,u[2],u[3],+hard];
   previous=[q,runSupply,event,tStart];cmdPrev=[starter,run];k++;return row;
  }
- return {step,get time(){return k*p[0];},parameters:p.slice(),columns:columns.slice()};
+ return {step,setDuration,get duration(){return seconds},get locked(){return began!==null},
+ get remaining(){return began===null?null:Math.max(0,seconds*100-(k-1-began))},
+ get time(){return k*p[0];},parameters:p.slice(),columns:columns.slice()};
 }
 function simulate(inputs,p=defaults){const e=createEngine(p);return inputs.map(row=>{if(row.length!==19||Math.abs(row[0]-e.time)>1e-7)throw Error('Input time does not match fixed-step clock');return e.step(row.slice(1));});}
 function engineering(starter=0){const Pout=4.68,R=.0175*4/1.5,Wd=2*180*9.81,I=(40**4-34**4)/12,F=Wd/2,M=F*700/4;return [Pout,Pout/(.85*12)+.15*starter,R,5*R,25*R,Wd,Wd/3,I,M*20/I,F*700**3/(48*200000*I),180*9.81*.4/.65];}

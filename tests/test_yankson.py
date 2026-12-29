@@ -4,7 +4,7 @@ import hashlib
 from django.urls import reverse
 
 def test_yankson_reference():
- assert hashlib.sha256(Path('static/js/yankson/engine.js').read_bytes()).hexdigest()=='7e34037a0d2c797f9594d8a9cca8dcb43ca1e8f60336bac74da27dfdb1360279'
+ assert hashlib.sha256(Path('static/js/yankson/engine.js').read_bytes()).hexdigest()=='5a8632e030d262efc5c85895ec2cf41eef70a68297c74bbd10da18dc2fb26de4'
  r=subprocess.run(['node','static/js/yankson/engine.js','--self-test'],capture_output=True,text=True)
  assert r.returncode==0,r.stdout+r.stderr
 
