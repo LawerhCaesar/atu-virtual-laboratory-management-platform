@@ -13,6 +13,22 @@ export function mountWorkspace(host, {paths, legacy, electrical, warning, on}) {
   const icon = name => `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${name==='finger'?1.25:1.75}" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[name]}"/></svg>`;
   shadow.querySelectorAll('[data-icon]').forEach(node => node.innerHTML = icon(node.dataset.icon));
   const drawer = get('ys-inputs'), toggle = get('ys-input-toggle');
+  const model=window.YanksonLab, range=ui('runSeconds');
+  function showDuration(){
+    const s=model.duration, locked=model.durationLocked;
+    range.value=s;
+    ui('runValue').textContent=[Math.floor(s/60),s%60].map(n=>String(n).padStart(2,'0')).join(':');
+    range.setAttribute('aria-valuetext',Math.floor(s/60)+' min '+s%60+' sec');
+    range.disabled=locked;
+    ui('runMinus').disabled=locked||s===1;
+    ui('runPlus').disabled=locked||s===1800;
+  }
+  function adjust(s){if(!model.durationLocked)model.setDuration(s);showDuration()}
+  on(range,'input',()=>adjust(range.valueAsNumber));
+  on(ui('runMinus'),'click',()=>adjust(model.duration-1));
+  on(ui('runPlus'),'click',()=>adjust(model.duration+1));
+  on(window,'yankson:sample',()=>{if(range.disabled!==model.durationLocked)showDuration()});
+  showDuration();
   const toolbar = get('ys-layout-toolbar');
   const lab = get('yl');
   const width = get('ys-input-width');
@@ -27,7 +43,7 @@ export function mountWorkspace(host, {paths, legacy, electrical, warning, on}) {
   on(toggle,'click',sync);
   on(width,'input',sync);
   on(host,'keydown',e=>{
-    if(e.key==='Escape' && !drawer.hidden && !e.defaultPrevented) ui('close').click();
+    if(e.key==='Escape' && e.composedPath()[0]!==ui('more') && !drawer.hidden && !e.defaultPrevented) ui('close').click();
   });
   const dialog = document.createElement('dialog');
   dialog.id='ys-guide-overlay';
@@ -52,6 +68,21 @@ export function mountWorkspace(host, {paths, legacy, electrical, warning, on}) {
   drawer.append(lab.querySelector('.bottom'),get('yl-marks'),get('yl-note'),get('yl-terminal'),electrical,get('yl-compare'),warning,legacy);
   const task=get('task-capture');
   if(task) drawer.prepend(task);
+  const draft=get('yp-command'), group=draft.closest('section');
+  const save=get('yp-save').parentElement, match=get('yp-phrase-check');
+  const options=document.createElement('label');
+  options.innerHTML='<input type="checkbox" id="yp-hints"> Suggest the phrase to supported browser recognisers (optional)';
+  options.hidden=!window.SpeechRecognitionPhrase;
+  on(options.firstChild,'change',()=>draft.dispatchEvent(new Event('input')));
+  match.hidden=false;
+  const notice=document.createElement('p');
+  notice.textContent='Browser speech may send audio to the provider. Choose on-device voice for local processing. Testing or listening shares the transcript and timing with this experiment. No audio is saved.';
+  group.querySelector('h3').textContent='Personal command · draft';
+  const meter=document.createElement('label');
+  meter.innerHTML='<input type="checkbox" id="yp-meter"> Measure microphone level and clipping during browser phrase tests (optional, no recording)';
+  group.append(meter);
+  group.append(get('yp-active-command'),get('yp-local-controls'),notice,options,get('yp-test-phrase'),get('ys-test-finish'),get('ys-test-reader'),match,save);
+  get('ys-microphone-step').append(get('ys-personalisation'));
   slot('drawer',drawer);
   slot('transport',get('stop'),get('replay'));
   get('stop').textContent='Emergency stop';

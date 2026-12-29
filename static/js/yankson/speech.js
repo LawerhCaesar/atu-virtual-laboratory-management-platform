@@ -33,6 +33,9 @@
         requestId: request.id,
         mode: request.mode,
         runId: request.context.runId,
+        hintsApplied: !!request.hintsApplied,
+        speechOnsetMs: request.onset??null,
+        finalLatencyMs: request.finalReceivedAt==null?null:request.finalReceivedAt-request.requestedAt,
         targetPhrase: request.phrase,
         language: request.context.language || "en-US",
         permissionAtRequest: request.context.permissionAtRequest ?? null,
@@ -42,6 +45,7 @@
         timingMeaning: "Time from service request; acoustic onset not measured",
         code,
         errorCode: request.errorCode || null,
+        browserMeter:request.meter?{...request.meter}:null,
         captureConfiguration: request.recognition.captureConfiguration ? {...request.recognition.captureConfiguration} : null,
         manualFinish: !!request.context.manualFinish,
         finishRequested: !!request.finishRequested,
@@ -54,8 +58,38 @@
         ...detail,
       });
     }
+    async function measure(request){
+      let stream,audio,frame;
+      const stats={inputPeak:0,clippedSamples:0,capturedSamples:0,source:"sampled browser microphone level"};
+      request.meter=stats;
+      request.stopMeter=()=>{
+        if(frame)cancelAnimationFrame(frame);
+        stream?.getTracks().forEach(track=>track.stop());
+        if(audio)audio.close().catch(()=>{});
+      };
+      try{
+        stream=await navigator.mediaDevices.getUserMedia({audio:true});
+        if(active!==request)return request.stopMeter();
+        audio=new AudioContext();
+        const meter=audio.createAnalyser();
+        audio.createMediaStreamSource(stream).connect(meter);
+        const samples=new Float32Array(meter.fftSize);
+        function read(){
+          if(active!==request)return;
+          meter.getFloatTimeDomainData(samples);
+          for(const value of samples){
+            stats.inputPeak=Math.max(stats.inputPeak,Math.abs(value));
+            if(Math.abs(value)>=.9999)stats.clippedSamples++;
+          }
+          stats.capturedSamples+=samples.length;
+          frame=requestAnimationFrame(read);
+        }
+        read();
+      }catch{stats.unavailable=true;request.stopMeter();}
+    }
     function finish(request, code, message, abort = false) {
       if (active !== request) return;
+      request.stopMeter?.();
       preview("");
       progress({ code, audioCaptured: !!request.audioCaptured, soundDetected: !!request.soundDetected, speechDetected: !!request.speechDetected });
       active = null;
@@ -97,10 +131,17 @@
         report(request, "REQUESTING");
         progress({ code: "REQUESTING", audioCaptured: false, soundDetected: false, speechDetected: false, interim: "" });
         const recognition = request.recognition;
+        if(context.meter)measure(request);
         recognition.lang = context.language || "en-US";
         recognition.continuous = !!context.manualFinish;
         recognition.interimResults = true;
         recognition.maxAlternatives = 1;
+        if(context.hints && "phrases" in recognition && globalThis.SpeechRecognitionPhrase){
+          try{
+            recognition.phrases=[new globalThis.SpeechRecognitionPhrase(phrase,2)];
+            request.hintsApplied=true;
+          }catch{/* Continue unrestricted recognition without optional context. */}
+        }
         recognition.onstart = () => {
           if (active !== request) return;
           request.started = true;
@@ -120,7 +161,7 @@
             if (active !== request) return;
             if (name === "audiostart") request.audioCaptured = true;
             if (name === "soundstart") request.soundDetected = true;
-            if (name === "speechstart") request.speechDetected = true;
+            if (name === "speechstart"){request.speechDetected=true;request.onset??=now()-request.requestedAt;}
             if (name === "speechstart") status("SPEECH", "Speech detected. Waiting for final words.", true);
             report(request, name);
             progress({ code: name, audioCaptured: !!request.audioCaptured, soundDetected: !!request.soundDetected, speechDetected: !!request.speechDetected, interimSeen: !!request.interimSeen });

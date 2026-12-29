@@ -11,11 +11,20 @@
 <button id="advanced" aria-label="Advanced inputs" aria-expanded="false" aria-controls="inputs"><i data-icon="tune"></i><span>Advanced inputs</span><i data-icon="chev"></i></button>
 </div>
 <div id="workspace">
-<aside id="inputs" hidden aria-label="Advanced inputs"><div class="dh"><b>Advanced inputs</b><button id="close" aria-label="Close advanced inputs"><i data-icon="close"></i></button></div><button id="inspectDrive" aria-pressed="false">Inspect drive</button><slot name="drawer"></slot></aside>
+<aside id="inputs" hidden aria-label="Advanced inputs"><div class="dh"><b>Advanced inputs</b><button id="close" aria-label="Close advanced inputs"><i data-icon="close"></i></button></div><button id="inspectDrive" aria-pressed="false">Inspect drive</button><h3>Experiment</h3>
+<div class="run-setting">
+<div class="run-label"><label for="runSeconds">Engine run duration</label><output id="runValue" for="runSeconds">05:00</output></div>
+<div class="run-range"><button type="button" id="runMinus" aria-label="Decrease by one second">−</button>
+<input type="range" id="runSeconds" min="1" max="1800" step="1" value="300" aria-describedby="runHint" aria-valuetext="5 minutes">
+<button type="button" id="runPlus" aria-label="Increase by one second">+</button></div>
+<div class="run-limits"><span>1 sec</span><span>30 min</span></div>
+<p id="runHint">Timing starts when the engine reaches Running.</p>
+</div>
+<slot name="drawer"></slot></aside>
 <div class="shell">
 <div id="tabs" class="tabs" role="group" aria-label="Experiment views">
 <button data-view="engine">Engine</button><button data-view="circuit">Circuit</button><button data-view="wheels">Trigger wheels</button><button data-view="condition">ECU signals</button><button data-view="can">CAN data</button>
-<select id="more" aria-label="More learning views"><option value="">More views</option><option value="scope">Oscilloscope</option><option value="fault">Fault diagnosis</option><option value="components">Components</option></select>
+<span class="view-picker"><select id="more" aria-label="More learning views"><option value="scope">Oscilloscope</option><option value="fault">Fault diagnosis</option><option value="components">Components</option></select><span aria-hidden="true">More views</span></span>
 </div>
 <div class="desk">
 <div class="bar"><strong id="title"></strong><span>Crank <b id="speed"></b> rpm</span><span>Cam <b class="cm" id="camSpeed"></b> rpm</span></div>

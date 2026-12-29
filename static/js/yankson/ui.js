@@ -33,13 +33,14 @@
     "badRange",
     "useRPMoverride",
   ];
+  let duration = document.querySelector("#signal-template") ? 300 : null;
   function reset(reason = "Reset experiment") {
     lastVoiceRejection = 0;
     window.dispatchEvent(new Event("yankson:reset"));
     pause();
     debt = 0;
     generation++;
-    engine = E.createEngine(parameters);
+    engine = E.createEngine(parameters,duration);
     u = E.defaultInput();
     rows = [];
     inputs = [];
@@ -79,7 +80,7 @@
     u[16] = Number(rpm);
   }
   function step() {
-    if (rows.length >= 30001) {
+    if (rows.length >= 240001) {
       pause();
       return;
     }
@@ -129,6 +130,7 @@
       };
     latestTelemetry = {
       modelTime: before,
+      remainingTicks: engine.remaining,
       expected: { identifier: parameters[21], dlc: 8 },
       received: receivedCAN && { ...receivedCAN },
       frameAttempt: newFrame,
@@ -136,8 +138,8 @@
       age: row[18],
       valid: !!row[5],
       commandSource,
-      rawInput: rawInputs.at(-1).slice(),
-      effectiveInput: inputs.at(-1).slice(),
+      rawInput: rawInputs.at(-1),
+      effectiveInput: inputs.at(-1),
     };
     window.dispatchEvent(
       new CustomEvent("yankson:telemetry", { detail: latestTelemetry }),
@@ -155,7 +157,7 @@
     )
       events.push({
         time: row[0],
-        state: states[row[1]],
+        state: row[6]===40 ? "Run complete · scheduled stop" : states[row[1]],
         event: row[6],
         voiceAccepted: row[14],
         voiceRejection: row[15],
@@ -165,8 +167,8 @@
     u[6] = 0;
   }
   function pause() {
-    window.dispatchEvent(new Event("yankson:pause"));
     playing = false;
+    window.dispatchEvent(new Event("yankson:pause"));
     cancelAnimationFrame(raf);
     last = 0;
     $("#ys-run").textContent = "Run / resume";
@@ -239,12 +241,13 @@
     );
     const r = Object.fromEntries(E.columns.map((k, i) => [k, row[i]]));
     $("#ys-time").textContent = r.time_s.toFixed(2) + " s";
-    $("#ys-state").textContent = states[r.state] + " (" + r.state + ")";
-    $("#ys-auth").textContent = r.authorized
+    const left=duration!=null&&window.YanksonPractical?window.YanksonPractical.readiness().permissionSecondsRemaining:null;
+    $("#ys-state").textContent = r.event_code===40?"Run complete":r.state===1&&left===0?"Permission closed":states[r.state] + " (" + r.state + ")";
+    $("#ys-auth").textContent = r.authorized && left!==0
       ? "Voice permission · " +
         Math.max(
           0,
-          parameters[3] - (r.time_s - r.authentication_time_s),
+          left??parameters[3] - (r.time_s - r.authentication_time_s),
         ).toFixed(2) +
         " s remaining"
       : "No voice permission";
@@ -276,7 +279,7 @@
     const svg = $("#ys-chart");
     const max = Math.max(5, row[0]),
       lo = Math.max(0, max - 20),
-      visible = rows.filter((r) => r[0] >= lo);
+      visible = rows.slice(-2001).filter((r) => r[0] >= lo);
     const keys = [4, 8];
     svg.innerHTML =
       '<text x="15" y="20">RPM · CAN (blue), plant (orange)</text><path d="M60 35V170H580" stroke="#8293a0" fill="none"/>' +
@@ -301,7 +304,7 @@
       `<text x="60" y="195">${lo.toFixed(1)} s</text><text x="510" y="195">${max.toFixed(1)} s</text>`;
   }
   function download(text, name, type) {
-    const url = URL.createObjectURL(new Blob([text], { type })),
+    const url = URL.createObjectURL(new Blob(Array.isArray(text)?text:[text], { type })),
       a = document.createElement("a");
     a.href = url;
     a.download = name;
@@ -357,10 +360,22 @@
       "yankson.csv",
       "text/csv",
     );
+  // Keep large traces in bounded chunks. The first line contains all replay inputs.
+  function exportRun(data) {
+    if(data.rows.length<=5000)return JSON.stringify(data);
+    const {signalTrace,...core}=data;
+    const {supplementary,...info}=signalTrace;
+    const parts=[JSON.stringify({chunkedTrace:1,...core}).slice(0,-1),',\n"signalTrace":',JSON.stringify(info).slice(0,-1),',"supplementary":['];
+    for(let i=0;i<supplementary.length;i+=500)
+      parts.push(new Blob([(i?',':'')+'\n'+JSON.stringify(supplementary.slice(i,i+500)).slice(1,-1)]));
+    parts.push('\n]}}');
+    return parts;
+  }
   $("#ys-json").onclick = () =>
     download(
-      JSON.stringify(
+      exportRun(
         {
+          runSeconds: duration,
           model: "Yankson Concept One",
           version: "1.0",
           type: "interactive virtual-engine samples",
@@ -376,8 +391,6 @@
           rawInputs,
           supplementarySchema: "atu.yankson.telemetry.v1",
         },
-        null,
-        2,
       ),
       "yankson.json",
       "application/json",
@@ -388,6 +401,9 @@
   window.addEventListener("pagehide", pause);
   reset();
   window.YanksonLab = {
+    get duration(){return duration},
+    get durationLocked(){return engine.locked},
+    setDuration(seconds){engine.setDuration(seconds);duration=seconds},
     get telemetry() {
       return latestTelemetry && structuredClone(latestTelemetry);
     },
@@ -396,6 +412,7 @@
     },
     snapshot() {
       return {
+        runSeconds:duration,
         parameters: parameters.slice(),
         columns: E.columns.slice(),
         inputNames: E.inputNames.slice(),

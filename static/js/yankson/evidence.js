@@ -9,7 +9,7 @@
   let resetReason = "Initial load";
   let initialConfiguration = null;
   const engineSha256 =
-    "7e34037a0d2c797f9594d8a9cca8dcb43ca1e8f60336bac74da27dfdb1360279";
+    "5a8632e030d262efc5c85895ec2cf41eef70a68297c74bbd10da18dc2fb26de4";
   function add(type, detail = {}) {
     const entry = {
       runId,

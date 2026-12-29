@@ -69,7 +69,7 @@ export function mountEvidenceControls() {
       expected: get("ye-expected").value,
       observed: get("ye-observed").value,
       status: get("ye-result").value,
-      activePhrase: document.getElementById("yp-command").value,
+      activePhrase: window.YanksonPractical.readiness().activeCommand,
       identity: document.getElementById("yp-identity-source").textContent,
       configuration: window.YanksonCircuit.snapshot(),
     });
@@ -86,20 +86,20 @@ export function mountEvidenceControls() {
   get("ye-replay-file").onchange = async (event) => {
     try {
       const file = event.target.files[0];
-      if (!file || file.size > 30000000)
-        throw Error("Select a run JSON file under 30 MB.");
-      const data = JSON.parse(await file.text());
+      if (!file || file.size > 1600000000)
+        throw Error("Select a run JSON file under 1.6 GB.");
+      const data=await readRun(file);
       const model = window.YanksonEngine;
       model.validateParameters(data.parameters);
       if (
         JSON.stringify(data.columns) !== JSON.stringify(model.columns) ||
         !Array.isArray(data.inputs) ||
         !data.inputs.length ||
-        data.inputs.length > 30001 ||
+        data.inputs.length > 240001 ||
         data.rows?.length !== data.inputs.length
       )
         throw Error("Incomplete input/output contract.");
-      const engine = model.createEngine(data.parameters);
+      const engine = model.createEngine(data.parameters,data.runSeconds??null);
       let maximumError = 0;
       data.inputs.forEach((input, index) => {
         const expected = data.rows[index];
@@ -176,4 +176,35 @@ export function mountEvidenceControls() {
     window.addEventListener(event, stop);
   window.addEventListener("yankson:run-start", render);
   render();
+}
+
+// Long captures are still valid JSON. Read the telemetry in blocks and discard
+// each verified block before parsing the next, without replaying device events.
+async function readRun(file){
+  const first=await file.slice(0,256).text();
+  if(!first.startsWith('{"chunkedTrace":1,')){
+    if(file.size>128000000)throw Error("Unsupported single-block recording");
+    return JSON.parse(await file.text());
+  }
+  let pending="",data,header=false,count=0;
+  for await(const chunk of file.stream().pipeThrough(new TextDecoderStream())){
+    const lines=(pending+chunk).split("\n");
+    pending=lines.pop();
+    if(pending.length>128000000)throw Error("Invalid recording block");
+    for(const line of lines){
+      if(!data){
+        data=JSON.parse(line.slice(0,-1)+'}');
+      }else if(!header){
+        JSON.parse('{'+line+']}}');
+        header=true;
+      }else{
+        const block=JSON.parse('['+line.replace(/,$/,'')+']');
+        for(const frame of block){
+          if(frame.modelTime!==data.rows[count++]?.[0])throw Error("Trace timestamp mismatch");
+        }
+      }
+    }
+  }
+  if(pending!==']}}'||!header||count!==data.rows.length)throw Error("Incomplete trace");
+  return data;
 }

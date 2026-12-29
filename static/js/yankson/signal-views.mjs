@@ -1574,7 +1574,7 @@ export function mountSignals(host, api, hooks) {
       b.setAttribute("aria-pressed", String(active));
     });
     const advanced = ["scope", "components", "fault"].includes(tab);
-    $("more").value = advanced ? tab : "";
+    if(advanced)$("more").value=tab;else $("more").selectedIndex=-1;
     $("more").classList.toggle("sel", advanced);
     $("powertrain").hidden = tab !== "engine";
     $("network").hidden = tab !== "circuit";
@@ -1761,7 +1761,7 @@ export function mountSignals(host, api, hooks) {
     }[fault];
     const state = [
       "Locked",
-      z.permitted ? "Authorised" : "Permission closed",
+      (reviewing?z.permitted:window.YanksonPractical.readiness().permissionSecondsRemaining>0) ? "Authorised" : "Permission closed",
       "Cranking",
       "Running",
       "Fault",
@@ -1775,7 +1775,9 @@ export function mountSignals(host, api, hooks) {
     );
     note(
       "status",
-      (reviewing ? "Replay · " : "") + state,
+      (reviewing ? "Replay · " : !window.YanksonLab.playing && active===1?"Paused · historical · ":"") +
+        (r[6]===40?"Run complete":state) +
+        (active===3 && z.extra.remainingTicks!=null ? " · "+formatDuration(Math.ceil(z.extra.remainingTicks/100))+" left":""),
       active === 4 ? "no" : active === 3 ? "yes" : "warn",
     );
     text(
@@ -2180,9 +2182,8 @@ export function mountSignals(host, api, hooks) {
     const id = e.target.id;
     if (id === "fault") applyFault(e.target.value);
     if (id === "more") {
-      if (!$("more").value) {
-        tab = "engine";
-      } else tab = $("more").value;
+      if ($("more").selectedIndex<0)return;
+      tab = $("more").value;
       mount();
     }
     if (id === "prediction") {
@@ -2233,3 +2234,5 @@ export function mountSignals(host, api, hooks) {
     },
   };
 }
+
+function formatDuration(s){return [Math.floor(s/60),s%60].map(n=>String(n).padStart(2,'0')).join(':')}

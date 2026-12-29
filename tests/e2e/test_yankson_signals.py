@@ -149,6 +149,7 @@ def test_live_view_changes_preserve_voice_window(page, demo_records, live_server
     for name in VIEWS[:5]:
         host.locator(f'#tabs [data-view="{name}"]').dispatch_event('click')
         assert page.evaluate('YanksonLab.row') == before
+    page.once('dialog', lambda dialog: dialog.accept())
     page.locator('#yp-listen').dispatch_event('click')
     page.clock.run_for(150)
     result(page, 'hey start')
@@ -295,4 +296,57 @@ def test_review_display(page, demo_records, live_server, settings):
     assert page.evaluate('!YanksonLab.row[3] && !YanksonLab.row[7]')
     host.locator('.head #reset').click()
     expect(host.locator('#status')).to_contain_text('Locked')
+    assert not errors, errors
+
+
+def test_followup04_duration_and_draft(page, demo_records, live_server, settings):
+    from test_yankson_practical import contact, open_lab, result
+
+    settings.YANKSON_LEARNING_MODE = 'live'
+    settings.YANKSON_SIGNAL_LAB = True
+    errors = []
+    page.on('pageerror', lambda error: errors.append(str(error)))
+    open_lab(page, demo_records, live_server)
+    host = page.locator('#yl-signals')
+    loc = page.locator
+    expect(host.locator('#more option')).to_have_text(['Oscilloscope','Fault diagnosis','Components'])
+    assert host.locator('#more').evaluate('el=>el.selectedIndex') == -1
+    host.locator('#advanced').dispatch_event('click')
+    page.set_viewport_size({'width':390,'height':844})
+    expect(host.locator('#runValue')).to_have_text('05:00')
+    host.locator('#runSeconds').fill('1')
+    host.locator('#runPlus').dispatch_event('click')
+    expect(host.locator('#runValue')).to_have_text('00:02')
+    host.locator('#runMinus').dispatch_event('click')
+    assert page.evaluate('YanksonLab.duration') == 1
+    loc('#yp-command').fill('Start')
+    expect(loc('#yp-draft-help')).to_contain_text('Say “Start”')
+    page.once('dialog', lambda dialog: dialog.accept())
+    for phrase in ['stat','stats','starts','hey start','start']:
+        loc('#yp-test-phrase').dispatch_event('click')
+        result(page,phrase)
+        assert loc('#yp-save').is_enabled() == (phrase=='start')
+        assert page.evaluate('YanksonLab.row[3]') == 0
+    loc('#yp-save').dispatch_event('click')
+    expect(host.locator('#command')).to_contain_text('“Start”')
+    host.locator('#close').dispatch_event('click')
+    loc('#yp-practice').evaluate('el=>{if(!el.checked)el.click()}')
+    contact(page,450)
+    loc('#yp-listen').dispatch_event('click')
+    page.clock.run_for(150)
+    result(page,'Hey Start')
+    assert page.evaluate('YanksonLab.row[3]') == 0
+    page.evaluate('YanksonLab.pause()')
+    expect(loc('#ys-reader-time')).to_contain_text('No current')
+    loc('#yp-default').dispatch_event('click')
+    expect(host.locator('#command')).to_contain_text('Hey Start')
+    page.evaluate(RUN)
+    page.clock.run_for(40)
+    expect(host.locator('.strip #status')).to_contain_text('Run complete')
+    loc('#replay').dispatch_event('click')
+    loc('#seek').fill('388')
+    expect(host.locator('.strip #status')).to_contain_text('Running')
+    loc('#seek').fill('389')
+    expect(host.locator('.strip #status')).to_contain_text('Run complete')
+    assert page.evaluate('YanksonLab.duration') == 1
     assert not errors, errors

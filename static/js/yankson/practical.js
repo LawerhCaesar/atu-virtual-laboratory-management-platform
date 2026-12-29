@@ -113,7 +113,7 @@
  <label><input id="yp-practice" type="checkbox"> Practice identity (simulated match)</label>
  <p>Use device verification below for a real signed authentication response. Practice identity remains a separate simulation option. External R503 contact transport is not configured.</p>
  <div class="yp-start-grid"><section><h3>Authorize by contact</h3><button id="yp-hold" class="yp-hold" type="button" aria-describedby="yp-thresholds">Press and hold here<br>Touch, pointer or Space / Enter</button><output id="yp-contact-timer" aria-label="Measured contact duration" aria-live="off">0.00 s</output><p id="yp-contact-classification" role="status">Not held yet.</p><p id="yp-thresholds"></p><progress id="yp-progress" value="0" max="1.5" aria-label="Measured contact duration"></progress><p id="yp-contact-result" role="status">Release to classify a short contact; hold for direct start.</p></section>
- <section><h3>Speak your command</h3><label for="yp-command">Personal command</label><input id="yp-command" class="form-control" maxlength="80" value="Start"><div class="ys-buttons"><button id="yp-save" class="btn btn-outline-primary">Save command</button><button id="yp-default" class="btn btn-outline-secondary">Restore default command</button></div><p id="yp-active-command"></p><label for="yp-language">Recognition language</label><select id="yp-language" class="form-select"><option value="en-US">English (United States) · en-US</option><option value="en-GB">English (United Kingdom) · en-GB</option></select><p>Before activating a new phrase, use Listen for test to check these draft words. Choose clearer words if the transcript differs. Matching always requires the whole normalized phrase.</p><p id="yp-phrase-check" role="status">Draft phrase has not been tested.</p><p>Recognition uses the browser speech service, which may process audio remotely and require a network connection. It is not guaranteed offline. Raw audio is not stored by this laboratory.</p><div class="ys-buttons"><button id="yp-test-phrase" class="btn btn-outline-primary">Listen for test · phrase only</button><button id="yp-listen" class="btn btn-primary">Enable microphone / Listen</button><button id="yp-stop-listening" class="btn btn-outline-secondary">Stop listening</button></div><p id="yp-speech" role="status">Not listening.</p><p id="yp-transcript"></p></section></div>
+ <section><h3>Speak your command</h3><label for="yp-command">Personal command</label><input id="yp-command" class="form-control" maxlength="80" value="Start"><div class="ys-buttons"><button id="yp-save" class="btn btn-outline-primary">Save command</button><button id="yp-default" class="btn btn-outline-secondary">Restore default command</button></div><p id="yp-active-command"></p><label for="yp-language">Recognition language</label><select id="yp-language" class="form-select"><option value="en-US">English (United States) · en-US</option><option value="en-GB">English (United Kingdom) · en-GB</option></select><p>Before activating a new phrase, use Test spoken command to check these draft words. Choose clearer words if the transcript differs. Matching always requires the whole normalized phrase.</p><p id="yp-phrase-check" role="status">Draft phrase has not been tested.</p><p>Recognition uses the browser speech service, which may process audio remotely and require a network connection. It is not guaranteed offline. Raw audio is not stored by this laboratory.</p><div class="ys-buttons"><button id="yp-test-phrase" class="btn btn-outline-primary">Listen for test · phrase only</button><button id="yp-listen" class="btn btn-primary">Enable microphone / Listen</button><button id="yp-stop-listening" class="btn btn-outline-secondary">Stop listening</button></div><p id="yp-speech" role="status">Not listening.</p><p id="yp-transcript"></p></section></div>
  <p id="yp-listen-help" class="small">Release a matched short contact before Listen.</p><p id="yp-start-source" role="status">Start source: none.</p><p id="yp-reason" class="yp-reason" role="status">Verify this device or select practice identity, then use a short contact and speak, or hold for direct start.</p>
  <details id="yp-circuit"><summary>Interactive component and circuit workbench</summary><p>Functional circuit simulation, not analog/SPICE analysis. Terminals are functional names, not verified ECU pin numbers. ECU board revision and DFRobot voice-module model must be confirmed. No GPIO directly powers a relay coil or starter.</p>
  <p class="small">On narrow screens, scroll the schematic horizontally to inspect terminal labels.</p><div class="yp-diagram-scroll" tabindex="0" role="region" aria-label="Scrollable functional circuit"><svg viewBox="0 0 920 330" role="img" aria-label="Functional engine starting circuit with protected drivers and CAN feedback"><g fill="#e8f2f5" stroke="#46667a" stroke-width="2"><rect x="10" y="20" width="200" height="55" rx="10"/><rect x="10" y="120" width="200" height="55" rx="10"/><rect x="10" y="230" width="200" height="65" rx="10"/><rect x="300" y="100" width="200" height="100" rx="10"/><rect x="580" y="20" width="325" height="60" rx="10"/><rect x="580" y="130" width="325" height="60" rx="10"/><rect x="580" y="240" width="325" height="65" rx="10"/></g><g font-size="16" fill="#173b58"><text x="20" y="52">R503 / separate contact</text><text x="20" y="152">Voice module / browser</text><text x="20" y="256">Battery, fuse, regulator</text><text x="20" y="280">E-stop / interlocks / GND</text><text x="323" y="145">ESP32-WROOM-32</text><text x="320" y="173">10 ms virtual controller</text><text x="595" y="45">SN65HVD230 → CANH / CANL</text><text x="595" y="68">↔ ECU 121-pin (revision TBD)</text><text x="595" y="155">Protected driver + suppression</text><text x="595" y="178">→ starter relay / Toyota 1NZ</text><text x="595" y="267">Separate protected run relay</text><text x="595" y="290">→ ECU / virtual engine run supply</text></g><g fill="none" stroke-width="4"><path data-wire="match" d="M210 45H250V115H300" stroke="#7954a0"/><path data-wire="voice" d="M210 145H300" stroke="#7954a0"/><path data-wire="power" d="M210 260H250V190H300" stroke="#ad6015"/><path data-wire="canh" d="M500 115H540V45H580" stroke="#146c97"/><path data-wire="canl" d="M500 125H550V65H580" stroke="#146c97"/><path data-wire="starter" d="M500 150H580" stroke="#1c7a68"/><path data-wire="run" d="M500 185H540V270H580" stroke="#1c7a68"/></g></svg></div>
@@ -188,10 +188,27 @@
     }
     return true;
   }
+  const followUp=!!document.getElementById?.("signal-template");
+  function draftStatus(){
+    if(!followUp)return;
+    const draft=$("#yp-command").value.trim();
+    const canSave=testedDraft?.matched && testedDraft.phrase===normalize(draft) &&
+      testedDraft.language===$("#yp-language").value && testedDraft.local===localVoice;
+    $("#yp-save").disabled=!canSave;
+    $("#yp-draft-help").textContent=(draft?'Say “'+draft+'” for the test. ':'Enter draft words. ')+
+      (canSave?'Exact match. Save to activate for this page only.':'Save requires an exact spoken match in the current mode and language.');
+    if(localVoice)$("#yp-local-status").textContent='On-device voice ready. Test “'+draft+'”. For an engine start, use a new short contact and say “'+command+'”. Audio stays on this device.';
+  }
+  if(followUp){
+    const help=document.createElement("p");
+    help.id="yp-draft-help";help.setAttribute("role","status");
+    $("#yp-command").after(help);
+  }
   function updateCommand() {
     $("#yp-command").value = command;
     $("#yp-active-command").textContent =
       `Active command: “${command}”. Complete phrase only; case, punctuation and whitespace are normalized.`;
+    draftStatus();
     window.dispatchEvent(new CustomEvent("yankson:command", {detail: command}));
   }
   $("#yp-language").value = "en-US";
@@ -199,6 +216,7 @@
     testedDraft = null;
     $("#yp-phrase-check").textContent =
       "Draft changed. Test it before activation.";
+    draftStatus();
     invalidate("Draft phrase or language changed.");
   }
   $("#yp-command").addEventListener("input", invalidateDraft);
@@ -217,7 +235,7 @@
       !(
         testedDraft?.matched &&
         testedDraft.phrase === normalize(value) &&
-        testedDraft.language === $("#yp-language").value
+        testedDraft.local===localVoice && testedDraft.language === $("#yp-language").value
       )
     ) {
       note(
@@ -226,7 +244,10 @@
       return;
     }
     invalidate("Command changed; listen again.");
+    if(followUp && lab.row[2])revoke();
     command = value.trim();
+    testedDraft=null;
+    if(followUp)$("#yp-phrase-check").textContent='Active on this page only · “'+command+'”. Use fresh contact to start.';
     updateCommand();
   }
   $("#yp-save").onclick = () => save($("#yp-command").value);
@@ -493,7 +514,7 @@
       const elapsedMs = detail.receivedMonotonicMs - request.wallStart;
       const capturedAt = request.modelStart + Math.floor(elapsedMs/10)*0.01;
       $("#yp-transcript").textContent =
-        "Recognized: " + detail.phrase + " · normalized: " + detail.normalized;
+        "Last transcript · Recognized: " + detail.phrase + " · normalized: " + detail.normalized;
       window.dispatchEvent(
         new CustomEvent("yankson:recognized", {
           detail: {
@@ -522,12 +543,13 @@
       });
       if (detail.mode === "diagnostic") {
         testedDraft = {
-          phrase: normalize(request.command),
+          local:localVoice, phrase: normalize(request.command),
           language: request.language,
           matched,
         };
         $("#yp-phrase-check").textContent =
           `Target: “${request.command}” · Final transcript: “${detail.phrase}” · Language: ${request.language} · ${matched ? "MATCH — may activate" : "NO MATCH — choose clearer words and retest"}`;
+        draftStatus();
         if (matched) diagnosticMatches++;
         $("#yp-diagnostic-count").textContent =
           "Command detected: " +
@@ -556,6 +578,7 @@
         request.runId === lab.runId &&
         request.generation === lab.generation &&
         request.epoch === current[24] &&
+        (!followUp||readiness().permissionSecondsRemaining>0) &&
         request.token === identityToken &&
         request.command === command &&
         lab.playing &&
@@ -570,7 +593,7 @@
         return;
       }
       if (!matched) {
-        note("Wrong command: the complete normalized phrase must match.");
+        note("Wrong command: the complete normalized phrase must match. Try Listen again with the active phrase.");
         return;
       }
       liveVoiceRequest = true;
@@ -599,6 +622,7 @@
   diagnostic.setAttribute("role", "status");
   diagnostic.textContent = "No phrase-only diagnostic result yet.";
   $("#yp-speech").after(diagnostic);
+  let browserConsent=false;
   function listen(mode = "production") {
     if (speech.active || preparingVoice) return;
     if (mode === "production") {
@@ -621,14 +645,28 @@
       }
       lab.start();
     }
+    if(followUp&&!localVoice&&!browserConsent){
+      browserConsent=window.confirm("Use browser speech for this page? Audio may be processed off this device. Cancel to set up on-device voice instead.");
+      if(!browserConsent){
+        const help=mode==="diagnostic"?"#yp-phrase-check":"#yp-listen-help";
+        $(help).textContent="Browser speech cancelled. Select on-device voice in Personal command.";
+        return;
+      }
+      lab.syncClock();
+      if(mode==="production"&&!readiness().permissionSecondsRemaining){
+        revoke();return;
+      }
+    }
     lastSpeechFailure = null;
     reasonPinned = false;
     lastDecision = null;
     $("#yp-reason").textContent = "New recognition request. Waiting for complete final words; no engine command has been issued.";
-    $("#yp-transcript").textContent = "";
+    if(!followUp)$("#yp-transcript").textContent = "";
     const manualFinish = !localVoice && manualRetryAvailable && manual.checked;
     manual.checked = false; manualRetryAvailable = false; manualOption.hidden = true;
     const context = {
+      meter: mode==="diagnostic" && !localVoice && !!document.getElementById?.("yp-meter")?.checked,
+      hints: !localVoice && !!document.getElementById?.("yp-hints")?.checked,
       manualFinish,
       runId: lab.runId,
       generation: lab.generation,
@@ -644,7 +682,7 @@
     };
     active = { mode, ...context };
     if (mode === "diagnostic") {
-      testedDraft = null;
+      testedDraft = null;draftStatus();
       $("#yp-phrase-check").textContent =
         `Target: “${context.command}” · Language: ${context.language} · Waiting for a final transcript; no engine permission will be issued.`;
     }
@@ -663,7 +701,7 @@
   function rememberVoice(value){try{localStorage.setItem(voiceKey,value);}catch{}}
   async function prepareVoice(){
     if(preparingVoice)return;
-    invalidate("Voice engine changed.");
+    invalidateDraft();invalidate("Voice engine changed.");
     preparingVoice=true;
     $("#yp-local-prepare").disabled=true;$("#yp-test-phrase").disabled=true;$("#yp-listen").disabled=true;
     $("#yp-local-status").textContent="Preparing on-device voice. The first download is about 40 MB. Keep this page open; microphone capture has not started.";
@@ -679,12 +717,12 @@
       $("#yp-local-status").textContent="On-device voice could not prepare: "+error.message+" You can retry setup or test the browser speech service.";
       $("#yp-local-prepare").disabled=false;
     }finally{
-      preparingVoice=false;$("#yp-test-phrase").disabled=false;$("#yp-listen").disabled=false;
+      preparingVoice=false;draftStatus();$("#yp-test-phrase").disabled=false;$("#yp-listen").disabled=false;
     }
   }
   $("#yp-local-prepare").onclick=prepareVoice;
   $("#yp-browser-voice").onclick=()=>{
-    invalidate("Voice engine changed.");localVoice=false;rememberVoice("browser");
+    invalidate("Voice engine changed.");localVoice=false;rememberVoice("browser");invalidateDraft();
     $("#yp-language").disabled=false;$("#yp-browser-voice").hidden=true;
     $("#yp-local-prepare").disabled=false;$("#yp-local-prepare").textContent="Use on-device voice";
     $("#yp-local-status").textContent="Browser speech service selected. This mode may send audio to the browser provider and needs a working recognition service.";
@@ -693,8 +731,23 @@
   finishButton.onclick = () => speech.finishPhrase();
   $("#yp-listen").onclick = () => listen("production");
   $("#yp-test-phrase").onclick = () => listen("diagnostic");
-  $("#yp-stop-listening").onclick = () =>
+  let deadline;
+  function revoke(){
+    clearTimeout(deadline);
+    livePermissionInvalid=true;
+    if(lab.row[2]){
+      $("#ys-auth").textContent="No voice permission";
+      $("#ys-state").textContent="Permission closed";
+      $("#yp-engine-state").textContent="Virtual engine: Permission closed";
+      $("#yp-reason").textContent=$("#yp-contact-classification").textContent=$("#yp-contact-result").textContent="Permission closed. Make a fresh short contact.";
+      $("#yp-listen-help").textContent="Unavailable. Make a fresh short contact.";
+    }
+    window.dispatchEvent(new Event("yankson:permission"));
+  }
+  $("#yp-stop-listening").onclick = () =>{
     invalidate("Listening cancelled by user.");
+    if(followUp)revoke();
+  };
   for (const [key, label, kind, , , effect] of wires) {
     const l = document.createElement("label"),
       input = document.createElement("input");
@@ -950,8 +1003,15 @@
       lastAuth = r[24];
       permissionWallEpoch = performance.now();
       livePermissionInvalid = false;
+      clearTimeout(deadline);
+      if(followUp && r[2])deadline=setTimeout(()=>{
+        if(!lab.row[2])return;
+        if(active?.mode==="production")invalidate("Permission expired.");
+        revoke();
+      },lab.parameters[3]*1000);
       invalidate("Authorization epoch changed; listen again.");
     }
+    if(r[1]===1&&livePermissionInvalid)$("#yp-engine-state").textContent="Virtual engine: Permission closed";
     if (active?.mode === "production" && !r[2])
       invalidate("Permission expired or consumed.");
     if (previousAuthorization && !r[2]) {
@@ -978,12 +1038,12 @@
     else if (!r[5])
       $("#yp-reason").textContent =
         "RPM feedback invalid or stale. A new crank is inhibited; an accepted crank retains its deadline.";
-    else if (r[2] && !active && !reasonPinned)
+    else if (r[2] && !livePermissionInvalid && !active && !reasonPinned)
       $("#yp-reason").textContent =
         "Permission granted. Click Enable microphone / Listen, wait for LISTENING, then say “" +
         command +
         "” within " +
-        Math.max(0, lab.parameters[3] - (r[0] - r[24])).toFixed(1) +
+        readiness().permissionSecondsRemaining.toFixed(1) +
         " s.";
   });
   window.addEventListener("yankson:run-start", () => {
@@ -997,7 +1057,7 @@
     source.voice = "none"; source.contact = "none";
     $("#yp-voice-source").textContent = "Voice: none";
     $("#yp-contact-source").textContent = "Contact: none";
-    permissionWallEpoch = null; livePermissionInvalid = false;
+    clearTimeout(deadline);permissionWallEpoch = null; livePermissionInvalid = false;
     $("#yp-start-source").textContent = "Start source: none.";
     events = [];
     diagnosticMatches = 0;
@@ -1005,7 +1065,7 @@
     reasonPinned = false;
     lastAuth = null;
     lastDecision = null;
-    testedDraft = null;
+    testedDraft = null;draftStatus();
     $("#yp-phrase-check").textContent =
       "Draft phrase has not been tested in this run.";
     $("#yp-reason").textContent =
@@ -1028,6 +1088,7 @@
         $("#yp-contact-result").textContent = $("#yp-contact-classification").textContent;
         note("Permission closed. Press again.");
       }
+      if(followUp)revoke();
       invalidate("Experiment " + name + ".");
       cancelContact(name);
       $("#yp-listen-help").textContent = "Unavailable: the experiment stopped or paused. Make a fresh matched short contact before listening.";
