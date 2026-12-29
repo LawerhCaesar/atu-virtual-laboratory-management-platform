@@ -22,8 +22,8 @@ MODULE_STUDENTS = {
             "David is passionate about engineering innovation, sustainable automotive technologies, materials quality and industrial advancement. He is committed to continuous learning and aims to leverage his expertise to contribute to quality infrastructure development, automotive engineering excellence and technological innovation in Ghana and beyond."
         ),
     },
-    "core:edward": {"name": "Edward Selorm"},
-    "core:p2_hybrid": {"name": "Lawrence Andoh", "bio": "Lawrence Andoh, Master of Automotive Engineering researcher at Accra Technical University specializing in hybrid electric powertrain modeling and battery energy management. Focuses on optimizing energy consumption, torque-split dynamics, and battery storage efficiency across varying load profiles in full parallel hybrid architectures."},
+    "core:edward": {"name": "Edward Selorm", "portrait": "images/students/edward-selorm.png"},
+    "core:p2_hybrid": {"name": "Lawrence Andoh", "portrait": "images/students/lawrence-andoh.jpg", "bio": "Lawrence Andoh, Master of Automotive Engineering researcher at Accra Technical University specializing in hybrid electric powertrain modeling and battery energy management. Focuses on optimizing energy consumption, torque-split dynamics, and battery storage efficiency across varying load profiles in full parallel hybrid architectures."},
     "core:micro_hybrid": {"name": "Abass Moro"},
     "core:bless": {"name": "Bless Atisu"},
     "core:battery_energy": {"name": "Bernard", "name_note": "Full name to be confirmed"},
@@ -44,7 +44,7 @@ MODULE_STUDENTS = {
             "He considers postgraduate education an important step towards achieving his long-term professional goals of becoming a highly skilled engineering professional and contributing meaningfully to the development of the automobile engineering sector in Ghana and beyond."
         ),
     },
-    "core:steering_response": {"name": "David Adadzi"},
+    "core:steering_response": {"name": "David Adadzi", "portrait": "images/students/david-adadzi.png"},
     "core:engine_generator": json.loads((Path(__file__).resolve().parents[2] / 'static/js/engine-generator/project.json').read_text()),
 }
 
