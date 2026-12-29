@@ -2,6 +2,7 @@
 
 ADJEI_DESMOND_USINKOBO_KWASI = {
     "name": "Adjei Desmond Usinkobo Kwasi",
+    "portrait": "images/students/desmond-kwasi.png",
     "bio": "\n\n".join((
         "Adjei Desmond Usinkobo Kwasi is a dedicated Transport Officer serving with the Ghana Immigration Service at its National Headquarters.",
         "In his capacity as Transport Officer, his core mandate is to manage, control, and facilitate the smooth and efficient running of all transport and logistical assets of the Ghana Immigration Service across the country. This is a critical operational role that ensures mobility, operational readiness, and logistical support for the Service's mandate of border security and migration management. His work involves fleet management, vehicle maintenance planning, asset deployment, and ensuring compliance with safety and operational standards; ensuring that officers and resources are where they need to be, when they need to be there.",

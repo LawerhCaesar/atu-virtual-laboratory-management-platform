@@ -27,6 +27,7 @@ def test_student_profiles_on_every_module(client):
     assert b'Student name to be confirmed' not in r.content
   else:
    portraits = {
+    'core:series_parallel': ('Adjei Desmond Usinkobo Kwasi', 'desmond-kwasi.png'),
     'core:edward': ('Edward Selorm', 'edward-selorm.png'),
     'core:steering_response': ('David Adadzi', 'david-adadzi.png'),
     'core:p2_hybrid': ('Lawrence Andoh', 'lawrence-andoh.jpg'),
