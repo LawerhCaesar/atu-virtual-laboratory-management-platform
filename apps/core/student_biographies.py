@@ -15,6 +15,7 @@ ADJEI_DESMOND_USINKOBO_KWASI = {
 
 AZIZ_ALLOTEY = {
     "name": "Aziz Allotey",
+    "portrait": "images/students/aziz-allotey.png",
     "bio": "\n\n".join((
         "Aziz Allotey is a Ghanaian automotive engineering professional with a strong academic background and extensive practical experience in automobile engineering, vehicle maintenance, diagnostics, and automotive electrical systems. He is passionate about technological advancement, engineering innovation, and the development of efficient, reliable, and sustainable automotive systems.",
         "He holds a Bachelor of Technology (BTech) degree and a Higher National Diploma (HND) in Automotive Engineering, both obtained from Koforidua Technical University, Ghana. His academic training has equipped him with a solid foundation in automotive engineering principles, vehicle systems, maintenance technologies, diagnostics, and engineering practices.",

@@ -3,6 +3,7 @@ import pytest
 from playwright.sync_api import expect
 pytestmark=[pytest.mark.e2e,pytest.mark.django_db(transaction=True)]
 @pytest.mark.parametrize('path,name',[
+ ('/virtual-lab/fuel-delivery-optimisation/','Aziz Allotey'),
  ('/virtual-lab/vehicle-dynamics/steering-response/','David Adadzi'),
  ('/virtual-lab/hev/series-parallel-hybrid/','Adjei Desmond Usinkobo Kwasi'),
  ('/virtual-lab/bev/electric-motor-drive/','Edward Selorm Akortsu'),

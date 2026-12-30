@@ -26,6 +26,7 @@ def test_student_profiles_on_every_module(client):
    if route == 'core:yankson':
     assert b'About the student' not in r.content
    portraits = {
+    'core:fuel_delivery': ('Aziz Allotey', 'aziz-allotey.png'),
     'core:ect': ('David Kweku Amachie', 'david-kweku-amachie.png'),
     'core:yankson': ('Emmanuel Yankson Sackey', 'emmanuel-yankson-sackey.png'),
     'core:brakelab': ('Ebenezer Wilson', 'ebenezer-wilson.png'),
