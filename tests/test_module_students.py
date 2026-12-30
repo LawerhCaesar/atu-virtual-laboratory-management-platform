@@ -42,6 +42,9 @@ def test_student_profiles_on_every_module(client):
     assert b'Portrait coming soon' not in r.content
    else:
     assert b'Portrait coming soon' in r.content
+   if route == 'core:battery_energy':
+    assert b'Benard Kwao Esegbe' in r.content
+    assert b'Full name to be confirmed' not in r.content
    if route == 'core:p2_hybrid':
     assert b'torque-split dynamics' in r.content
    elif route == 'core:edward':
