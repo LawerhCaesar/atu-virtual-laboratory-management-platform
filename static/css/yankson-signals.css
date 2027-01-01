@@ -333,7 +333,7 @@
 .voice{display:flex;justify-content:center;flex-direction:column}.voice .labelrow{justify-content:flex-start;gap:20px}#listen{padding:12px 22px;background:#125697;color:white;border-radius:10px;font-size:17px;line-height:1.2;font-weight:600;box-shadow:0 3px 5px #0e42851c}#listen i{width:21px;height:21px}#listen:hover{background:#093d74}#listen.live{background:#087d6a}.phrase{font-size:clamp(14px,1.2cqw,17px);color:#516780;overflow-wrap:anywhere}.phrase b{color:#132e49}
 .reader{margin-top:9px;gap:22px}#wave{display:flex;align-items:center;gap:3px;height:30px;flex:1;overflow:hidden}#wave span{flex:1;min-width:1px;border-radius:5px;background:#4987b9;opacity:.64}#wave.live span{background:#018c76;opacity:1}#test{color:var(--blue);font-size:14px;white-space:nowrap}#test:hover{text-decoration:underline}
 html,body{margin:0;min-height:100%;background:#f0f4f8;color-scheme:light}
-#atu-shaft-lab{--navy:#0d355b;--blue:#105ca4;--muted:#516982;--pane:310px;border:none;border-radius:0;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr);background:#f0f4f8;--gap:clamp(8px,1.35vh,15px);--edge:clamp(12px,2.3vw,54px);--action:clamp(108px,15.2vh,150px)}
+#atu-shaft-lab{--navy:#0d355b;--blue:#105ca4;--muted:#516982;--pane:310px;border:none;border-radius:0;height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr);background:#f0f4f8;--gap:clamp(8px,1.35vh,15px);--edge:clamp(12px,2.3vw,54px);--action:clamp(108px,15.2vh,150px)}
 #atu-shaft-lab .head{height:clamp(56px,7.6vh,76px);padding:5px var(--edge);gap:12px}
 #atu-shaft-lab .head img{width:clamp(32px,4.9vh,48px);height:90%}
 #atu-shaft-lab .head b{font-size:clamp(17px,2.2vh,22px)}
@@ -417,7 +417,7 @@ html,body{margin:0;min-height:100%;background:#f0f4f8;color-scheme:light}
  #atu-shaft-lab .motorgrid{padding-inline:3.4%}
  #atu-shaft-lab #inputs{padding:12px}
 }
-@media(max-width:900px),(max-height:609px){
+@media(width <= 900px){
  #atu-shaft-lab{height:auto;min-height:100dvh;grid-template-rows:auto auto;overflow:visible}
  #atu-shaft-lab .area{container-type:inline-size;min-height:340px;overflow:visible}
  #atu-shaft-lab .shell{grid-template-rows:auto auto auto}
@@ -551,7 +551,7 @@ html,body{margin:0;min-height:100%;background:#f0f4f8;color-scheme:light}
 #atu-shaft-lab .desk .area {min-width:0}
 #atu-shaft-lab :focus-visible {outline:2px solid #199ad9;outline-offset:2px}
 #atu-shaft-lab #note:empty {display:none}
-@media(max-width:900px),(max-height:609px){
+@media(width <= 900px){
  #atu-shaft-lab .strip {flex-wrap:wrap}
  #atu-shaft-lab .head a {gap:5px}
  #atu-shaft-lab .strip #explain {flex-basis:100%;order:3}
@@ -577,3 +577,95 @@ html,body{margin:0;min-height:100%;background:#f0f4f8;color-scheme:light}
 #atu-shaft-lab .run-limits{color:#345670;font-size:11px;margin:0 38px}
 #atu-shaft-lab #inputs #runHint{margin:9px 0 0;font-size:12px;line-height:1.4;color:#385973}
 #atu-shaft-lab #explain{font-variant-numeric:tabular-nums}
+
+/* Follow-up 05. The experiment header occupies the first row of this viewport.
+   Reserve natural space for the live controls before sizing the instrument. */
+#atu-shaft-lab #inputs {scroll-padding-top:60px}
+#atu-shaft-lab #inputs .dh {position:sticky;top:0;z-index:4;background:white}
+@media (width > 900px) {
+  #atu-shaft-lab {min-height:470px;overflow:visible}
+  #atu-shaft-lab #workspace, #atu-shaft-lab .desk, #atu-shaft-lab .motorgrid {min-width:0}
+  #atu-shaft-lab .motorgrid {grid-template-rows:minmax(0,1fr);min-height:0}
+  #atu-shaft-lab #actions .phrase {overflow-wrap:anywhere}
+  #atu-shaft-lab #tabs>* {padding-inline:5px}
+}
+/* Share rows with the shell so a floating drawer ends above the actual controls. */
+@media (900px < width <= 1220px) {
+  #atu-shaft-lab .head .demo {display:none}
+  #atu-shaft-lab #guide {margin-left:auto}
+  #atu-shaft-lab:not(.manual) #workspace {
+    display:grid;grid-template: auto auto minmax(0,1fr) auto auto / minmax(0,1fr);gap:var(--gap)
+  }
+  #atu-shaft-lab:not(.manual) .shell {display:contents}
+  #atu-shaft-lab #tabs {grid-area:1/1}
+  #atu-shaft-lab .desk {grid-area:2/1/5/2;grid-template-rows:subgrid;row-gap:0}
+  #atu-shaft-lab #actions {grid-area:5/1}
+  #atu-shaft-lab:not(.manual) #inputs {
+    grid-area:2/1/4/2;position:relative;inset:auto;width:min(65%,var(--pane));
+    box-shadow:0 2px 32px #0e233e70;z-index:5
+  }
+}
+@media (width > 900px) and (max-height:650px) {
+  #atu-shaft-lab {
+    --gap:clamp(4px,calc(2.2dvh - 7px),15px);
+    --action:clamp(86px,calc(12dvh + 18px),150px);
+    --edge:clamp(10px,min(2.3vw,calc(5dvh - 10px)),54px)
+  }
+  #atu-shaft-lab .head {height:clamp(45px,calc(6dvh + 16px),56px);padding-block:3px}
+  #atu-shaft-lab #actions {height:auto;min-height:var(--action);gap:clamp(8px,1vw,15px)}
+  #atu-shaft-lab .voice {padding-block:clamp(6px,calc(1.8dvh - 3px),16px)}
+  #atu-shaft-lab .bar {min-height:30px;padding:3px 14px}
+  #atu-shaft-lab .strip {min-height:38px;padding:3px 14px;gap:8px}
+  #atu-shaft-lab #tabs>* {min-height:32px;padding-block:3px}
+  #atu-shaft-lab #actions .reader {margin-top:3px}
+  #atu-shaft-lab #engSide {row-gap:3px}
+  #atu-shaft-lab #engSide .pair {padding-block:3px}
+  #atu-shaft-lab .head button {min-height:34px;padding-block:5px}
+}
+@media (width > 900px) and (max-height:590px) {
+  #atu-shaft-lab .strip {padding-block:2px;min-height:34px}
+  #atu-shaft-lab .bar {min-height:26px;padding-block:2px}
+  #atu-shaft-lab .head {height:45px}
+  #atu-shaft-lab #tabs>* {min-height:30px;padding-block:3px}
+  #atu-shaft-lab #engSide button {padding-block:3px;min-height:28px}
+}
+@container (min-width:780px) and (max-height:332px) {
+  #atu-shaft-lab .board, #atu-shaft-lab .traces {gap:3px;padding-block:3px}
+  #atu-shaft-lab .area :is(.board,.traces,.chain,.decode,.frameMode) button {padding-block:3px;padding-inline:7px;min-height:27px}
+  #atu-shaft-lab .board .wheel {height:clamp(74px,calc(50cqh - 40px),120px)}
+  #atu-shaft-lab .board .senseRow:not(.single) {grid-template-columns:16% minmax(0,1fr)}
+  #atu-shaft-lab .board .senseRow:not(.single) .pulseBox {grid-template-columns:148px minmax(0,1fr);column-gap:10px}
+  #atu-shaft-lab .board .senseRow:not(.single) .sensorHead {grid-column:1;grid-row:1/3;align-content:center;justify-content:flex-start}
+  #atu-shaft-lab .board .senseRow:not(.single) .plot {grid-column:2;grid-row:1;height:clamp(64px,calc(50cqh - 55px),110px)}
+  #atu-shaft-lab .board .senseRow:not(.single) .senseFoot {grid-column:2;grid-row:2}
+  #atu-shaft-lab .board .axisBar {padding-top:2px}
+  #atu-shaft-lab .board .senseRow+.senseRow {padding-top:2px}
+  #atu-shaft-lab .scopeTrace {height:clamp(42px,calc(50cqh - 85px),78px)}
+  #atu-shaft-lab #wires {min-height:175px;height:calc(100cqh - 52px)}
+  #atu-shaft-lab .chain .chan {padding-block:1px}
+  #atu-shaft-lab .chain .chainTop {padding-bottom:2px}
+  #atu-shaft-lab .chain .timing {gap:3px;padding-left:5px}
+  #atu-shaft-lab .chain .timing button {padding:2px 4px}
+  #atu-shaft-lab .chain .timing b {font-size:16px}
+  #atu-shaft-lab .chain .transport .canRoute {gap:3px}
+  #atu-shaft-lab .chain .transport .words button {padding-block:2px}
+  #atu-shaft-lab .chain .edgePlot {height:clamp(57px,calc(50cqh - 70px),84px)}
+  #atu-shaft-lab .chain .headWheel .wheel {height:clamp(52px,calc(50cqh - 70px),85px)}
+  #atu-shaft-lab .decode {grid-template-columns:1fr 1fr;column-gap:18px;row-gap:4px}
+  #atu-shaft-lab .decode > :first-child, #atu-shaft-lab .decode > .quick {grid-column:1/-1}
+  #atu-shaft-lab .decode > :nth-child(2), #atu-shaft-lab .decode > .words {grid-column:1}
+  #atu-shaft-lab .decode > .words {grid-template-columns:1fr 1fr;gap:5px}
+  #atu-shaft-lab .decode > .grid2 {grid-column:2;grid-row:2/4;align-self:center;gap:10px}
+  #atu-shaft-lab .decode .words button {padding-block:2px;gap:1px}
+  #atu-shaft-lab .decode .binary {font-size:15px}
+  #atu-shaft-lab .decode .bigtext {font-size:20px}
+  #atu-shaft-lab .decode .quick {padding-top:2px}
+  #atu-shaft-lab .frameMode {padding-block:3px}
+  #atu-shaft-lab[data-screen="components"] .sheet, #atu-shaft-lab[data-screen="fault"] .sheet {padding-block:5px;gap:5px}
+  #atu-shaft-lab[data-screen="components"] .parts {gap:4px}
+  #atu-shaft-lab[data-screen="components"] .parts button {padding-block:5px;min-height:28px}
+  #atu-shaft-lab[data-screen="fault"] .side, #atu-shaft-lab[data-screen="components"] .side {gap:5px}
+}
+@media (width > 900px) and (650px < height <= 765px) {
+  #atu-shaft-lab .voice {padding-block:6px}
+}
